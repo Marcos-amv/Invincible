@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrando Banco de Dados - Invincible</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones via FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos complementares alinhados às variáveis do seu CSS */
+        .course-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 5%;
+            width: 100%;
+        }
+
+        .course-header {
+            background-color: var(--color-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .course-header h1 {
+            font-size: 2rem;
+            color: var(--color-text);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .course-header p {
+            font-size: 1.1rem;
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #495057;
+        }
+
+        .course-meta div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .course-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card-section {
+            background-color: var(--color-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+
+        .card-section h3 {
+            font-size: 1.3rem;
+            color: var(--color-text);
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f3f5;
+        }
+
+        .card-section ul {
+            padding-left: 20px;
+            color: #495057;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .sidebar-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .sidebar-card h3 {
+            margin-top: 0;
+            color: var(--color-text);
+        }
+
+        .btn-enroll {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-primary);
+            color: #fff;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color var(--transition-fast);
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .btn-enroll:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <!-- Menu Superior (Topbar) conforme seu padrão -->
+        <header id="topbar">
+            <a href="#" id="brand">
+                <span id="brand_name">INVINCIBLE</span>
+                <span id="brand_subtitle">Plataforma Educacional</span>
+            </a>
+
+            <button id="menu_toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul id="topbar_links">
+                <li class="topbar-item"><a href="#"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li class="topbar-item active"><a href="#"><i class="fa-solid fa-book-open"></i> Cursos</a></li>
+                <li class="topbar-item"><a href="#"><i class="fa-solid fa-user"></i> Perfil</a></li>
+            </ul>
+        </header>
+
+        <!-- Corpo Principal da Página do Curso -->
+        <main class="course-container">
+            
+            <!-- Cabeçalho descritivo do curso -->
+            <div class="course-header">
+                <h1>Administrando Banco de Dados</h1>
+                <p>Aprenda os conceitos fundamentais para gerenciar, estruturar e otimizar bancos de dados relacionais com eficiência e segurança no mercado atual.</p>
+                
+                <div class="course-meta">
+                    <div><i class="fa-regular fa-clock" style="color: var(--color-primary);"></i> Carga Horária: <strong>20 horas</strong></div>
+                    <div><i class="fa-solid fa-signal" style="color: var(--color-primary);"></i> Nível: <strong>Intermediário</strong></div>
+                    <div><i class="fa-solid fa-certificate" style="color: var(--color-primary);"></i> Com Certificado</div>
+                </div>
+            </div>
+
+            <!-- Grade de Conteúdos e Inscrição -->
+            <div class="course-content-grid">
+                
+                <!-- Coluna Esquerda: Detalhes e Ementa -->
+                <div>
+                    <section class="card-section">
+                        <h3>Sobre o Curso</h3>
+                        <p>Este curso foi desenhado para capacitar profissionais e estudantes a lidarem com os principais desafios de infraestrutura de dados. Você entenderá desde modelagem relacional até práticas de manutenção, ajustes de performance e segurança avançada.</p>
+                    </section>
+
+                    <section class="card-section">
+                        <h3>Conteúdo Programático</h3>
+                        <ul>
+                            <li>Módulo 1: Introdução aos Sistemas de Bancos de Dados Relacionais</li>
+                            <li>Módulo 2: Modelagem de Dados conceitual, lógica e física</li>
+                            <li>Módulo 3: Comandos Essenciais e Consultas Avançadas (SQL)</li>
+                            <li>Módulo 4: Rotinas de Manutenção, Backup e Recuperação</li>
+                            <li>Módulo 5: Segurança e Controle de Acesso de Usuários</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- Coluna Direita: Box de Inscrição -->
+                <div>
+                    <aside class="sidebar-card">
+                        <h3>Garanta sua vaga</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 20px;">Estude no seu próprio ritmo e obtenha seu certificado ao concluir o conteúdo.</p>
+                        <a href="#" class="btn-enroll">Inscreva-se Agora</a>
+                    </aside>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script opcional para funcionamento do menu mobile caso clique no botão toggle -->
+    <script>
+        const menuToggle = document.getElementById('menu_toggle');
+        const topbarLinks = document.getElementById('topbar_links');
+
+        menuToggle.addEventListener('click', () => {
+            topbarLinks.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
