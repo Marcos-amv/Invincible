@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre a Plataforma - Invincible</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/css/cursos.css">
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==========================================
+           ESTILOS ESPECÍFICOS DA PÁGINA SOBRE
+           ========================================== */
+
+        .hero-section {
+            display: flex;
+            align-items: stretch;
+            background-color: var(--color-surface);
+            min-height: 480px;
+        }
+
+        .hero-text-container {
+            flex: 1;
+            padding: 50px 6% 40px 8%;
+            max-width: 750px;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--color-text);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            position: relative;
+            min-height: 350px;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-block {
+            margin-bottom: 40px;
+        }
+
+        .section-block h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 15px;
+        }
+
+        .section-block p {
+            color: #495057;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        /* Rodapé Dark */
+        #footer {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 50px 8% 20px 8%;
+            margin-top: auto;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #e9ecef;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Busca no Topbar */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin: 0 20px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 0.9rem;
+            width: 180px;
+        }
+
+        .search-box input::placeholder {
+            color: #adb5bd;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .hero-section {
+                flex-direction: column;
+            }
+            .hero-text-container {
+                max-width: 100%;
+                padding: 40px 5%;
+            }
+            .search-box {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <!-- Topbar com barra de pesquisa -->
+        <header id="topbar">
+            <a href="#" id="brand">
+                <span id="brand_name">INVINCIBLE</span>
+                <span id="brand_subtitle">Plataforma Educacional</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" placeholder="Digite sua busca...">
+                <button aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <button id="menu_toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul id="topbar_links">
+                <li class="topbar-item"><a href="#">Início</a></li>
+                <li class="topbar-item"><a href="#">Cursos</a></li>
+                <li class="topbar-item active"><a href="#">Sobre</a></li>
+                <li class="topbar-item"><a href="#">Ajuda</a></li>
+            </ul>
+        </header>
+
+        <!-- Seção de Apresentação (Hero Banner) -->
+        <section class="hero-section">
+            <div class="hero-text-container">
+                <h1 class="hero-title">Plataforma Educacional Invincible</h1>
+                <p class="hero-subtitle">Um portal educacional que favorece a aprendizagem e o desenvolvimento pessoal.</p>
+                
+                <div class="section-block" style="margin-top: 30px;">
+                    <h3>Quem somos</h3>
+                    <p>Criada para desmistificar o conhecimento técnico e financeiro, a plataforma Invincible é focada na formação continuada e na qualificação profissional acessível e simplificada.</p>
+                    <p>Organizados em trilhas de conhecimento, os cursos abrangem áreas estratégicas como Educação Financeira, Programação, Tecnologia da Informação e Gestão Pessoal.</p>
+                </div>
+            </div>
+
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Estudantes em ambiente de aprendizagem">
+            </div>
+        </section>
+
+        <!-- Conteúdo Textual e Legislação -->
+        <main class="content-section">
+            <div class="section-block">
+                <p>A arquitetura digital da nossa plataforma favorece a autogestão do estudo, por isso, disponibiliza um ambiente completo que respeita o ritmo e a capacidade de aprendizagem de cada pessoa.</p>
+                <p>Nossa missão é oferecer educação online de qualidade, acessível e focada no desenvolvimento de competências práticas para a vida, promovendo autonomia e planejamento financeiro.</p>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #e9ecef; margin: 40px 0;">
+
+            <div class="section-block">
+                <h3>Legislação e Cursos Livres</h3>
+                <p>No âmbito da legislação nacional, nossos treinamentos enquadram-se na categoria de <strong>"cursos livres"</strong>. Esta modalidade não exige autorização prévia de órgãos reguladores, permitindo maior agilidade na atualização dos conteúdos programáticos conforme as demandas do mercado.</p>
+                <p>Os cursos livres oferecidos possibilitam a aprendizagem autônoma e emitem certificados informando a respectiva carga horária e ementa, ideais para enriquecer currículos e comprovar horas complementares.</p>
+                <p>Todos os certificados emitidos contam com código de validação digital para checagem de autenticidade diretamente em nosso portal.</p>
+            </div>
+        </main>
+
+        <!-- Rodapé Escuro -->
+        <footer id="footer">
+            <div class="footer-brand">
+                <i class="fa-solid fa-graduation-cap" style="color: var(--color-primary);"></i>
+                INVINCIBLE | escola virtual
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Precisa de ajuda?</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fa-regular fa-circle-question"></i> Perguntas frequentes</a></li>
+                        <li><a href="#"><i class="fa-solid fa-certificate"></i> Validação de Certificado</a></li>
+                        <li><a href="#"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Privacidade & Termos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Diretiva de Privacidade</a></li>
+                        <li><a href="#"><i class="fa-regular fa-file-lines"></i> Termos e Condições de Uso</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Escola Virtual</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Catálogo de Cursos</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; Invincible Escola Virtual - Todos os direitos reservados.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle do menu mobile
+        const menuToggle = document.getElementById('menu_toggle');
+        const topbarLinks = document.getElementById('topbar_links');
+
+        menuToggle.addEventListener('click', () => {
+            topbarLinks.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
