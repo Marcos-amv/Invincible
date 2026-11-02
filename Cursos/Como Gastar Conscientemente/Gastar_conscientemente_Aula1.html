@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Gastar Conscientemente - Aula II</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO I – QUAL É O OBJETIVO DE
+ADMINISTRAR O MEU DINHEIRO?</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 21 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo I &bull; Aula 01</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+                    <h2 id="introducao">Introdução</h2>
+                    <p>Vamos começar com uma breve história. <strong></strong>.</p>
+                    <P>Franco entende bastante sobre finanças pessoais. Por isso mesmo, tornou-se consultor
+                    financeiro informal de amigos e colegas de trabalho. Alguns desses colegas não entediam os
+                    significados mais importantes de finanças pessoais e consumo consciente. Certo dia, um amigo
+                    confessou que, para compensar o estresse do dia a dia, saía às compras e gastava dinheiro.
+                    Depois, não conseguia pagar todas as contas do mês</P>
+
+                    <p><strong>Franco:</strong> Você realmente acredita que seu bem-estar depende de seu nível de consumo?</p>
+
+                    <p><strong>Paulo:</strong> Não, mas quando não estou bem, consumir torna-se um escape</p>
+
+                    <p><strong>Franco:</strong> Muitas pessoas agem da mesma forma. Contudo, reconhecer que o consumismo não é
+                    a solução para os problemas e que a riqueza não é condição de bem-estar já é um bom início
+                    para mudar esse comportamento, Paulo.</p>
+
+                    <p>Você acredita na relação direta entre felicidade e riqueza? Qual é a sua atitude em relação ao
+                    consumo? Neste curso, vamos tratar da questão do consumo consciente e da relação das pessoas
+                    com as suas finanças. </p>
+                    
+                    <h2 id="objetivo-dinheiro">Objetivo da administração do dinheiro</h2>
+                    <p>Ter uma vida financeira mais organizada evita conflitos familiares e problemas com dívidas.
+                    Além disso, possibilita uma vida melhor. Uma melhor gestão de nosso próprio dinheiro nos leva a
+                    consumir com prazer, estar preparados para uma emergência e viver bem no período da
+                    aposentadoria.</p>
+
+                    <p>A palavra-chave que permite a administração de nossas finanças é organização. O primeiro
+                    passo da organização é o planejamento. Para isso:</p>
+
+                    <ul>
+                        <li><strong>Defina objetivos;</strong></li>
+                        <li><strong>Faça um orçamento;</strong></li>
+                        <li><strong>respeite o orçamento e gaste menos do que ganha</strong></li>
+                    </ul>
+
+                    <div class="callout-box tip">
+                        <strong>Dica Invincible:</strong> Antes de comprar algo, pergunte-se: “Eu realmente preciso disso ou estou comprando por impulso?”. Organize seu orçamento, defina prioridades e evite gastar mais do que ganha. Assim, você cuida do seu dinheiro e evita dívidas.
+                    </div>
+
+                    <p>O planejamento é um processo desenvolvido para alcançarmos uma situação desejada de
+                    modo mais eficiente e efetivo. Dessa forma, planejar é tomar a decisão hoje sobre algo que
+                    acontecerá no futuro. O ponto inicial é o conhecimento dos objetivos, das prioridades, da renda e
+                    dos gastos da família. </p>
+
+                    <p>Para saber mais sobre como preparar o seu orçamento e se familiarizar com os termos e
+                    conceitos apresentado aqui recomendamos que acesse o curso – <a href="/previa_Cursos/Orcamento_Familiar.html">Como organizar o orçamento familiar.</a></p>
+
+                    <h2 id="consumo-consciente">Consumo consciente</h2>
+                    <p>Qual é o significado de consumo consciente? O termo consumo consciente pode ser abordado
+                    de maneiras diferentes: consumo com vistas à sustentabilidade do planeta e consumo na
+                    perspectiva econômico-financeira</p>
+                    
+                    <h3>Consumo de recursos e produtos</h3>
+                    <p>Aqui, a preocupação é com a relação produção-consumo. Uma das maneiras de aplicarmos
+                    o consumo consciente é realizar gastos dentro de condições que favoreçam a sustentabilidade do
+                    planeta e os recursos naturais. </p>
+
+                    <p>Dependendo do que se produz e como se produz, consomem-se insumos naturais gerando
+                    resíduos. Os produtos, por sua vez, são consumidos, o que gera mais resíduos. Muitas vezes, a
+                    relação entre produção e consumo afeta o estado geral do meio ambiente, levando a desperdício
+                    de água, emissão de CO2, desmatamento de florestas. A grande preocupação é a busca do
+                    desenvolvimento sustentável.</p>
+
+                    <p>Outra maneira de consideramos o consumo consciente é administrar melhor como
+                    gastamos nosso dinheiro. Vamos tratar, basicamente, da relação de gastos para possibilitar uma
+                    vida melhor sem considerar os problemas trazidos pelo descontrole financeiro</p>
+
+                    <div class="callout-box tip">
+                        <strong>Dica da Invincible:</strong> Antes de comprar, pense também no impacto da sua escolha para o meio ambiente. Evite desperdícios, reutilize produtos sempre que possível e compre apenas o necessário. Lembre-se: viver bem não significa consumir mais, mas fazer escolhas melhores!
+                    </div>
+
+                    <h2 id="conclusao">Conclusão</h2>
+                    <p>Administrar o dinheiro de forma consciente vai muito além de controlar gastos: significa planejar o futuro, definir prioridades e fazer escolhas que contribuam para o nosso bem-estar. Para isso, é fundamental organizar o orçamento, respeitar nossos limites financeiros e gastar menos do que ganhamos. Além disso, devemos refletir sobre nossos hábitos de consumo, evitando compras por impulso e valorizando práticas sustentáveis que preservem os recursos naturais. <strong>O verdadeiro equilíbrio financeiro não está em consumir cada vez mais, mas em utilizar o dinheiro de maneira responsável, atendendo às nossas necessidades e construindo uma vida mais tranquila e sustentável.</strong></p>
+                </div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Gastar_conscientemente_Aula2.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Educação Financeira</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <span class="progress-text">1 de 5 aulas concluídas (20%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                
+                <!-- Módulo 1 -->
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – QUAL É O OBJETIVO DE
+ADMINISTRAR O MEU DINHEIRO?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#introducao">
+                                <i class="fa-solid fa-circle-check status-icon" style="color: #198754;"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">8 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item completed">
+                            <a href="#objetivo-dinheiro">
+                                <i class="fa-solid fa-circle-check status-icon" style="color: #198754;"></i>
+                                <span>02. Objetivo da administração do dinheiro</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item completed">
+                            <a href="#consumo-consciente">
+                                <i class="fa-solid fa-circle-check status-icon" style="color: #198754;"></i>
+                                <span>03. Consumo consciente</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item completed">
+                            <a href="#conclusao">
+                                <i class="fa-solid fa-circle-check status-icon" style="color: #198754;"></i>
+                                <span>04. Conclusão</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – EU PRECISO DISSO OU EU QUERO ISSO?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="#introducao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#lidar-dinheiro">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Como lidar com o dinheiro</span>
+                                <span class="lesson-duration">8 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#recursos-proprios">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Viver com os próprios recursos</span>
+                                <span class="lesson-duration">8 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#conclusao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Conclusão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – DEVO COMPRAR À VISTA OU NO CRÉDITO?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula3.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula3.html#cartao-credito">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Cartão de crédito</span>
+                                <span class="lesson-duration">8 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula3.html#tipos-credito">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Tipos de crédito</span>
+                                <span class="lesson-duration">10 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula3.html#endividamento">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Como sair do endividamento</span>
+                                <span class="lesson-duration">6 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO IV – O CONSUMO ME FAZ MAIS FELIZ?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula4.html#consumo-felicidade">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Consumo e felicidade</span>
+                                <span class="lesson-duration">7 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula4.html#dicas-finais">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Dicas para uma vida financeira melhor</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Gastar_conscientemente_Aula4.html#bibliografia">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Bibliografia</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

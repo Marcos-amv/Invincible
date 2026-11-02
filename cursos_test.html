@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1: Diagnóstico Financeiro - Invincible</title>
+    <!-- CSS do Projeto -->
+    <link rel="stylesheet" href="/css/cursos.css">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           ESTILOS ESPECÍFICOS DA SALA DE AULA (PLAYER)
+           ========================================== */
+
+        /* Layout da Sala de Aula: Conteúdo principal + Menu lateral de Módulos */
+        .classroom-container {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            min-height: calc(100vh - 76px);
+        }
+
+        /* 1. Área Principal (Vídeo e Conteúdo) */
+        .lesson-main {
+            flex: 1;
+            padding: 30px 4%;
+            background-color: var(--color-background);
+            overflow-y: auto;
+        }
+
+        /* Container do Player de Vídeo Responsivo (16:9) */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            background-color: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            margin-bottom: 24px;
+        }
+
+        .video-wrapper iframe, 
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Cabeçalho e Controles da Aula */
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lesson-title-area h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 0 0 6px 0;
+        }
+
+        .lesson-breadcrumb {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Botões de Ação e Navegação */
+        .lesson-actions {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: 1px solid var(--border-color);
+            background-color: var(--color-surface);
+            color: var(--color-text);
+        }
+
+        .btn-nav:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-complete {
+            background-color: #198754;
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-complete:hover {
+            background-color: #157347;
+        }
+
+        .btn-complete.done {
+            background-color: #0d6efd;
+        }
+
+        /* Abas de Conteúdo Complementar (Descrição, Anexos, Dúvidas) */
+        .lesson-tabs-container {
+            background: var(--color-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .lesson-tabs-nav {
+            display: flex;
+            gap: 15px;
+            border-bottom: 2px solid #f1f3f5;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all var(--transition-fast);
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #495057;
+        }
+
+        /* Lista de Arquivos para Download */
+        .download-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .download-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            transition: background var(--transition-fast);
+        }
+
+        .download-item:hover {
+            background: #e9ecef;
+        }
+
+        /* 2. Menu Lateral de Módulos e Aulas (Sidebar) */
+        .playlist-sidebar {
+            width: 380px;
+            background-color: var(--color-surface);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .playlist-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #f8f9fa;
+        }
+
+        .playlist-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: var(--color-text);
+        }
+
+        /* Barra de Progresso do Curso */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 40%; /* Exemplo: 40% concluído */
+            background-color: #198754;
+            transition: width var(--transition-normal);
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Lista Acordeão dos Módulos */
+        .modules-accordion {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .module-group {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .module-title {
+            padding: 16px 20px;
+            background: #f8f9fa;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--color-text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-lessons {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lesson-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: #495057;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-left: 4px solid transparent;
+            transition: background var(--transition-fast);
+        }
+
+        .lesson-item a:hover {
+            background-color: #f1f3f5;
+        }
+
+        /* Aula Atual Ativa */
+        .lesson-item.active a {
+            background-color: #e7f1ff;
+            color: var(--color-primary);
+            font-weight: 600;
+            border-left-color: var(--color-primary);
+        }
+
+        .lesson-item i.status-icon {
+            font-size: 0.9rem;
+            color: #adb5bd;
+        }
+
+        .lesson-item.completed i.status-icon {
+            color: #198754;
+        }
+
+        .lesson-duration {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #868e96;
+        }
+
+        /* Responsividade para Telas Menores */
+        @media (max-width: 1024px) {
+            .classroom-container {
+                flex-direction: column;
+            }
+            .playlist-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+            .lesson-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .lesson-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <!-- Topbar Superior Invincible -->
+        <header id="topbar">
+            <a href="#" id="brand">
+                <span id="brand_name">INVINCIBLE</span>
+                <span id="brand_subtitle">Plataforma Educacional</span>
+            </a>
+
+            <button id="menu_toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul id="topbar_links">
+                <li class="topbar-item"><a href="#"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li class="topbar-item active"><a href="#"><i class="fa-solid fa-book-open"></i> Meus Cursos</a></li>
+                <li class="topbar-item"><a href="#"><i class="fa-solid fa-user"></i> Perfil</a></li>
+            </ul>
+        </header>
+
+        <!-- Ambiente da Sala de Aula -->
+        <div class="classroom-container">
+            
+            <!-- 1. ÁREA DO VÍDEO E CONTEÚDO (ESQUERDA) -->
+            <main class="lesson-main">
+                
+                <!-- Player de Vídeo -->
+                <div class="video-wrapper">
+                    <!-- Substitua o src pelo seu vídeo do Vimeo, YouTube ou servidor -->
+                    <iframe src="https://www.youtube.com/watch?v=GARStgFl90g" title="Player de Vídeo da Aula" allowfullscreen></iframe>
+                </div>
+
+                <!-- Título e Navegação de Aulas -->
+                <div class="lesson-header">
+                    <div class="lesson-title-area">
+                        <span class="lesson-breadcrumb">Módulo 1 &bull; Aula 01</span>
+                        <h1>Diagnóstico Financeiro: Mapeando Entradas e Saídas</h1>
+                    </div>
+
+                    <div class="lesson-actions">
+                        <button class="btn-nav"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                        <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Concluir Aula</button>
+                        <button class="btn-nav">Próxima <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Abas Rápidas (Visão Geral, Anexos, Dúvidas) -->
+                <div class="lesson-tabs-container">
+                    <div class="lesson-tabs-nav">
+                        <button class="tab-btn active" onclick="switchTab('descricao')">Descrição da Aula</button>
+                        <button class="tab-btn" onclick="switchTab('materiais')">Materiais de Apoio (2)</button>
+                    </div>
+
+                    <!-- Conteúdo da Aba 1: Descrição -->
+                    <div id="tab-descricao" class="tab-content">
+                        <p>Nesta primeira aula do curso de <strong>Educação Financeira</strong>, você aprenderá a realizar o levantamento detalhado das suas finanças. Vamos analisar todas as fontes de renda e classificar os gastos essenciais e supérfluos.</p>
+                        <p><strong>Pontos-chave abordados:</strong></p>
+                        <ul>
+                            <li>Identificação de ralos financeiros invisíveis.</li>
+                            <li>Diferença entre gastos fixos, variáveis e eventuais.</li>
+                            <li>Como preencher a planilha de diagnóstico inicial.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Conteúdo da Aba 2: Materiais (Oculto por padrão via script) -->
+                    <div id="tab-materiais" class="tab-content" style="display: none;">
+                        <ul class="download-list">
+                            <li>
+                                <a href="#" class="download-item">
+                                    <span><i class="fa-regular fa-file-excel" style="color: #198754; margin-right: 8px;"></i> Planilha de Diagnóstico Financeiro.xlsx</span>
+                                    <i class="fa-solid fa-download"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="download-item">
+                                    <span><i class="fa-regular fa-file-pdf" style="color: #dc3545; margin-right: 8px;"></i> Guia Prático de Classificação de Gastos.pdf</span>
+                                    <i class="fa-solid fa-download"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+            <aside class="playlist-sidebar">
+                
+                <div class="playlist-header">
+                    <h2>Educação Financeira</h2>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <span class="progress-text">2 de 5 aulas concluídas (40%)</span>
+                </div>
+
+                <!-- Lista de Conteúdos -->
+                <div class="modules-accordion">
+                    
+                    <!-- Módulo 1 -->
+                    <div class="module-group">
+                        <div class="module-title">
+                            <span>Módulo 1: Diagnóstico Financeiro</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <ul class="module-lessons">
+                            <!-- Aula Concluída -->
+                            <li class="lesson-item completed">
+                                <a href="#">
+                                    <i class="fa-solid fa-circle-check status-icon"></i>
+                                    <span>01. Introdução ao Diagnóstico</span>
+                                    <span class="lesson-duration">12 min</span>
+                                </a>
+                            </li>
+                            <!-- Aula Atual Ativa -->
+                            <li class="lesson-item active">
+                                <a href="#">
+                                    <i class="fa-solid fa-circle-play status-icon"></i>
+                                    <span>02. Mapeando Entradas e Saídas</span>
+                                    <span class="lesson-duration">18 min</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Módulo 2 -->
+                    <div class="module-group">
+                        <div class="module-title">
+                            <span>Módulo 2: O Poder do Orçamento</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <ul class="module-lessons">
+                            <li class="lesson-item">
+                                <a href="#">
+                                    <i class="fa-regular fa-circle status-icon"></i>
+                                    <span>03. Metodologias de Controle</span>
+                                    <span class="lesson-duration">15 min</span>
+                                </a>
+                            </li>
+                            <li class="lesson-item">
+                                <a href="#">
+                                    <i class="fa-regular fa-circle status-icon"></i>
+                                    <span>04. Ajustando o Planejamento</span>
+                                    <span class="lesson-duration">20 min</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Módulo 3 -->
+                    <div class="module-group">
+                        <div class
