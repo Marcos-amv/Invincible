@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Fazer Investimentos 2 - Módulo III</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO III – PROPENSÃO AO RISCO</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 6 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo III &bull; Aula 03</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="especulacao">Especulação</h2>
+<p>Neste módulo, vamos tratar da propensão do investidor ao risco.</p>
+<p>Para muitos, o termo <em>especulação</em> tem conotação ruim. Precisamos entender que o especulador é um investidor com muito apetite para o risco. No mercado financeiro, <em>especular</em> é um termo muito próximo a <em>jogar</em>: jogamos esperando ganhar. Especular é para poucos. Algumas condições são necessárias:</p>
+<ul>
+<li>ter um montante razoável de dinheiro – existe o risco de essa quantia desaparecer quando aplicada;</li>
+<li>possuir alta tolerância à volatilidade e</li>
+<li>suportar constantes alterações nos preços.</li>
+</ul>
+<p>Aplicar em ambientes de alta volatilidade significa buscar uma recompensa – palavra adequada porque corremos alto grau de risco e queremos uma compensação pela grande exposição à perda. Nessa hora, podemos cometer as maiores inconsequências: comprar na alta e vender na baixa, sair da posição quando os preços já estão no fundo do poço ou voltar para a posição de alta quando os preços estão prestes a cair novamente.</p>
+<p>Em ambiente de alta volatilidade, podemos segmentar, de maneira simples e extremada, os investidores em dois tipos:</p>
+<ul>
+<li><strong>Investidor médio:</strong> sem grandes conhecimentos sobre investimentos e sem tempo para se dedicar às análises sobre empresas e mercados.</li>
+<li><strong>Especulador:</strong> investidor, profissional ou não, com fortes conhecimentos de mercado e disponibilidade de tempo para se dedicar às operações.</li>
+</ul>
+<p>Podemos apelidar o perfil especulador de perfil James Bond. Ele deve decidir de maneira rápida e certeira e, a despeito do apetite ao risco, precisa de:</p>
+<ul>
+<li><strong>Conhecimento de mercado:</strong> técnico, para saber ler os acontecimentos e tomar decisões acertadas.</li>
+<li><strong>Disciplina:</strong> investir de forma especulativa exige organização, ordem e sistematização.</li>
+<li><strong>Tempo disponível:</strong> para ler muito, realizar análises, buscar informações e estar sempre on-line; enquanto o mercado estiver aberto, o especulador deve estar atuante.</li>
+<li><strong>Timing:</strong> o senso de agir no momento certo, que só se conquista com a experiência.</li>
+</ul>
+<p>Tecnologia à disposição é essencial. Quem opera com esse perfil dá pouca atenção à análise fundamentalista: sua atuação é baseada em notícias de mercado e análise técnica, e os gráficos são as suas fontes inspiradoras. O especulador não se interessa pela diversificação, pois ela pode eliminar os ganhos de alguns investimentos com a perda em outros, e a carteira teria um retorno normal.</p>
+<p>No caso dos investidores médios, o grande erro é abandonar as estratégias de longo prazo por influência de flutuações de preços. Principalmente por falta de conhecimento, muitos não têm estratégia alguma, e a maioria sequer mantém uma carteira bem diversificada. Esses investidores adoram dicas de cocheira e alteram as suas posições com base em qualquer notícia, e a chance de sofrerem perdas é muito grande.</p>
+
+<h2 id="investimento-valor">Investimento de valor</h2>
+<p>O investimento de valor é uma abordagem muito adequada para o investidor com menor propensão ao risco, oposto do especulador. Tem perspectiva de longo prazo e duas características que a definem: <strong>disciplina</strong> e <strong>paciência</strong>.</p>
+<p>Usualmente, o investidor de valor aplica o dinheiro em títulos que não são populares ou que não são amplamente acompanhados pelos outros agentes de mercado. A abordagem lida com os conceitos de valor intrínseco, margem de segurança e análise fundamental, tratados na literatura clássica por Benjamin Graham e David Dodd (1934) e por um dos seus maiores entusiastas, o megainvestidor Warren Buffett.</p>
+<p>Warren Buffett – investidor, industrialista e filantropo, nascido em Omaha, nos Estados Unidos, em agosto de 1930 – é o principal acionista, presidente do conselho e diretor executivo da Berkshire Hathaway, companhia americana com vasta gama de empresas. As duas regras básicas da sua filosofia:</p>
+<ul>
+<li><strong>Regra nº 1:</strong> nunca perca dinheiro e</li>
+<li><strong>Regra nº 2:</strong> nunca esqueça a regra nº 1.</li>
+</ul>
+<div class="callout-box">Dou grande importância à certeza. Toda a noção de fator de risco não faz o menor sentido para mim. Não se faz negócio quando o risco é significativo. Mas não é arriscado comprar títulos por uma fração do seu valor real. O risco está em não saber o que você está fazendo. <em>(LOWE, 2008, p. 105)</em></div>
+<p>O investidor de valor deve mirar no longo prazo e entender que é essencial estruturar uma estratégia de investimentos. Levar máximas de finanças ao pé da letra é um erro comum. Por exemplo, o investidor médio que assume como absoluto o mito de que sempre devemos realizar o prejuízo esquece que isso é algo feito dentro de uma estratégia. Não podemos confundir prejuízo econômico com prejuízo financeiro: sentimos no bolso apenas o segundo, e esse, sim, é irrecuperável.</p>
+
+<h2 id="conclusao">Conclusão</h2>
+<p>Investir e enriquecer com investimentos é o sonho das pessoas. O problema é que muitos acreditam que isso é possível do dia para a noite, e sabemos que isso não é verdade.</p>
+<p>Muitos investidores têm um conceito preexistente no seu modo de investir. Quem nunca ouviu os famosos mitos dos investimentos, máximas ou axiomas de investimentos? O traço comum a todos eles é que instigam nosso comportamento, pois contêm algo de nossa natureza – esperança, ganância, medo. Os mitos são expostos ao longo de histórias, obviamente, de sucesso. Algumas se baseiam em testes empíricos; outras contêm um personagem importante, como Paul Getty, que fez US$ 1 bi no início do século XX, ou W. Buffett, presente em todas as listas dos mais ricos do mundo. Sempre há verdades nessas histórias, mas nem sempre podem ser replicadas, pois dependem do ambiente econômico, do perfil do investidor e até do fator sorte.</p>
+<div class="callout-box warning">Preocupação não é doença, mas sinal de saúde. Se você não está preocupado, não está arriscando o bastante.<br>Somente compre ações que cresceram muito nos meses anteriores; esse crescimento vai induzir outros a também comprarem. Será uma profecia altorrealizável.<br>Resista à tentação das diversificações.<br>Comprei na alta. Agora que caiu, vou comprar mais, porque, na média, estou bem [sic].<br>O mercado, como Deus, ajuda aqueles que o ajudam.<br>Não importa o que os professores dizem.<br><em>(Buffett, W.)</em></div>
+<p>Muitas publicações ou cursos orientam os investidores com divisões predeterminadas para definir a carteira, como se fossem máximas: porcentagens para renda fixa e renda variável e para as classes de ativos, como se isso pudesse ser generalizado. As pessoas têm rendas diferentes, modos diversos de viver, culturas diferentes, enfim, condutas financeiras das mais diversas. Como podemos preestabelecer combinações?</p>
+<p>Investir exige muito planejamento, disciplina e conhecimento – essa receita é indicada para todos. Uma boa saída para conviver com esse contexto é lembrar-se de Aristóteles, que dizia: <strong>“A virtude está no meio”</strong>.</p>
+<p>Chegamos ao fim deste curso! Esperamos que você esteja confiante para fazer os seus investimentos.</p>
+<div class="callout-box tip"><strong>Bibliografia:</strong> GARCIA, Fabio Gallo; EID JUNIOR, William. <em>Como fazer Investimentos</em>. São Paulo: Publifolha, 2001. LOWE, Janet. <em>Warren Buffett: Lições do maior de todos os investidores</em>. Rio de Janeiro: Elsevier, 2008. Sites: Receita Federal (<a href="http://receita.economia.gov.br/">receita.economia.gov.br</a>) e B3 (<a href="http://www.b3.com.br/pt_br/">b3.com.br</a>). Material original: GARCIA, Fabio Gallo. <em>Como fazer investimentos 2</em>. Rio de Janeiro: FGV, 2022.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_fazer_investimentos2_Aula2.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <a href="/Cursos/Como Fazer Investimentos 2/Como_fazer_investimentos2_conclusao.html" class="btn-nav btn-complete">
+                    <i class="fa-solid fa-check"></i> Marcar como Lida
+                    </a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Fazer Investimentos 2</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – CARTEIRA DE INVESTIMENTOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula1.html#acoes-ou-renda-fixa">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Investimentos em ações ou em renda fixa?</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – TIPOS DE INVESTIMENTOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#acoes">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Investimentos em ações</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#fundos-acoes">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Investimento em fundos de ações</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#direto-bolsa">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Investimento direto na Bolsa de Valores</span>
+                                <span class="lesson-duration">6 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#derivados">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Investimentos em derivados</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#ouro">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>05. Investimentos em ouro</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula2.html#exoticos">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>06. Investimentos exóticos</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – PROPENSÃO AO RISCO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#especulacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Especulação</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#investimento-valor">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Investimento de valor</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#conclusao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Conclusão</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

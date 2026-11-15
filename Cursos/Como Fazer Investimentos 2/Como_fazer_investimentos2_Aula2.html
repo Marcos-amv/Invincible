@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Fazer Investimentos 2 - Módulo II</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO II – TIPOS DE INVESTIMENTOS</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 16 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo II &bull; Aula 02</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="acoes">Investimentos em ações</h2>
+<p>Neste módulo, vamos analisar três tipos de investimentos em renda variável: ações, derivados e ouro.</p>
+<p>Em mercado de capitais, existe uma máxima: “comprar na baixa e vender na alta”. No entanto, saber quando é a baixa e quando é a alta não é tão simples. Mesmo para os especialistas, é muito difícil identificar o momento exato de comprar ou vender uma ação.</p>
+<p>Decidir sobre quais ações comprar passa, primeiramente, pela análise da nossa intenção e do horizonte de tempo do investimento. Existem dois tipos de ações – ordinárias e preferenciais (para recordar os conceitos, acesse o curso <a href="Como_fazer_investimentos_Aula1.html">Como fazer investimentos – básico</a>). Se a perspectiva é de longo prazo e o interesse é obter um fluxo constante de recebimentos, como dividendos, o mais indicado será, de forma geral, a ação preferencial.</p>
+<p>Quem compra uma ação vai ganhar ou perder conforme o seu desempenho futuro. Quando compramos uma ação, estamos comprando expectativas, e não o seu desempenho passado. Os ganhos realizados no passado podem não se repetir.</p>
+<p>Devemos ainda nos perguntar: devo aplicar o meu dinheiro diretamente em ações ou por meio de um fundo de ações? O investimento direto depende do nível de conhecimento e da disponibilidade de tempo.</p>
+
+<h2 id="fundos-acoes">Investimento em fundos de ações</h2>
+<p>Realizar investimentos por meio de fundos traz vantagens, principalmente para o pequeno investidor: gestão profissional, ganhos de escala, diversificação de risco, redução de custos, acesso fácil e flexibilidade. Ao escolher um fundo mútuo de investimento, devemos considerar:</p>
+<h3>a) Desempenho</h3>
+<p>Devemos levar em consideração a relação risco versus retorno, ou seja, a rentabilidade face ao risco, e ter cautela com ofertas que trazem somente a rentabilidade, sem mencionar o risco. Uma das medidas mais conhecidas é o <strong>índice Sharpe</strong>, que verifica o desempenho do fundo comparando risco e retorno, usualmente frente a uma taxa mínima de referência, como o CDI. Quanto maior o índice, maior a eficiência do fundo em relação ao risco assumido. Consultar os rankings da Anbima – Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais –, da Revista Exame, entre outros, também é uma forma adequada de análise.</p>
+<h3>b) Gestão da carteira</h3>
+<p>Devemos saber qual é o modelo de gestão de ativos do fundo. Na <strong>gestão ativa</strong>, o gestor altera constantemente a carteira buscando o melhor desempenho. Na <strong>gestão passiva</strong>, a carteira é gerida buscando o mesmo resultado de um <em>benchmark</em>, por exemplo, o Ibovespa. Assim, estamos cientes do risco a que estaremos sujeitos.</p>
+<h3>c) Alavancagem</h3>
+<p>Um fundo é considerado alavancado sempre que existir possibilidade de perda superior ao seu patrimônio. O regulamento determina o limite de alavancagem. Há casos de alavancagem de, por exemplo, 300%: o investidor pode perder toda a aplicação e ainda ter de despender recursos equivalentes a duas vezes o montante inicialmente aplicado para cobrir os prejuízos. Quanto mais alavancado o fundo, maior o seu nível de risco.</p>
+<h3>d) Prospecto de venda</h3>
+<p>Documento explicativo do funcionamento do fundo, que divulga ao público as principais características da política de investimento e os riscos envolvidos.</p>
+<h3>e) Regulamento</h3>
+<p>O investidor é regido pelo regulamento e tem o direito de recebê-lo. Ele deve conter as normas, os direitos e deveres das partes, a política de investimento, entre outras informações.</p>
+
+<h2 id="direto-bolsa">Investimento direto na Bolsa de Valores</h2>
+<p>Para criar nossa própria carteira de ações, precisamos ter alguns conhecimentos básicos e de mercado.</p>
+<h3>a) Diversificação</h3>
+<p>Para uma carteira ser considerada bem diversificada, ela tem de ter um mínimo de ações, de diferentes setores, devido à correlação. O risco total das ações pode ser dividido em duas partes:</p>
+<ul>
+<li><strong>Risco diversificável (não sistemático):</strong> risco específico da empresa. É a parte do risco de uma ação que é eliminada quando juntamos, na mesma carteira, várias ações.</li>
+<li><strong>Risco não diversificável (sistemático):</strong> conhecido como Beta (β). É a parte do risco total que permanece após a diversificação.</li>
+</ul>
+<h3>b) Formas de análise de ações</h3>
+<ul>
+<li><strong>Escola fundamentalista:</strong> busca avaliar o valor intrínseco dos títulos por meio dos fundamentos da empresa, que dependem das condições macroeconômicas, setoriais e da própria empresa.</li>
+<li><strong>Escola técnica (grafista):</strong> pela análise de gráficos do desempenho anterior das ações, avalia se a tendência é de alta ou de baixa e determina se é hora de vender ou comprar.</li>
+</ul>
+<h3>c) Compra de ações</h3>
+<p>O cliente pode optar entre dois caminhos para dar uma ordem de compra ou venda: dar a ordem à sua corretora, que atua no pregão da Bolsa de Valores, ou atuar diretamente no pregão por meio do <em>home broker</em> – sistema via internet da B3 que permite enviar ordens de compra e venda pelo site de uma corretora.</p>
+<h3>d) Tipos de ordens</h3>
+<ul>
+<li><strong>Ordem a mercado:</strong> determina somente a quantidade e as características dos títulos; é executada ao preço de mercado vigente, assim que a corretora a recebe.</li>
+<li><strong>Ordem limitada:</strong> determina o preço máximo ou mínimo de compra ou venda; é executada por preço igual ou melhor.</li>
+<li><strong>Ordem administrada:</strong> o investidor especifica só a quantidade e as características dos valores; a execução fica a critério da corretora.</li>
+<li><strong>Ordem casada:</strong> compra de um título e venda de outro em conjunto.</li>
+<li><strong>Ordem de financiamento:</strong> compra ou venda de um título em um mercado e, ao mesmo tempo, venda ou compra do mesmo título em outro mercado, com vencimentos diferentes.</li>
+<li><strong>Ordem de on-stop:</strong> especifica o nível de preço a partir do qual a ordem deve ser executada. Uma ordem de compra deve ser executada quando, no caso de alta, ocorrer um negócio a preço igual ou superior ao especificado e, no caso de baixa, a preço igual ou inferior.</li>
+<li><strong>Ordem discricionária:</strong> dada por pessoa física ou jurídica que administra carteira de títulos, ou representa mais de um cliente, e estabelece as condições de execução. Após executada, indica o nome dos investidores, a quantidade atribuída a cada um e o preço.</li>
+</ul>
+<h3>e) Compra à vista e venda a termo</h3>
+<ul>
+<li><strong>Operações em margem:</strong> no mercado à vista, o investidor pode vender ações emprestadas por uma corretora ou tomar dinheiro emprestado para comprar ações.</li>
+<li><strong>Banco de títulos (BTC):</strong> serviço pelo qual investidores disponibilizam títulos para empréstimo e os interessados os tomam, mediante aporte de garantias.</li>
+</ul>
+<h3>f) Momento de compra</h3>
+<p>Nem sempre é fácil determinar o momento certo de comprar, de modo que devemos operar dentro de uma estratégia traçada para nossa carteira. <strong>Atenção:</strong> não devemos nos deixar levar por momentos de euforia de mercado.</p>
+<h3>g) Momento de venda</h3>
+<p>Uma estratégia interessante é a ordem de on-stop, que permite aproveitar possíveis ganhos e estabelecer um patamar máximo de perda em determinada ação.</p>
+<div class="callout-box"><strong>Exemplo:</strong> numa ação comprada por R$ 100, podemos estabelecer que o limite de perda seja de 5% e dar ao corretor uma ordem de on-stop para vender a ação, sem nos consultar, quando o preço atingir R$ 95. Em caso de alta, a ordem pode ser alterada para um valor mais alto, conforme os preços forem subindo.</div>
+<p>Assim, a ação será vendida rapidamente quando o preço cair, e os ganhos serão realizados enquanto o preço estiver em alta. Esse é o segredo para aumentar os ganhos e diminuir os prejuízos. Deixar que o corretor efetue a venda sem nos consultar inibe a tentação de esperar uma reversão da queda. Para isso, é imprescindível ser um investidor ativo.</p>
+<h3>h) Bolsa de Valores</h3>
+<p>Tem o objetivo de manter organizado o mercado de títulos e outros valores mobiliários – ações, cupons de ações, debêntures e derivativos. Possui autonomia financeira, patrimonial e administrativa, sob supervisão da CVM (Comissão de Valores Mobiliários) e seguindo as normas do CMN (Conselho Monetário Nacional). Apresenta as cotações, fiscaliza corretoras e outros agentes, divulga informações sobre as empresas e os negócios e proporciona liquidez e preços justos. Seus objetivos são:</p>
+<ul>
+<li>manter o mercado livre, aberto e organizado;</li>
+<li>realizar o pregão;</li>
+<li>registrar e liquidar operações;</li>
+<li>ser um sistema de negociação que permita liquidez ao mercado;</li>
+<li>fiscalizar o cumprimento das normas;</li>
+<li>divulgar as operações efetuadas e</li>
+<li>assegurar garantias aos títulos.</li>
+</ul>
+<h3>i) B3 – Brasil, Bolsa, Balcão</h3>
+<p>A B3 S.A. é uma das maiores provedoras de infraestrutura para o mercado financeiro do mundo em valor de mercado, oferecendo serviços de negociação (bolsa), pós-negociação (clearing), registro de operações de balcão e de financiamento de veículos e imóveis. Foi criada em março de 2017, da combinação entre a BM&amp;FBOVESPA (bolsa de valores, mercadorias e futuros) e a CETIP (serviços financeiros no mercado de balcão organizado). A Bolsa de Valores de São Paulo foi criada em 23 de agosto de 1890. Organização autorreguladora sob supervisão da CVM, desenvolve e provê sistemas para negociação de ações, derivativos, títulos de renda fixa, títulos públicos federais, moedas à vista e commodities agropecuárias, realiza registro, compensação e liquidação de ativos e tem o papel de fomentar o mercado de capitais brasileiro.</p>
+<h3>j) Direitos dos acionistas</h3>
+<ul>
+<li><strong>Dividendos:</strong> parte do lucro é reinvestida no negócio e parte é distribuída aos acionistas em dinheiro.</li>
+<li><strong>Juros sobre o capital próprio:</strong> em vez de dividendos, a empresa pode pagar juros sobre o capital colocado pelos acionistas.</li>
+<li><strong>Bonificação em ações:</strong> quando a empresa aumenta o capital incorporando reservas e lucros, pode distribuir gratuitamente novas ações aos atuais acionistas, proporcionalmente às que possuem.</li>
+<li><strong>Desdobramento (split):</strong> para aumentar a liquidez, a empresa divide o número de ações. Não altera o capital, mas modifica o valor unitário da ação; por exemplo, quando o detentor de uma ação passa a possuir cinco.</li>
+<li><strong>Direito de subscrição:</strong> quando a empresa lança novas ações para aumentar o capital, os atuais acionistas podem adquirir um lote proporcional ao que já possuem.</li>
+</ul>
+<h3>Tributação sobre ações</h3>
+<table class="invest-table"><thead><tr><th>Alíquota</th><th>Incidência</th></tr></thead><tbody><tr><td>20%</td><td>sobre os ganhos líquidos em operações de day-trade</td></tr><tr><td>15%</td><td>sobre os ganhos líquidos nas vendas efetuadas</td></tr><tr><td>0,005%</td><td>imposto retido na fonte em operações de venda de ações no mercado à vista</td></tr><tr><td>1%</td><td>imposto retido na fonte sobre ganhos em operações de day-trade</td></tr></tbody></table>
+<p><strong>Isenção:</strong> são isentos de imposto de renda os ganhos líquidos de pessoa física em operações com ações no mercado à vista de bolsas de valores se o total das vendas no mês não exceder R$ 20.000,00. O imposto é devido sobre o ganho líquido apurado mês a mês.</p>
+
+<h2 id="derivados">Investimentos em derivados</h2>
+<p>Derivativos são ativos financeiros cujo valor é derivado do valor de outros instrumentos. Por isso, investir em derivativos exige muito mais conhecimento em finanças do que os investidores costumam ter, e conhecimentos profundos de matemática financeira são essenciais.</p>
+<p>O mercado de derivativos é um paraíso para o especulador: podemos ganhar muito dinheiro com pouco investimento, devido à <strong>alavancagem</strong> – a possibilidade de aumentar os retornos sem utilizar mais dos seus recursos. Ao conseguir um empréstimo e investir em ações, você está alavancado: pode ganhar muito, mas também perder muito. O investidor entra nesse mercado com uma pequena fração do valor total da operação, mas é possível perder todo o capital rapidamente.</p>
+<p>Os mercados de derivativos mais conhecidos são o mercado futuro, o mercado a termo e o mercado de opções.</p>
+<h3>Mercado futuro</h3>
+<p>Nele, há dois tipos de contratos:</p>
+<ul>
+<li><strong>Contrato a termo:</strong> operações típicas de balcão; contratos entre partes que estipulam valores, datas, moeda de liquidação etc.; também podem ser realizados em Bolsas, no mercado de balcão organizado.</li>
+<li><strong>Contrato futuro:</strong> negociado em Bolsa; contrato padronizado; a Bolsa é garantidora de todas as operações (comprada de todos os vendidos e vendida de todos os comprados) e exige garantias, como o ajuste diário, as margens e os fundos de garantia.</li>
+</ul>
+<p>Existem outros derivativos, como swaps e collars. O mercado futuro é marcado pela negociação de ativos que serão entregues no futuro por um preço fixado na data da negociação: ações, títulos de renda fixa, taxa de juros, produtos agrícolas, moedas etc. Atenção: nos contratos do mercado futuro, tanto o vendedor quanto o comprador são obrigados a cumprir o combinado.</p>
+<div class="callout-box"><strong>Exemplo 1:</strong> um produtor vende uma saca de café de 60 kg, que vale hoje R$ 500,00, para entrega em 30 dias. Somamos ao valor à vista o custo de carregamento (juros sobre o capital investido e custo de estocar o café) e chegamos ao valor futuro de, por exemplo, R$ 530,00. Ao assinar o contrato, o vendedor se compromete a entregar a saca em um mês por R$ 530,00. Se houver falta de café e a saca saltar para R$ 600,00, o comprador pagará apenas os R$ 530,00 combinados. Se o valor cair para R$ 100,00, o vendedor terá garantidos os R$ 530,00.</div>
+<h3>Mercado de opções</h3>
+<p>Obter ganhos com opções parece fácil, mas não é bem assim. Para ser titular de um contrato de opções, pagamos um valor denominado <strong>prêmio</strong>; se a opção não for exercida, perdemos o valor inicialmente pago.</p>
+<div class="callout-box"><strong>Exemplo 2:</strong> um investidor adquiriu uma opção de compra de ações da Vale ao preço de R$ 58,00, com vencimento em um mês. No vencimento, decide se exerce o contrato (pagando R$ 58,00 por ação); como possui uma opção, só comprará se o preço da ação estiver acima de R$ 58,00. Digamos que o prêmio tenha sido de R$ 3,00 por ação. Se a ação estiver a R$ 100,00 no vencimento, o ganho será de R$ 39,00 por opção. Se estiver a R$ 10,00, teremos perdido todo o investimento.</div>
+<p>A principal diferença entre o mercado futuro e o de opções é que, no futuro, ambas as partes são obrigadas a cumprir o contrato; nas opções, o titular tem a opção de exercê-lo ou não.</p>
+<div class="callout-box warning"><strong>Atenção:</strong> investir em derivativos não é para qualquer um, pois os contratos são complexos. Só devem ser utilizados por quem realmente os conhece e sabe dos riscos. Se você deseja investir em derivativos, antes de qualquer coisa, estude muito.</div>
+
+<h2 id="ouro">Investimentos em ouro</h2>
+<p>Em momentos de crise, o investimento em ouro é visto como um porto seguro e pode ser mantido como reserva de valor. No entanto, com a modernização dos mercados e instrumentos financeiros mais sofisticados, hoje temos formas mais interessantes de proteção do dinheiro.</p>
+<h3>Estratégia de investimentos</h3>
+<p>Para investir em ouro, devemos ter uma estratégia bem definida para a carteira e considerar que há risco de liquidez. Nos últimos 20 anos, até o início de 2004 o preço ficou abaixo de US$ 10 mil o quilo; depois disso, não parou de subir. No final de 2010, estava entre US$ 42 e 52 mil, e atingiu o pico em 2012, a US$ 60 mil. A partir daí, perdeu fôlego: no segundo semestre de 2018, caiu abaixo dos US$ 40 mil o quilo.</p>
+<h3>Modos de investir</h3>
+<p>Comprar ouro é muito fácil, embora haja baixa liquidez na negociação. Basta se cadastrar em uma corretora (nem todas negociam ouro). Os negócios ocorrem na B3 e o metal pode ser adquirido em barras, fracionariamente (em lâminas) ou embutido em cartões, diretamente pela internet.</p>
+<div class="callout-box warning"><strong>Lembre-se!</strong> Qualquer metal precioso fora de custódia, para ser negociado, deve passar por avaliação de empresa especializada, que garante o grau de pureza do metal. Isso traz custos.</div>
+<p>Há duas maneiras básicas de investir em ouro físico: comprar e ter um lugar seguro para guardá-lo ou contratar uma instituição financeira para mantê-lo sob custódia. Em vez de barras físicas, também podemos aplicar em títulos que têm como referência o preço do ouro no mercado futuro e de opções, os contratos financeiros da B3.</p>
+<h3>Tributação</h3>
+<p>Nas operações com ouro, a incidência de imposto de renda é de 15% sobre o ganho de capital.</p>
+
+<h2 id="exoticos">Investimentos exóticos</h2>
+<p>Há aplicações financeiras fora dos mercados mais tradicionais de títulos: os investimentos exóticos – em animais, vinhos e obras de arte.</p>
+<h3>a) Animais</h3>
+<p>A lista é longa: boi, avestruz, abelha, rã, chinchila, escargot, jacaré, faisão, peixes, carneiro, coelho, frango de corte, galinha poedeira e outros. A entrada no mercado pode ocorrer tornando-se criador ou comprando cotas de participação de uma empresa que cria animais. As cotas permitem acesso a esse mercado com pequenos valores: o investidor assina um contrato de parceria com uma empresa especializada, equivalente a certa quantidade de, por exemplo, arrobas de boi, com percentual mínimo de retorno garantido. A CVM regula esse investimento por meio de contratos de investimento coletivo.</p>
+<div class="callout-box warning"><strong>Lembre-se!</strong> Esse mercado tem características próprias: estude a forma de criação, os prazos de engorda, as possíveis doenças e outros fatores. Há inúmeros casos de empresas que ludibriaram investidores; mais do que em outros investimentos, a aplicação em animais requer conhecimento profundo das condições da empresa que vai gerir o seu dinheiro.</div>
+<h3>b) Arte</h3>
+<p>Comprar obras de arte como investimento exige muito conhecimento do mercado, do tipo de obra e de seu desempenho, além de confiança no perito que atesta a autenticidade. Se você olha para uma pintura e se pergunta “o que é isso?”, talvez seja melhor evitar esse mercado. Um Picasso, um Matisse ou um Renoir só pode ser comprado com muitos milhões de reais.</p>
+<p>Podemos comprar em galerias e leilões. Os leilões têm um ambiente estimulante e duas vantagens: a certeza de não estar comprando uma falsificação (ainda que seja preciso exigir contratos e certificações) e o fato de o valor pago ser o preço que o mercado estava disposto a pagar, funcionando como um termômetro do mercado. <strong>Cuidado:</strong> os riscos são altos, principalmente os de liquidez.</p>
+<h3>c) Vinhos</h3>
+<p>É possível aplicar em vinhos nobres, diretamente ou por meio de fundos. Vários fundos divulgam rentabilidade acima de 30% ao ano, mas estudos que comparam esses fundos com fundos de renda fixa e corrigem os valores mostram que não há ganhos efetivos.</p>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_fazer_investimentos2_Aula1.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_fazer_investimentos2_Aula3.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Fazer Investimentos 2</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – CARTEIRA DE INVESTIMENTOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula1.html#acoes-ou-renda-fixa">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Investimentos em ações ou em renda fixa?</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – TIPOS DE INVESTIMENTOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#acoes">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Investimentos em ações</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#fundos-acoes">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Investimento em fundos de ações</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#direto-bolsa">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Investimento direto na Bolsa de Valores</span>
+                                <span class="lesson-duration">6 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#derivados">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>04. Investimentos em derivados</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#ouro">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>05. Investimentos em ouro</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#exoticos">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>06. Investimentos exóticos</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – PROPENSÃO AO RISCO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula3.html#especulacao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Especulação</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula3.html#investimento-valor">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Investimento de valor</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos2_Aula3.html#conclusao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Conclusão</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

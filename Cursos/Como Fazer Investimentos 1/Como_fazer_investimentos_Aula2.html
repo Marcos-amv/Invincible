@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Fazer Investimentos - Módulo II</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO II – CARACTERÍSTICAS DOS INVESTIMENTOS</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 11 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo II &bull; Aula 02</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="risco-retorno">Risco e retorno</h2>
+<p>Quando decidimos investir nosso dinheiro, devemos conhecer claramente o significado de risco e retorno, já que essas são as duas palavras-chave de finanças! É importante ainda estabelecer a relação entre essas variáveis na hora de decidir o melhor ativo financeiro no qual aplicar seu dinheiro.</p>
+<p>Investir é aplicar recursos acumulados em algum ativo financeiro na expectativa de ter um retorno no futuro. Quando falamos do futuro, estamos no campo da incerteza. Quando medimos a incerteza, estamos calculando o <strong>risco</strong> associado àquele retorno, ou seja, a possibilidade de ocorrência de um evento desfavorável. Qualquer tipo de aplicação apresenta algum grau de risco (quando não há como garantir rentabilidade). Já o <strong>retorno</strong> representa aquilo que ganhamos quando aplicamos nosso dinheiro.</p>
+<div class="callout-box warning"><strong>Atenção, investidores!</strong> No mercado, não existe aplicação que garanta rentabilidade. Todos os tipos de aplicação de dinheiro envolvem algum grau de risco.</div>
+<p>Uma frase muito repetida é “quanto maior o risco, maior o retorno”. Mas isso não é tão simples, pois dá a impressão de que basta correr mais risco para ganhar mais. O correto é dizer que quanto maior o risco, maior o retorno <em>esperado</em>. Esperamos obter um retorno maior, quanto maior também for o risco, mas temos menos certeza do retorno. Vamos a um exemplo, comparando o CDI – Certificado de Depósito Interbancário, índice que representa o ganho nos investimentos em renda fixa – e o Ibovespa – Índice da Bolsa de Valores:</p>
+<table class="invest-table"><thead><tr><th>Comparação</th><th>Renda fixa (CDI)</th><th>Ações (Ibovespa)</th></tr></thead><tbody>
+<tr><td>Retorno acumulado, 1995 a 2017</td><td>3.422,94%</td><td>998,92%</td></tr>
+<tr><td>Retorno acumulado, 2010 a 2017</td><td>125,6%</td><td>-8,46%</td></tr>
+<tr><td>Variação do retorno anual, 1995 a 2017</td><td>de 8,6% a 53,1%</td><td>de -41,2% a 152%</td></tr></tbody></table>
+<p>O Ibovespa apresenta períodos de altos ganhos (em 1999, o rendimento foi de 152%) e de grandes perdas (em 2008, a Bolsa caiu 41%). Se fosse verdade que quanto maior o risco, maior o retorno, as ações deveriam ter rendido mais. Se o período de análise for alterado, poderemos encontrar rendimentos diferentes. O retorno anual da renda fixa foi muito mais estável do que o das ações, que apresentaram maior risco.</p>
+<p>Tecnicamente, <strong>risco é o grau de variação de retorno</strong>: a chance de perder ou ganhar mais do que o esperado em qualquer investimento. Ao investir, estamos sujeitos a riscos de liquidez, de mercado e de crédito. Nem sempre eles são visíveis ao investidor comum, mas todos devem ser analisados cuidadosamente, pois mostram as chances de fracasso do investimento e ajudam a decidir se vale a pena fazer determinada aplicação.</p>
+<h3>Risco de liquidez</h3>
+<p>Liquidez é a velocidade de transformação do título em dinheiro, em condições normais de preço (sem grandes diferenças em relação ao mercado). O que apresenta maior liquidez: um automóvel ou um terreno? Se não reduzirmos muito o preço do terreno, a venda mais rápida, provavelmente, será a do carro. Algumas observações importantes:</p>
+<ul>
+<li>Na discussão sobre o risco do ativo financeiro, a liquidez é um dos aspectos que devem ser observados com mais cuidado.</li>
+<li>Quanto menos líquido for o investimento, maior será o seu risco.</li>
+<li>Alguns investimentos são oferecidos como milagrosos porque apresentam baixo risco, mas deixam de mencionar que o risco de liquidez é alto.</li>
+<li>Risco alto de liquidez (baixa liquidez) significa que, se precisarmos nos desfazer do investimento com rapidez, o valor obtido provavelmente será muito abaixo da estimativa de mercado.</li>
+</ul>
+<p>Exemplos de baixa liquidez: a venda de uma coleção de selos, de um terreno ou de quadros da família. Comparando uma casa alugada com a caderneta de poupança, em caso de necessidade de dinheiro a poupança será transformada em recursos de maneira muito mais rápida do que a casa.</p>
+<h3>Outros riscos que afetam o retorno</h3>
+<ul>
+<li><strong>Risco de inflação:</strong> a aplicação não acompanha a inflação, e o dinheiro perde poder de compra.</li>
+<li><strong>Risco de taxa de juros:</strong> ligado à renda fixa; quando a taxa de juros do mercado sobe, os preços dos títulos caem. Quando os juros sobem, também há influência negativa sobre o preço das ações.</li>
+<li><strong>Risco de resgate antecipado:</strong> em títulos de longo prazo, usualmente há cláusula de resgate antecipado por parte do emitente. Exemplo: você aplicou em um título que rende 15% ao ano, com vencimento em 10 anos, mas no segundo ano as taxas de mercado caem para 5%. O emissor pode resgatar o título para emitir outros com taxas compatíveis, e você perde o nível de juros que recebia.</li>
+<li><strong>Risco de reinvestimento:</strong> no resgate, você pode não conseguir reinvestir o capital às taxas anteriores. Exemplo: resgatou uma aplicação que rendia 20% ao ano e a taxa oferecida na reaplicação foi de 10% ao ano.</li>
+<li><strong>Risco de capital:</strong> forma ampla de ver o risco; a possibilidade de o capital aplicado não retornar intacto.</li>
+<li><strong>Risco de insuficiência:</strong> não atingir a meta do investimento, porque a rentabilidade não atende às suas necessidades. Exemplo: você planejou cinco anos para obter R$ 50.000,00, mas no resgate o valor é de apenas R$ 35.000,00.</li>
+</ul>
+<h3>Risco de mercado</h3>
+<p>É o risco inerente às mudanças nas condições gerais do mercado. As ações, por exemplo, perdem valor rapidamente em um cenário ruim e apresentam bons resultados em contextos mais favoráveis. É muito importante para os fundos de ações e também relevante para outros tipos de fundos.</p>
+<h3>Risco de crédito</h3>
+<p>É o risco inerente ao emissor do título e ocorre quando quem captou o dinheiro não honra a dívida: não paga os juros como combinado ou não devolve o valor principal emprestado.</p>
+<div class="callout-box warning"><strong>Atenção!</strong> Não se esqueça de que instituições financeiras também podem quebrar!</div>
+
+<h2 id="como-escolher">Como escolher em que investir</h2>
+<p>Sendo plenamente racional, sempre que dois ativos oferecerem o mesmo retorno, devemos escolher aquele de menor grau de risco. Nem sempre é fácil avaliar corretamente o grau de risco dos investimentos. Para auxiliar, existe uma classificação geral e relativa entre os diversos ativos financeiros:</p>
+<table class="invest-table"><thead><tr><th>Risco</th><th>Caderneta de poupança</th><th>CDB</th><th>Fundos de renda fixa</th><th>Ações</th></tr></thead><tbody>
+<tr><td>Mercado</td><td>baixo</td><td>médio</td><td>médio</td><td>alto</td></tr>
+<tr><td>Liquidez</td><td>baixo</td><td>baixo</td><td>baixo</td><td>baixo</td></tr>
+<tr><td>Crédito</td><td>baixo</td><td>médio</td><td>baixo</td><td>médio</td></tr></tbody></table>
+<table class="invest-table"><thead><tr><th>Risco</th><th>Arte</th><th>Commodities</th><th>Derivativos</th><th>Imóveis</th></tr></thead><tbody>
+<tr><td>Mercado</td><td>muito alto</td><td>alto</td><td>muito alto</td><td>médio</td></tr>
+<tr><td>Liquidez</td><td>muito alto</td><td>baixo</td><td>baixo</td><td>muito alto</td></tr>
+<tr><td>Crédito</td><td>muito alto</td><td>médio</td><td>médio</td><td>baixo</td></tr></tbody></table>
+<p>Só precisamos considerar os riscos na hora de investir? A classificação de risco é útil em uma abordagem inicial, mas conhecer os riscos não é suficiente para tomarmos a decisão do investimento. Devemos considerar também o <strong>perfil do investidor</strong>, já que cada pessoa tem um perfil em relação ao risco.</p>
+
+<h2 id="perfil-investidor">Perfil de investidor</h2>
+<p>O grau de aversão ao risco representa o quanto a pessoa se ressente com perdas no seu investimento, também chamado de perfil de investidor. Esse perfil é próprio de cada investidor e está relacionado com a personalidade, a idade e a experiência pessoal.</p>
+<div class="callout-box tip"><strong>Saiba mais:</strong> podemos fazer testes sobre o grau de aversão ao risco para conhecer nosso perfil como investidor. Diversos sites de bancos e fundos de investimentos disponibilizam esses testes. Alguns exemplos: <a href="https://ganhemais.infomoney.com.br/perfil/especialista/max-campos/descubra-oseu-perfil-de-investidor">InfoMoney</a>, <a href="http://www.investidorabsoluto.com.br">Investidor Absoluto</a> e <a href="http://www.bussoladoinvestidor.com.br">Bússola do Investidor</a>.</div>
+<p>Além do perfil, devemos levar em conta dois aspectos muito importantes: o <strong>tempo</strong> e a <strong>utilidade marginal do dinheiro</strong>, isto é, a importância do dinheiro a ser investido em relação ao orçamento básico, necessário para o cotidiano.</p>
+<p>Considerando o tempo, sabemos se estamos mais ou menos dispostos a correr riscos, de acordo com o prazo disponível para atingir os objetivos financeiros. Em geral, uma pessoa com mais idade e com patrimônio pessoal mais elevado não está disposta a correr riscos altos. De maneira oposta, um jovem solteiro pode correr riscos bem mais altos se possuir uma quantia substancial no banco e não for utilizar esses recursos no curto prazo.</p>
+<p>É possível ainda fazer com que o risco seja um aliado. Se temos de acumular certa quantia em prazo curto, devemos estar mais preparados para assumir riscos relativos maiores. Se nosso objetivo for de longo prazo ou de menor valor, poderemos correr um grau de risco menor. Não há como escapar dos riscos quando investimos dinheiro: o importante é equilibrá-los.</p>
+<p>Para ajudar na decisão, veja a graduação de riscos, que cruza prazo e importância do investimento:</p>
+<table class="invest-table"><thead><tr><th>Prazo</th><th>Fundamental</th><th>Complemento</th><th>Sem importância</th></tr></thead><tbody>
+<tr><td>Curto</td><td>0</td><td>1</td><td>3</td></tr>
+<tr><td>Médio</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><td>Longo</td><td>2</td><td>3</td><td>5</td></tr></tbody></table>
+<p>A tabela classifica os riscos de 0 a 5. O nível zero mostra um cenário em que é mais prudente correr risco muito baixo; o nível 5 indica que você pode correr um risco elevado, investindo em ativos mais arriscados.</p>
+<p>O que será que aconteceu com nossos amigos no bate-papo depois do almoço? Um deles comentou que nunca entendeu claramente o grau de aversão ao risco: há momentos em que investir em ações parece ótimo e outros em que dá medo. Franco explicou:</p>
+<p><strong>Franco:</strong> No ato do investimento, independentemente de nossa idade e condições de vida, consideramos duas variáveis: o prazo que temos até precisarmos do dinheiro de volta e a importância daquele recurso para nós. Imagine o caso do Fernando. Ele está em dúvida se vale a pena investir o dinheiro de seu FGTS em ações da Vale. Mas está prestes a casar, e sua única poupança é o FGTS; já prometeu à noiva que comprará a casa antes do casamento. O prazo é curto e os recursos são fundamentais. O grau de risco que ele deveria correr é zero: não deve arriscar investir em renda variável.</p>
+<p><strong>Franco:</strong> Já a Márcia, apesar de estar no início de carreira, tem casa própria, um bom emprego e um fundo de previdência privada. Sua aposentadoria é distante, portanto o horizonte é de longo prazo e a utilidade do dinheiro é relativa. Ela pode correr grau de risco cinco e, assim, poderia sacar os recursos do FGTS e investir em ações.</p>
+<div class="callout-box tip"><strong>Ao realizar investimentos, considere:</strong> o grau de aversão ao risco (seu perfil de investidor), o horizonte de tempo para chegar ao seu objetivo financeiro e a utilidade marginal do seu dinheiro.</div>
+
+<h2 id="diversificacao">Diversificação</h2>
+<p>Provavelmente todos nós já ouvimos o velho conselho da vovó: <em>“Netinho, não coloque todos os ovos na mesma cesta. Se ela cair, todos os ovos irão quebrar.”</em> Esse conselho é uma das máximas do mundo de finanças e traz o conceito de diversificação.</p>
+<p><strong>Diversificar é aplicar dinheiro em vários ativos financeiros diferentes:</strong> dividir o dinheiro disponível para investir e colocá-lo em títulos diversos. Dessa forma, mantemos o retorno médio e reduzimos o risco total. Um exemplo é aplicar partes do dinheiro em CDB, fundo de renda fixa e fundo de ações.</p>
+<p>Franco simplificou para os amigos:</p>
+<p><strong>Franco:</strong> Digamos que você tenha R$ 10.000,00 para aplicar e resolva comprar ações de uma fábrica de pneus. O que acontece com os ganhos dessa ação quando há uma recessão econômica?</p>
+<p><strong>Simone:</strong> Quando falta dinheiro, ninguém compra pneus novos. A ação deve cair. Em expansão da economia, quando todo mundo compra carro zero, os pneus novos estão em alta, e a ação sobe.</p>
+<p><strong>Franco:</strong> Isso mesmo! E se você comprasse ações de uma empresa recauchutadora de pneus? Não seria o contrário?</p>
+<p><strong>Simone:</strong> Sim, a recauchutadora ganha dinheiro quando a economia está fraca e perde quando está em alta.</p>
+<p><strong>Franco:</strong> Nesse exemplo simples, se você investir todo o seu dinheiro em uma recauchutadora, ganhará ou perderá conforme mudar o cenário econômico, mas em momentos opostos aos da fábrica de pneus. Em resumo, diversificar é investir R$ 5 mil na fábrica de pneus e os outros R$ 5 mil na recauchutadora ao mesmo tempo.</p>
+<p>Devemos administrar os riscos, não tentar escapar deles! A diversificação deve ser praticada sempre que investirmos, pois ajuda a reduzir o risco relativo.</p>
+<div class="callout-box warning"><strong>Atenção aos custos:</strong> toda aplicação traz consigo taxas de corretagem, tributos e gastos diversos, e os custos de diversificação podem reduzir muito o retorno esperado. Se temos pouco dinheiro para investir, o melhor é esquecer a diversificação. Nessa situação, o ideal é aplicar em ativos com grau de risco aceitável, dando preferência a aplicações de risco médio para baixo.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_fazer_investimentos_Aula1.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_fazer_investimentos_Aula3.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Fazer Investimentos</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – CONCEITOS BÁSICOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula1.html#razoes-investir">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Razões para investir</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula1.html#ativo-financeiro">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. O que é um ativo financeiro?</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – CARACTERÍSTICAS DOS INVESTIMENTOS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#risco-retorno">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Risco e retorno</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#como-escolher">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Como escolher em que investir</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#perfil-investidor">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Perfil de investidor</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#diversificacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>04. Diversificação</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – FUNDOS DE INVESTIMENTO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula3.html#renda-fixa">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Investindo em renda fixa</span>
+                                <span class="lesson-duration">12 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula3.html#renda-variavel">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Investimento em renda variável</span>
+                                <span class="lesson-duration">8 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula3.html#fundos-renda-fixa">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Fundos de renda fixa</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula3.html#fundo-acoes">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Fundo de ações</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_fazer_investimentos_Aula3.html#fundo-multimercados">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>05. Fundo multimercados</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>
