@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Organizar o Orçamento Familiar - Módulo II</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO II – ORÇAMENTO E CONTROLE FINANCEIROS</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 7 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo II &bull; Aula 02</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="orcamento">Orçamento familiar</h2>
+<p>Neste módulo, discutiremos os diversos tipos de despesas e os papéis que cada integrante da família deve assumir para que as contas não saiam do orçamento, e trabalharemos com tabelas para organização dos gastos.</p>
+<p>O orçamento familiar é a chave para o sucesso do planejamento financeiro, pois permite que você e a sua família vivam com os próprios meios. Não importa se você controla receitas e despesas em uma planilha eletrônica, em um caderno ou em um software sofisticado. O importante é anotar tudo, sem exceções. Além do controle mensal, pense em dados anuais. Nos filmes americanos, quando alguém pergunta quanto o outro ganha, a resposta é, por exemplo, US$ 40 mil por ano. Nós, brasileiros, respondemos, por exemplo, R$ 5 mil por mês.</p>
+<p>Faça o levantamento detalhado de todos os seus ganhos e gastos, mas em termos <strong>líquidos</strong>. Se o seu salário é de R$ 3.500,00, o valor que entra no seu bolso é inferior; poderia ser, por exemplo, R$ 2.865,43. Esse é o valor que deve constar na sua planilha.</p>
+<h3>Renda</h3>
+<p>Considere o salário de todos que contribuem para a renda da família, além do 13º salário, abonos de férias, participação de lucros, bonificações e restituição do imposto de renda. Um modelo para preparar as entradas:</p>
+<table class="invest-table"><thead><tr><th>Renda</th><th>Valor mensal</th><th>Valor anual</th></tr></thead><tbody><tr><td>Salário líquido do cônjuge</td><td></td><td></td></tr><tr><td>Salário líquido do outro cônjuge</td><td></td><td></td></tr><tr><td>Bonificações recebidas</td><td></td><td></td></tr><tr><td>Devolução do IR</td><td></td><td></td></tr><tr><td>Outros ganhos</td><td></td><td></td></tr><tr><td><strong>Total</strong></td><td></td><td></td></tr></tbody></table>
+<h3>Renda variável</h3>
+<p>Para quem não tem receita fixa, como os que recebem comissões ou os profissionais liberais, a manutenção do controle orçamentário é ainda mais necessária. Pelo controle, você saberá exatamente quais são os seus limites de gastos. Se você gastar muito em meses de fartura e não economizar, conseguirá pagar as contas em dia nos meses em que entrar pouco ou nenhum dinheiro?</p>
+<h3>Despesas</h3>
+<p>Comece pelos itens mais fáceis de controlar, presentes todos os meses: aluguel, condomínio, escola, seguro-saúde, água, luz, telefone etc. As despesas que não ocorrem todos os meses são mais difíceis de controlar; podemos chamá-las de variáveis. Comece pelas mais comuns, como supermercado e combustível, e depois levante as que não são constantes, como lazer (cinema, restaurantes, lanches, presentes).</p>
+<div class="callout-box tip"><strong>Dica 1:</strong> passe um ou dois meses anotando, em um caderno, tudo o que gastar. Seja absolutamente rígido! Anote gorjetas, esmolas, estacionamentos e pequenos lanches.<br><strong>Dica 2:</strong> considere todas as despesas mensal e anualmente. Há gastos que ocorrem apenas em certos meses, como as férias da empregada, a matrícula escolar, os uniformes e os livros acadêmicos.<br><strong>Dica 3:</strong> para quem tem renda variável, o controle do orçamento é ainda mais importante!</div>
+<p>A planilha a seguir permite conhecer em detalhes onde o seu dinheiro está sendo gasto, por grupo de despesas, para discutir pontos de economia ou itens que devem ser cortados. Ela é apenas uma referência, sem intenção de ser completa: adapte-a aos gastos e costumes da sua família.</p>
+<table class="invest-table"><thead><tr><th>Grupo</th><th>Despesas</th><th>Valor mensal</th><th>Valor anual</th></tr></thead><tbody><tr><td><strong>Alimentação</strong></td><td>Supermercado</td><td></td><td></td></tr><tr><td></td><td>Açougue</td><td></td><td></td></tr><tr><td></td><td>Padaria</td><td></td><td></td></tr><tr><td></td><td>Feira</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Casa</strong></td><td>Água</td><td></td><td></td></tr><tr><td></td><td>Luz</td><td></td><td></td></tr><tr><td></td><td>Gás</td><td></td><td></td></tr><tr><td></td><td>TV a cabo</td><td></td><td></td></tr><tr><td></td><td>Manutenção</td><td></td><td></td></tr><tr><td></td><td>IPTU</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Transporte</strong></td><td>Ônibus ou táxis</td><td></td><td></td></tr><tr><td></td><td>Combustível</td><td></td><td></td></tr><tr><td></td><td>Estacionamento</td><td></td><td></td></tr><tr><td></td><td>Manutenção</td><td></td><td></td></tr><tr><td></td><td>Pedágio</td><td></td><td></td></tr><tr><td></td><td>Prestação do carro</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Educação</strong></td><td>Escola dos filhos</td><td></td><td></td></tr><tr><td></td><td>Faculdade</td><td></td><td></td></tr><tr><td></td><td>Outros cursos</td><td></td><td></td></tr><tr><td></td><td>Uniforme</td><td></td><td></td></tr><tr><td></td><td>Material</td><td></td><td></td></tr><tr><td></td><td>Livros</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Lazer</strong></td><td>Academia</td><td></td><td></td></tr><tr><td></td><td>Clube</td><td></td><td></td></tr><tr><td></td><td>Assinaturas (jornais e revistas)</td><td></td><td></td></tr><tr><td></td><td>Livros</td><td></td><td></td></tr><tr><td></td><td>Cinema</td><td></td><td></td></tr><tr><td></td><td>Viagem</td><td></td><td></td></tr><tr><td></td><td>Passeios de fim de semana</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Comunicação</strong></td><td>Telefone fixo</td><td></td><td></td></tr><tr><td></td><td>Celular</td><td></td><td></td></tr><tr><td></td><td>Internet</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Saúde</strong></td><td>Consultas médicas</td><td></td><td></td></tr><tr><td></td><td>Dentistas</td><td></td><td></td></tr><tr><td></td><td>Remédios</td><td></td><td></td></tr><tr><td></td><td>Seguro saúde</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Pessoal</strong></td><td>Salão de beleza</td><td></td><td></td></tr><tr><td></td><td>Presentes</td><td></td><td></td></tr><tr><td></td><td>Vestuário</td><td></td><td></td></tr><tr><td></td><td>Caridade</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Filhos</strong></td><td>Mesada</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Banco</strong></td><td>Juros</td><td></td><td></td></tr><tr><td></td><td>Tarifas</td><td></td><td></td></tr><tr><td></td><td>Crediários</td><td></td><td></td></tr><tr><td></td><td>Anuidade do cartão de crédito</td><td></td><td></td></tr><tr><td></td><td>Outras</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Investimentos</strong></td><td>Previdência privada</td><td></td><td></td></tr><tr><td></td><td>Aplicações</td><td></td><td></td></tr><tr><td></td><td>Seguro</td><td></td><td></td></tr><tr><td></td><td>Outros</td><td></td><td></td></tr><tr><td></td><td><em>subtotal</em></td><td></td><td></td></tr><tr><td><strong>Outras despesas</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Total geral</strong></td><td></td><td></td><td></td></tr></tbody></table>
+
+<h2 id="analise">Análise do orçamento familiar</h2>
+<p>Conhecendo em detalhes as suas receitas e despesas, você pode organizar-se melhor e saber exatamente de onde vem e para onde vai o seu dinheiro. O orçamento permite ter visão clara de quanto sobra ou falta no final do mês e do ano. Se sobrar, planeje como investir; se faltar, analisar os gastos é ainda mais importante, para saber onde cortar.</p>
+<p>Com planilhas, fica fácil calcular a porcentagem que cada item e cada grupo representa do total, e tudo fica mais visível com gráficos. O esforço de economizar e controlar, mesmo de pequenos valores, é sempre recompensado!</p>
+<h3>Despesas em dias de trabalho</h3>
+<p>Uma maneira interessante de analisar os gastos é verificar quanto representam em dias de trabalho. Divida o seu salário anual pelo número de dias de trabalho no ano e, depois, divida o total de cada despesa por esse valor.</p>
+<div class="callout-box"><strong>Exemplo:</strong> salário-ano de R$ 28.862,78, trabalhando 5 dias por semana (240 dias no ano), resulta em um ganho diário de R$ 120,26. Se os juros pagos nos últimos 12 meses somaram R$ 1.540,00, a pessoa trabalhou quase 13 dias para pagar essa despesa.</div>
+<p>Fazendo um quadro similar para todas as despesas, é possível identificar as despesas ou grupos que consomem mais esforço para pagar. Ao começar a controlar as despesas, temos algumas surpresas ao ver o quanto gastamos com certos itens. Com uma visão geral, sabemos quais gastos reduzir para poupar, e o exercício de preparar e analisar o orçamento ajuda a desenvolver esse novo hábito.</p>
+
+<h2 id="plano-emergencia">Plano de emergência</h2>
+<p>Algumas dicas ajudam a fazer melhor o controle orçamentário.</p>
+<h3>Organizador</h3>
+<p>Para o planejamento familiar ter mais chances de sucesso, alguns papéis devem ser definidos em conversa no grupo familiar. Alguém deve exercer funções parecidas com as de um contador em uma empresa: o organizador das contas de casa. Suas funções são:</p>
+<ul><li>organizar todas as finanças;</li><li>observar os objetivos estabelecidos;</li><li>acompanhar a conquista das metas;</li><li>construir o orçamento;</li><li>coletar e organizar todas as informações e</li><li>persuadir todos os membros da família a informar onde gastaram o seu dinheiro.</li></ul>
+<p>O organizador apenas gerencia as informações. Isso exige tempo, esforço e organização: todos os gastos devem ser anotados, os cálculos atualizados e os relatórios emitidos periodicamente e discutidos com todos.</p>
+<h3>Pagador</h3>
+<p>Também é preciso definir quem será responsável pelo pagamento das contas, cuidando para que não ocorram atrasos que gerem juros e multas de mora. O pagador deve ser organizado, controlar os dias de pagamento e saber como as contas serão divididas: quem paga o quê. A divisão consensual das despesas é muito importante, e cada um paga uma conta determinada.</p>
+<div class="callout-box"><strong>Exemplo:</strong> se um dos membros do casal ganha 60% da receita da família e o outro 40%, é adequado dividir as despesas na mesma proporção. A organização fica mais fácil, mas exige conversa permanente para que a harmonia seja mantida.</div>
+<h3>Manutenção da documentação</h3>
+<p>O primeiro motivo para manter os documentos organizados é legal: o Código Civil Brasileiro permite a cobrança de contas antigas. Segundo o Procon/SP, é recomendado preservar por cinco anos cópias da declaração do Imposto de Renda, boletos de cobrança e recibos de quitação de serviços públicos ou privados prestados de forma contínua. Todo fornecedor de serviços é obrigado a encaminhar ao consumidor, no mês de maio, a Declaração de Quitação Anual.</p>
+<p>Antes de descartar os papéis, digitalize e armazene cada boleto e o respectivo comprovante de pagamento, com câmera ou escâner, nomeando cada arquivo com o ano do débito, o mês e o valor pago. Por exemplo: <em>2016 01 janeiro conta de luz R$ 90,76</em>. Outra vantagem é ter um histórico documental, conhecer subitens cobrados e poder comprovar uma cobrança indevida.</p>
+<div class="callout-box tip">Organizar a documentação é simples, e cada pessoa tem o seu próprio jeito: digitalizar, usar pastas com divisórias ou caixas apropriadas. O importante é manter organizado. Lembre-se de que cada tipo de documento possui um prazo legal de guarda e data para descarte.</div>
+<h3>Conversa em família</h3>
+<p>O diálogo ajuda a criar cumplicidade entre os membros da família e motiva todos a participar da determinação dos objetivos e da elaboração do plano, aumentando as chances de sucesso. Não há maneira certa ou errada de conversar; isso depende de fatores sociais e de como o diálogo já acontece. Algumas dicas:</p>
+<ul><li>diga a todos qual é o assunto da conversa;</li><li>deixe todos livres para apresentarem propostas sobre os gastos e as economias que podem ser feitas e</li><li>apresente os resultados das economias feitas e da poupança obtida até o momento.</li></ul>
+<h3>Conta conjunta do casal</h3>
+<p>Possuir conta conjunta é uma realidade na vida de muitos casais. O principal motivo é a segurança: em caso de viagem ou doença, o cônjuge tem facilidade para movimentar recursos, e em caso de falecimento também pode movimentar o dinheiro. Com contas individuais, o cônjuge precisaria esperar o final do processo de inventário.</p>
+<p>O problema é a possível falta de gerenciamento, e a solução é relativamente simples: as contas são conjuntas, mas cada um deve respeitar a conta individual do outro. Você só deve movimentar recursos da conta de despesas da casa e da sua conta individual.</p>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_organizar_orcamento_familiar_Aula1.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_organizar_orcamento_familiar_Aula3.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Organizar o Orçamento Familiar</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – PLANEJAMENTO FINANCEIRO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula1.html#importancia">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Importância do planejamento financeiro</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula1.html#preparacao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Preparação do planejamento financeiro</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – ORÇAMENTO E CONTROLE FINANCEIROS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#orcamento">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Orçamento familiar</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#analise">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Análise do orçamento familiar</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#plano-emergencia">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Plano de emergência</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – EDUCAÇÃO FINANCEIRA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#dicas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Dicas e mesada</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#dividas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Liquidação de dívidas</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#plano-abcd">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Plano de emergência: orçamento ABCD</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#conclusao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Conclusão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

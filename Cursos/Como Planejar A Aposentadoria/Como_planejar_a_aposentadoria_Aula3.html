@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Planejar a Aposentadoria - Módulo III</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO III – TIPOS DE PREVIDÊNCIA</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 12 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo III &bull; Aula 03</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="pgbl-vgbl">Planos de previdência: PGBL e VGBL</h2>
+<p>Tendo realizado o planejamento da aposentadoria, vamos ver como essa poupança será gerada, ou seja, quais são os planos dedicados à aposentadoria. Existe um grupo de fundos e planos especialmente voltados para quem pretende investir pensando na aposentadoria: <strong>PGBL, VGBL, Fapi e fundos de pensão</strong>. Eles permitem que a sua renda não sofra grande queda e o seu padrão de vida seja mantido. As instituições financeiras responsáveis são fiscalizadas pela Superintendência de Seguros Privados (Susep), pela Superintendência Nacional de Previdência Complementar (Previc) e pelo Banco Central.</p>
+<p>Os planos de previdência privada são produtos securitários, administrados por uma seguradora, e constituídos de duas fases:</p>
+<ul>
+<li><strong>Acumulação:</strong> você faz depósitos (aportes) de acordo com o contrato, mensais, de uma só vez ou com grandes aportes periódicos. Os recursos são administrados por uma seguradora e aplicados em um fundo de previdência privada, em carteira que pode conter títulos de renda fixa ou variável.</li>
+<li><strong>Benefício:</strong> fase em que você usufrui o que acumulou: a soma do valor aplicado (aportes) e o rendimento.</li>
+</ul>
+<h3>PGBL</h3>
+<p>O Plano Gerador de Benefício Livre é uma maneira de poupar a longo prazo, com as vantagens de:</p>
+<ul><li>possibilidade de interrupção temporária das contribuições;</li><li>portabilidade;</li><li>possibilidade de alteração do valor de contribuição;</li><li>obtenção do rendimento sem cobrança de impostos e</li><li>dedução das contribuições da base de cálculo do imposto de renda anual (até 12% da renda bruta).</li></ul>
+<p>Há incidência de imposto de renda sobre o valor resgatado ou sobre a renda de aposentadoria recebida. O saldo é atualizado diariamente, não existe rendimento mínimo, e o fundo repassa todo o ganho financeiro líquido da taxa de administração.</p>
+<h3>VGBL</h3>
+<p>O Vida Gerador de Benefício Livre também é uma forma de poupar a longo prazo: o cliente pode resgatar o total acumulado ou transformá-lo em renda de aposentadoria. As vantagens são muito parecidas com as do PGBL, e a diferença básica está na tributação. Ambos têm incidência de imposto de renda somente quando há resgate (pagamento de renda), mas:</p>
+<ul>
+<li><strong>PGBL:</strong> as contribuições podem ser deduzidas da base de cálculo do IR, com limite de 12% da renda bruta anual. O benefício fiscal é concedido apenas a quem faz a declaração pelo formulário completo e também contribui para a previdência oficial. No resgate, o IR incide sobre o montante resgatado.</li>
+<li><strong>VGBL:</strong> as contribuições não são deduzidas do IR. É recomendado para autônomos, empresários e quem não paga IR ou já atingiu os 12% de dedução permitidos no PGBL na declaração completa. O imposto, no resgate ou pagamento de renda, incide apenas sobre o ganho de capital (rendimento das aplicações).</li>
+</ul>
+<p>A remuneração dos planos depende do desempenho da carteira do fundo, que pode ser em renda fixa ou composta, com até 49% de renda variável. O investimento exige atenção a alguns aspectos:</p>
+<ul>
+<li><strong>Risco:</strong> a responsabilidade pelo plano é da seguradora que o administra; busque informações sobre ela.</li>
+<li><strong>Retorno:</strong> acompanhe constantemente a evolução de cotas e a rentabilidade.</li>
+<li><strong>Aplicação:</strong> peça esclarecimentos e faça muitos cálculos até ter certeza de que a renda mensal na aposentadoria valerá a pena.</li>
+<li><strong>Rendimento mínimo:</strong> não há garantia, nem mesmo em relação à inflação.</li>
+<li><strong>Morte:</strong> na fase de acumulação, o montante é distribuído aos beneficiários conforme o rateio definido na contratação; sem beneficiários indicados, é pago aos herdeiros legais.</li>
+</ul>
+<h3>Formas de receber a aposentadoria</h3>
+<p>O PGBL e o VGBL oferecem diversas maneiras de receber. Escolha a que mais se adapta às suas necessidades:</p>
+<ul>
+<li><strong>Renda mensal vitalícia:</strong> paga exclusivamente ao participante, a partir da idade escolhida e pelo restante da vida; cessa com o falecimento, sem devolução.</li>
+<li><strong>Renda mensal temporária:</strong> paga até uma idade determinada ou até o falecimento, o que ocorrer primeiro, sem devolução.</li>
+<li><strong>Renda mensal vitalícia com prazo mínimo garantido:</strong> vitalícia; se o participante falecer antes do prazo mínimo, os beneficiários recebem na proporção de rateio pelo período restante. Após o prazo mínimo, a renda é cancelada sem devolução ou indenização.</li>
+<li><strong>Renda mensal vitalícia reversível a beneficiário indicado:</strong> com o falecimento do titular, o beneficiário indicado recebe, no percentual estabelecido, pelo restante da vida.</li>
+<li><strong>Renda mensal vitalícia reversível ao cônjuge com continuidade aos menores:</strong> reversível ao cônjuge ou companheiro(a) após o falecimento; na falta deste, reversível temporariamente ao menor ou menores até a maioridade definida no plano, conforme o percentual de reversão.</li>
+<li><strong>Renda mensal por prazo certo:</strong> paga por prazo preestabelecido; se o participante falecer antes do fim, os beneficiários recebem na proporção de rateio pelo período restante.</li>
+</ul>
+
+<h2 id="fapi">FAPI e sucessão familiar</h2>
+<p>O FAPI é um tipo de fundo de investimento financeiro (FIF) com o objetivo de poupança de longo prazo, sem garantia de rendimento mínimo. Embora não seja, nitidamente, um fundo de previdência privada, permite formar uma poupança para a aposentadoria. Suas características são próximas às dos planos de poupança convencionais: não há carência, e o dinheiro pode ser resgatado a qualquer momento. O montante pode servir para comprar a chácara sonhada, uma casa, fazer uma viagem ou comprar à vista um produto de renda que garanta um valor mensal como complemento à aposentadoria.</p>
+<p>Diferentemente dos planos de previdência, o FAPI cuida apenas do rendimento na fase de acumulação: ao final, o poupador retira todo o capital de uma vez. O FAPI é administrado por um banco como outra aplicação qualquer, e, na aposentadoria, o investidor deve procurar uma seguradora para comprar um produto de renda. O PGBL é administrado por uma seguradora, que calcula o benefício com base em cálculos atuariais (técnicas de estatística e matemática financeira específicas para analisar riscos e expectativas).</p>
+<p>Em geral, PGBL, VGBL e FAPI não exigem contribuição mensal: é possível fazer depósitos esporádicos, conforme suas possibilidades. Mas, quanto antes você começar e quanto mais depositar, maior será sua tranquilidade na aposentadoria.</p>
+<table class="invest-table"><thead><tr><th></th><th>PGBL</th><th>VGBL</th><th>FAPI</th></tr></thead><tbody><tr><td>Público-alvo</td><td>IR modelo completo</td><td>IR modelo simplificado</td><td>IR modelo completo</td></tr><tr><td>Garantia de renda mínima</td><td>não</td><td>não</td><td>não</td></tr><tr><td>Benefícios ou renda</td><td>calculado no final do período de contribuição, de acordo com o valor acumulado</td><td>calculado no final do período de contribuição, de acordo com o valor acumulado</td><td>calculado no final do período de contribuição, de acordo com o valor acumulado</td></tr><tr><td>Carência</td><td>de 2 a 24 meses, sem penalidades de IOF, e carência de resgate ou portabilidade</td><td>de 2 a 24 meses, sem penalidades de IOF, e carência de resgate ou portabilidade</td><td>resgates antes de 1 ano: IOF de 5%</td></tr><tr><td>Instituição</td><td>seguradora</td><td>seguradora</td><td>banco</td></tr><tr><td>IR</td><td>sobre o capital sacado</td><td>sobre o rendimento</td><td>sobre o capital sacado</td></tr><tr><td>Incentivo fiscal</td><td>sim – até 12% da renda bruta anual</td><td>não</td><td>sim – até 12% da renda bruta anual</td></tr></tbody></table>
+<h3>Sucessão familiar</h3>
+<p>No PGBL e no VGBL, em caso de morte do participante durante a acumulação, a reserva vai diretamente para os beneficiários, sem passar por inventário. O mesmo vale para a renda no período de concessão do benefício, dependendo do tipo de renda escolhido. Vantagens:</p>
+<ol>
+<li><strong>Flexibilidade para escolher os beneficiários:</strong> a indicação é livre na contratação, e será respeitado o percentual que cabe a cada um.</li>
+<li><strong>Liquidez facilitada:</strong> o benefício é recebido cerca de 15 dias após a entrega de toda a documentação de resgate.</li>
+<li><strong>Isenção de tributos e redução de custos:</strong> há isenção do Imposto sobre Transmissão Causa Mortis e Doações (ITCMD) e não há custos advocatícios ou despesas judiciais, como certidões e cartórios.</li>
+<li><strong>Privacidade absoluta:</strong> os valores não entram em inventário, o que reduz a espera e o desgaste com a burocracia, evitando até algumas brigas familiares.</li>
+</ol>
+
+<h2 id="tributacao">Tributação dos planos de previdência</h2>
+<p><strong>Ernesto:</strong> Estou convencido de que devemos nos preparar para a aposentadoria. Li que os procedimentos são simples no caso de sucessão familiar.</p><p><strong>Franco:</strong> Esses planos ajudam a planejar a sucessão de bens e evitam a demora e o desgaste do inventário, que gera gastos e dor de cabeça. Além disso, no PGBL você pode deduzir as contribuições feitas ao longo do ano na declaração do IR.</p><p><strong>Ernesto:</strong> Mas e aquela complicação de duas tabelas de tributos?</p><p><strong>Franco:</strong> Existem duas tabelas: a regressiva e a progressiva. Se você pretende deixar seu dinheiro rendendo por mais de 5 anos, opte pela tabela regressiva no momento da contratação. A alíquota pode chegar a 10%, pois considera o prazo de acumulação de cada contribuição. Na progressiva, a alíquota pode atingir 27,5%, porque tem como base de cálculo o valor acumulado.</p><p><strong>Ernesto:</strong> A diferença é muito grande!</p>
+<p>Os planos de previdência podem ser tributados com base em duas tabelas. No momento de contratar, o investidor deve optar entre elas:</p>
+<ul>
+<li><strong>Tabela progressiva:</strong> o cálculo segue a mesma regra do IR anual, com cinco faixas de renda e alíquotas crescentes conforme maior a renda tributável.</li>
+<li><strong>Tabela regressiva:</strong> seis faixas de alíquotas decrescentes, conforme o prazo de acumulação de cada contribuição.</li>
+</ul>
+<h3>Tabela progressiva</h3>
+<table class="invest-table"><thead><tr><th>Base de cálculo mensal (R$)</th><th>Alíquota</th><th>Parcela a deduzir do imposto (R$)</th></tr></thead><tbody><tr><td>até 1.903,98</td><td>—</td><td>—</td></tr><tr><td>de 1.903,99 até 2.826,65</td><td>7,50%</td><td>142,80</td></tr><tr><td>de 2.826,66 até 3.751,05</td><td>15,00%</td><td>354,80</td></tr><tr><td>de 3.751,06 até 4.664,68</td><td>22,50%</td><td>636,13</td></tr><tr><td>acima de 4.664,68</td><td>27,50%</td><td>869,36</td></tr></tbody></table>
+<p><em>Tabela progressiva para o cálculo anual do Imposto de Renda de Pessoa Física a partir do exercício de 2018.</em></p>
+<h3>Tributação regressiva definitiva</h3>
+<table class="invest-table"><thead><tr><th>Prazo de acumulação</th><th>Alíquota</th></tr></thead><tbody><tr><td>inferior ou igual a 2 anos</td><td>35%</td></tr><tr><td>superior a 2 anos e inferior ou igual a 4 anos</td><td>30%</td></tr><tr><td>superior a 4 anos e inferior ou igual a 6 anos</td><td>25%</td></tr><tr><td>superior a 6 anos e inferior ou igual a 8 anos</td><td>20%</td></tr><tr><td>superior a 8 anos e inferior ou igual a 10 anos</td><td>15%</td></tr><tr><td>superior a 10 anos</td><td>10%</td></tr></tbody></table>
+<div class="callout-box warning"><strong>Confira os valores atuais:</strong> as faixas e alíquotas acima são as do material original (exercício de 2018). Consulte a <a href="http://receita.economia.gov.br/">Receita Federal</a> para as tabelas em vigor.</div>
+
+<h2 id="fundos-pensao">Fundos de pensão</h2>
+<p>Fundos de pensão são entidades fechadas de previdência privada: um tipo de fundo de investimento dedicado à complementação de aposentadoria exclusiva para funcionários de determinada empresa, seja ela patrocinadora pública ou privada. São organizados sob a forma de fundação ou sociedade civil, sem fins lucrativos. Os custos são divididos: parte é responsabilidade da empresa empregadora e parte do próprio funcionário, e os valores de contribuição dependem de cada empresa.</p>
+<p>Os fundos de pensão têm sido usados como instrumento de política de recursos humanos e compõem o pacote de benefícios oferecidos pelas empresas, o que faz com que os funcionários se decidam mais facilmente pela aposentadoria quando atingem a idade em que isso é possível.</p>
+
+<h2 id="prepare-se">Prepare-se para a aposentadoria</h2>
+<p>Pesquisas com pessoas já aposentadas mostram que as mais satisfeitas atribuem isso à conduta que adotaram antes da aposentadoria. Antes de se aposentar:</p>
+<ol>
+<li><strong>Viva modestamente:</strong> viver de acordo com a sua renda permite melhor adaptação no período de aposentado.</li>
+<li><strong>Mantenha o seu orçamento familiar:</strong> o controle financeiro ao longo da vida facilita a adaptação à nova fase.</li>
+<li><strong>Comece cedo:</strong> quanto antes o investimento começar, menor será o valor mensal para atingir o mesmo objetivo.</li>
+<li><strong>Elimine as dívidas:</strong> não se aposente com dívidas ou encargos financeiros grandes. Você está se aposentando para aproveitar a vida, não para ter mais preocupações!</li>
+<li><strong>Tenha seguro saúde:</strong> é um dos aspectos fundamentais da vida de um aposentado. São poucos os planos que oferecem vantagens para pessoas acima dos 55 ou 60 anos.</li>
+<li><strong>Pense nos seus dependentes:</strong> verifique quais serão as necessidades deles nos próximos anos.</li>
+<li><strong>Diversifique os seus investimentos:</strong> isso ganha destaque no planejamento da aposentadoria.</li>
+<li><strong>Permaneça no jogo:</strong> mantenha-se em atividade e obtendo renda o quanto puder, o que beneficia a aposentadoria psicológica e financeiramente.</li>
+<li><strong>Maximize contribuições:</strong> participantes de fundos de pensão ou de planos de previdência empresarial (PGBL instituído) devem maximizar suas contribuições, principalmente se houver contrapartida da empresa patrocinadora.</li>
+</ol>
+<p>Depois da aposentadoria, outros cuidados:</p>
+<ul>
+<li><strong>Organize a sua carteira de investimentos:</strong> dedique mais atenção ainda, pois agora você vive quase exclusivamente deles. Acompanhe o desempenho da carteira.</li>
+<li><strong>Procure viver apenas com o rendimento:</strong> adapte seus gastos ao rendimento dos investimentos, para não se preocupar com falta de dinheiro.</li>
+<li><strong>Crie gavetas orçamentárias:</strong> uma forma simples é criar duas gavetas. A primeira, de curto prazo, atende às despesas diárias, com investimentos em títulos de maior liquidez e menor risco. A segunda, de curto para médio prazo, tem um mix de investimentos que, em parte, proteja da inflação e, em parte, da elevação de juros da economia.</li>
+</ul>
+<p>Ninguém sabe quanto tempo irá viver, então imagine que viverá muito tempo e cuide bem do seu dinheiro. Planeje os gastos detalhadamente e não arrisque a sua poupança: não é hora de correr riscos desnecessários.</p>
+<p>Prepare-se bem para poder aproveitar muito essa nova fase da sua vida. Tenha maturidade financeira. Dessa forma, você poderá realizar os seus sonhos. <strong>Você merece!</strong> Parabéns, você concluiu o curso Como planejar a aposentadoria.</p>
+<div class="callout-box tip"><strong>Bibliografia:</strong> GARCIA, Fabio Gallo; EID JUNIOR, William. <em>Como Planejar a Aposentadoria</em>. São Paulo: Publifolha, 2001. Sites: <a href="http://receita.economia.gov.br/">Receita Federal</a> e <a href="http://www.anbima.com.br/pt_br/pagina-inicial.htm">Anbima</a>. Material original: GARCIA, Fabio Gallo. <em>Como planejar a aposentadoria</em>. Rio de Janeiro: FGV, 2022.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_planejar_a_aposentadoria_Aula2.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <a href="/Cursos/Como Planejar A Aposentadoria/Como_planejar_a_aposentadoria_conclusao.html" class="btn-nav btn-complete">
+                    <i class="fa-solid fa-check"></i> Marcar como Lida
+                    </a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Planejar a Aposentadoria</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – PLANEJANDO A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#valor-investimento">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Definição do valor de investimento</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#planejamento-despesas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Planejamento de despesas</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – PREPARAÇÃO PARA A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula2.html#plano-financeiro">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Plano financeiro</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula2.html#fundos">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Fundos de investimento</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – TIPOS DE PREVIDÊNCIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#pgbl-vgbl">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Planos de previdência: PGBL e VGBL</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#fapi">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. FAPI e sucessão familiar</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#tributacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Tributação dos planos de previdência</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#fundos-pensao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>04. Fundos de pensão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#prepare-se">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>05. Prepare-se para a aposentadoria</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre a Plataforma - Invincible</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Rodapé escuro */
+    #footer { background-color: #212529; color: #ffffff; padding: 50px 8% 20px 8%; margin-top: auto; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 40px; }
+    .footer-column h4 { font-size: 0.95rem; color: var(--color-text-muted, #adb5bd); margin: 0 0 20px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: #e9ecef; text-decoration: none; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--color-primary); }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; text-align: center; font-size: 0.85rem; color: var(--color-text-muted, #adb5bd); }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Plataforma Educacional</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="#" aria-current="page">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#">
+                <i class="bi bi-question-circle" aria-hidden="true"></i>
+                <span>Ajuda</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-solid fa-circle-info"></i> Sobre a Plataforma
+                    </span>
+                    <h1 class="article-title">PLATAFORMA EDUCACIONAL INVINCIBLE</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 2 min</span>
+                        <span><i class="fa-solid fa-graduation-cap"></i> Invincible &bull; Escola Virtual</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+                    <p><strong>Um portal educacional que favorece a aprendizagem e o desenvolvimento pessoal.</strong></p>
+
+                    <h2 id="quem-somos">Quem somos</h2>
+                    <p>Criada para desmistificar o conhecimento técnico e financeiro, a plataforma Invincible é focada na formação continuada e na qualificação profissional acessível e simplificada.</p>
+                    <p>Organizados em trilhas de conhecimento, os cursos abrangem áreas estratégicas como:</p>
+                    <ul>
+                        <li>Educação Financeira;</li>
+                        <li>Programação;</li>
+                        <li>Tecnologia da Informação e</li>
+                        <li>Gestão Pessoal.</li>
+                    </ul>
+
+                    <h2 id="proposta">Nossa proposta</h2>
+                    <p>A arquitetura digital da nossa plataforma favorece a autogestão do estudo, por isso, disponibiliza um ambiente completo que respeita o ritmo e a capacidade de aprendizagem de cada pessoa.</p>
+                    <div class="callout-box tip">
+                        <strong>Nossa missão:</strong> oferecer educação online de qualidade, acessível e focada no desenvolvimento de competências práticas para a vida, promovendo autonomia e planejamento financeiro.
+                    </div>
+
+                    <h2 id="legislacao">Legislação e cursos livres</h2>
+                    <p>No âmbito da legislação nacional, nossos treinamentos enquadram-se na categoria de <strong>“cursos livres”</strong>. Esta modalidade não exige autorização prévia de órgãos reguladores, permitindo maior agilidade na atualização dos conteúdos programáticos conforme as demandas do mercado.</p>
+                    <p>Os cursos livres oferecidos possibilitam a aprendizagem autônoma e emitem certificados informando a respectiva carga horária e ementa, ideais para enriquecer currículos e comprovar horas complementares.</p>
+                    <div class="callout-box">
+                        <strong>Certificados com validação digital:</strong> todos os certificados emitidos contam com código de validação digital para checagem de autenticidade diretamente em nosso portal.
+                    </div>
+                </div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav btn-complete" href="/index.html"><i class="fa-solid fa-book-open"></i> Ver catálogo de cursos</a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Invincible</h2>
+                <span class="progress-text">Escola virtual &bull; cursos livres</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>SOBRE A PLATAFORMA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#quem-somos">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Quem somos</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#proposta">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Nossa proposta</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#legislacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Legislação e cursos livres</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Rodapé Escuro -->
+    <footer id="footer">
+        <div class="footer-brand">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--color-primary);"></i>
+            INVINCIBLE | escola virtual
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Precisa de ajuda?</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-regular fa-circle-question"></i> Perguntas frequentes</a></li>
+                    <li><a href="#"><i class="fa-solid fa-certificate"></i> Validação de Certificado</a></li>
+                    <li><a href="#"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Privacidade &amp; Termos</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Diretiva de Privacidade</a></li>
+                    <li><a href="#"><i class="fa-regular fa-file-lines"></i> Termos e Condições de Uso</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <ul class="footer-links">
+                    <li><a href="/index.html">Escola Virtual</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="/index.html">Catálogo de Cursos</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; Invincible Escola Virtual - Todos os direitos reservados.
+        </div>
+    </footer>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

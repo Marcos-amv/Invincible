@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Organizar o Orçamento Familiar - Módulo I</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO I – PLANEJAMENTO FINANCEIRO</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 12 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo I &bull; Aula 01</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="introducao">Introdução</h2>
+<p>Como estabelecer objetivos e metas financeiras? Como preparar o orçamento da família? Como controlar esse orçamento? Neste curso, daremos dicas de como lidar com a perda de um emprego e com o endividamento, indicando alternativas para as pessoas acertarem a sua vida financeira. Ao final do curso, você deverá estar apto a:</p>
+<ul><li>planejar a sua vida financeira;</li><li>organizar o orçamento individual e familiar e</li><li>aprender a organizar a sua vida financeira em casos de endividamento.</li></ul>
+<p>Neste primeiro módulo, vamos analisar a importância do planejamento como forma de garantir o melhor aproveitamento da renda, discutindo o valor do planejamento e do estabelecimento de objetivos e metas. Vamos começar com uma pequena história.</p>
+<p>João Paulo era um cara com muitos sonhos. Ele acreditava que as coisas melhorariam para ele algum dia. Vivia lendo revistas com celebridades e adorava os núcleos ricos das novelas da televisão. Sonhava ter a sua própria casa, estudar, trabalhar e oferecer melhores expectativas para a sua família. Sonhava com uma aposentadoria tranquila. O fato é que ele vivia com dívidas e não tinha poupança alguma, embora tivesse um bom emprego. Um dia, resolveu conversar com o seu amigo Franco.</p>
+<p>João falava, com certo desdém, de pessoas com muita sorte na vida. Parecia que tudo dava certo para elas sem nenhum esforço. Ou o sacrifício era gigantesco, ou as pessoas deveriam ser um bando de sovinas. Franco, que não aguentava mais tantas reclamações, resolveu agir.</p>
+<p><strong>Franco:</strong> Sabe, João Paulo, realmente, algumas pessoas devem ser muito sortudas. Outras, muito sovinas, mas a maior parte delas não é nada disso. Vamos entrar no meu carro que eu te mostro!</p>
+<p>Os dois saíram em direção a uma estrada. Franco dirigia sem falar nada. Uma hora, João Paulo perguntou:</p>
+<p><strong>João:</strong> Franco, o que nós estamos fazendo aqui? Aonde vamos?</p>
+<p><strong>Franco:</strong> Não sei. Já que não estamos fazendo nada e não sabemos onde estamos indo, qualquer estrada serve. Quando a gente não tem um destino, qualquer estrada é igualmente certa ou errada. Se não sabemos onde queremos ir, o caminho que trilhamos não faz a menor diferença. Você vive dizendo que os outros são sovinas ou têm sorte, mas não faz nada para mudar a sua própria sorte. Você pode ter alguma coisa, viver bem com o que ganha e realizar alguns sonhos. Basta planejar a sua vida financeira.</p>
+<p><strong>João:</strong> Mas isso dá trabalho, Franco. É chato. Qual é o incentivo para começar a preparar planilhas e mais planilhas se o meu dinheiro não dá para nada?</p>
+<p><strong>Franco:</strong> Dá trabalho, João, como tudo que se deseja na vida. É assim quando você quer emagrecer ou praticar algum esporte. Pense nos seus sonhos. Veja a sua casa, o seu carro, o diploma, os seus filhos estudando. Deixe de lado a fantasia de ganhar na loteria e pense em você mesmo sendo capaz de conquistar tudo isso com o seu esforço. Com planejamento financeiro! Não há nada de mágico ou extraordinário. Investir de maneira inteligente é planejar, ter disciplina e conhecer investimentos. Dessa forma, você pode consumir com segurança e se preparar para emergências e para a própria aposentadoria.</p>
+<p>Ser pão-duro não é a solução: é possível consumir de maneira responsável, organizar-se e viver bem. Investir exige disciplina, ou seja, deixar de lado os gastos desnecessários para otimizar os ganhos no futuro. Devemos investir para que possamos:</p>
+<ul>
+<li><strong>Consumir com segurança:</strong> consumir sem a preocupação de não conseguir pagar a conta depois, sem a dor de cabeça de contrair uma dívida e não saber como sair dela, sem medo de se arrepender depois.</li>
+<li><strong>Estar preparados para os imprevistos:</strong> um dos maiores benefícios da poupança. Não falamos somente de doença, mas também de ajudar alguém ou arcar com algo que não estava em seus planos. Sem poupança alguma, podemos ficar sem uma saída minimamente adequada e passar por situações constrangedoras.</li>
+<li><strong>Planejar-nos para o futuro:</strong> o planejamento permite alcançar independência financeira e estar preparado para a aposentadoria.</li>
+</ul>
+
+<h2 id="importancia">Importância do planejamento financeiro</h2>
+<p>Um dos motivos frequentes para a separação em um casamento é a instabilidade financeira do casal e de outros membros da família. Geralmente, a separação não ocorre porque o casal ganha pouco, e sim por causa dos gastos irresponsáveis, que comprometem todo o orçamento familiar. Pessoas com pouca renda costumam se ajudar, até mantendo um caixa único; o problema aparece quando alguém gasta além da conta, em coisas com as quais o restante da família não concorda, sem forma alguma de controle. <strong>O problema não está em ganhar pouco, e sim em gastar sem controle.</strong></p>
+<p>Por que fazer um orçamento familiar?</p>
+<ul>
+<li><strong>Viver com os próprios meios:</strong> você e sua família poderão viver plenamente, usando apenas o que ganham.</li>
+<li><strong>Atingir objetivos:</strong> o orçamento ajuda a definir os objetivos da família e, o mais importante, permite que você os atinja.</li>
+<li><strong>Viver de forma mais organizada:</strong> é o planejamento das finanças do lar; permite saber em que, quanto, quando e de que forma se pode gastar.</li>
+</ul>
+<p>Algumas pessoas são craques organizando as finanças de uma empresa, muito competentes nas suas funções, mas verdadeiros desastres na conduta financeira pessoal.</p>
+<h3>Crescimento do nível de endividamento</h3>
+<p>As dívidas não são um problema efetivo se as famílias tiverem controle do orçamento e previsão efetiva de quitação. O problema é que as pesquisas trazem uma informação preocupante. Segundo a Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), da Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), divulgada em abril de 2018, o percentual de famílias com dívidas ou contas em atraso aumentou em março pela primeira vez no ano, atingindo 25,2% (alta de 0,3 ponto percentual). O cartão de crédito é o principal compromisso financeiro para 76,4% das famílias endividadas.</p>
+<table class="invest-table"><thead><tr><th>Indicador (Peic, março de 2018)</th><th>Resultado</th></tr></thead><tbody><tr><td>Famílias com dívidas ou contas em atraso</td><td>25,2% (+0,3 p.p.)</td></tr><tr><td>Famílias endividadas</td><td>61,2% (estável em relação a fevereiro; +0,4 p.p. em relação a março de 2017)</td></tr><tr><td>Famílias que não teriam condições de pagar as dívidas em atraso</td><td>10% (9,7% em fevereiro; 10,4% em março de 2017)</td></tr><tr><td>Famílias muito endividadas</td><td>14,1% (13,6% em fevereiro; −0,6 p.p. em relação a março de 2017)</td></tr><tr><td>Cartão de crédito como principal dívida</td><td>76,4%</td></tr><tr><td>Carnês</td><td>16,6%</td></tr><tr><td>Crédito pessoal</td><td>10,4%</td></tr></tbody></table>
+<p>Quantos de nós, com a chegada do fim de ano, recebemos o 13º salário e, ao lembrar que temos dívidas, achamos a solução? Pagamos as dívidas do ano com o 13º! Aí chegam as festas e a vontade de dar presentes e comemorar com todo o requinte. As pessoas atendem ao apelo do comércio e acreditam que as coisas podem ser compradas em parcelas a perder de vista, sem juros. Esquecem-se de que o presente é de hoje, mas as parcelas pesarão nos gastos dos meses seguintes. Janeiro é o mês das taxas (IPTU, IPVA) e dos gastos escolares (matrícula, uniforme e materiais), e as dívidas voltam, trazendo dor de cabeça por mais onze meses.</p>
+<div class="callout-box tip"><strong>Como acabar com esse círculo vicioso?</strong> A resposta é simples: elabore o seu orçamento familiar, ou seja, faça o planejamento das receitas e dos gastos da família.</div>
+
+<h2 id="preparacao">Preparação do planejamento financeiro</h2>
+<p>Planejamento é um processo desenvolvido para que uma situação desejada seja alcançada de modo mais eficiente e efetivo. Planejar é tomar uma decisão, hoje, sobre algo que acontecerá no futuro. Planejar significa ter uma vida melhor.</p>
+<p>O ponto inicial para um plano orçamentário eficaz é o conhecimento dos objetivos, das prioridades, da renda e dos gastos da família. Muitas pessoas acham que estabelecer objetivos e metas financeiras se resume a cortar despesas, mas não se trata disso: você e a sua família apenas terão metas claras a serem atingidas. É como dirigir em uma estrada: você controla a velocidade e sabe onde parar para comer e abastecer, continuando a viagem de maneira mais fácil até onde deseja chegar.</p>
+<div class="callout-box warning"><strong>Dica importante:</strong> o planejamento financeiro deve contar com a participação de toda a família. Aí está o grande segredo! Converse com todos, discutam os objetivos comuns e mostre as vantagens que todos terão. A ideia é convencer os outros, não os obrigar a aceitar as suas posições, e buscar o comprometimento de todos.</div>
+<h3>Objetivos e metas</h3>
+<p>Os objetivos devem refletir fielmente os desejos e as necessidades da família e ser factíveis. Podem ser <strong>monetários</strong> (como a compra de uma casa ou de um carro) ou <strong>não monetários</strong> (como um curso de graduação ou pós-graduação).</p>
+<p><strong>a) Objetivos.</strong> Objetivo é um ponto futuro a ser atingido, como comprar uma casa maior no local sonhado. Para serem úteis, devem ser claros, desafiadores, possíveis de serem atingidos e éticos (conquistas que não ferem os seus conceitos pessoais). Quanto ao prazo:</p>
+<ul>
+<li><strong>Curto prazo:</strong> de um a dois anos, como quitar a dívida do cartão de crédito.</li>
+<li><strong>Médio prazo:</strong> de dois a cinco anos, como trocar o carro por um mais novo.</li>
+<li><strong>Longo prazo:</strong> mais de cinco anos, como a aposentadoria.</li>
+</ul>
+<p>Os objetivos devem ser realistas. Se forem impossíveis, você e a sua família logo estarão desmotivados e todo o esforço será perdido. Por exemplo, com renda familiar de R$ 3.000,00, estabelecer como objetivo, em cinco anos, uma casa nova de R$ 10 milhões: mesmo guardando R$ 1 mil por mês, ao final de cinco anos terão poupado menos de R$ 100 mil. Ainda que os objetivos sejam difíceis, não devem ser impossíveis.</p>
+<p><strong>b) Meta.</strong> Meta é um ponto intermediário a ser atingido no caminho do objetivo final; são etapas que exigem esforço para serem alcançadas. Algumas pessoas a definem como desafio a ser alcançado, e esse raciocínio também é interessante. Quanto mais distante o objetivo, mais importante estabelecer metas intermediárias. Em uma viagem, o objetivo é atingir determinada cidade, mas você marca pontos pelo caminho que devem ser atingidos dentro de certo tempo.</p>
+<div class="callout-box tip"><strong>Quantifique os seus objetivos e as suas metas!</strong> Os objetivos devem ser datados e quantificados para serem atingidos. Objetivos vagos e sem prazo determinado não podem ser cumpridos.</div>
+<h3>Objetivos vagos e sem prazo determinado</h3>
+<p>Perto da meia-noite do dia 31 de dezembro, com a taça na mão, pensamos: “no próximo ano, vou emagrecer”. Essa é a típica promessa que não será cumprida: não estabelecemos quantos quilos perder, quando, quanto pesamos hoje, como chegar lá nem as metas intermediárias. Um bom exemplo seria: “hoje peso 75 quilos e pretendo chegar a 69 até julho do próximo ano; até março, devo estar com 72; em abril, com 70”. Metas são parâmetros a serem atingidos, seja uma medida de peso, valor, distância ou outra qualquer, com prazo a ser observado.</p>
+<h3>Flexibilidade</h3>
+<p>Os objetivos também devem ser flexíveis; não estamos entrando em uma camisa de força. Pense no comandante de um navio: ele estabelece o destino e sai na direção do seu Norte. Quando aparece uma ilha, dá a volta e segue. Se surge uma tempestade, para em porto seguro e, passada a tormenta, segue o rumo, porque o Norte continua firme.</p>
+<p>Imagine que a família estabeleceu comprar, em cinco anos, uma casa maior e melhor, mas surge uma oportunidade de trabalho no exterior por dois a três anos, o que consumiria parte da poupança. Vale pensar se o sonho da casa maior não pode ser adiado para viver essa experiência. O que não é correto é ficar amarrado ao plano inicial somente porque ele já foi estabelecido e todos concordaram. Vale, novamente, a conversa em família. Outros “acidentes de percurso”: perder o emprego, imóveis muito caros, juros muito altos.</p>
+<div class="callout-box"><strong>Exemplo:</strong> o objetivo da família, para daqui a cinco anos, é comprar uma casa nova de R$ 150.000,00. As metas podem ser:
+<ul><li>1º ano → R$ 25.000,00;</li><li>2º ano → R$ 52.000,00;</li><li>3º ano → R$ 82.000,00;</li><li>4º ano → R$ 98.000,00;</li><li>5º ano → R$ 150.000,00.</li></ul>
+Tais metas seriam atingidas com um esforço de poupança de cerca de R$ 2 mil mensais, aplicados à taxa de 0,7% ao mês.</div>
+<h3>Reflexão: os seus objetivos e as suas metas</h3>
+<p>Pare um pouco e pense nos seus objetivos e metas, de curto, médio e longo prazos, e também nos imediatos. Não se sinta pressionado: o planejamento é um exercício que pode ajudá-lo a pensar um pouco na sua vida. Pense com liberdade, em qualquer tipo de objetivo: uma viagem para a Austrália, juntar dinheiro, escrever um livro, comprar um carro. O importante é quantificar o valor do seu objetivo e o prazo em que pretende atingi-lo.</p>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_organizar_orcamento_familiar_Aula2.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Organizar o Orçamento Familiar</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – PLANEJAMENTO FINANCEIRO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#introducao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#importancia">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Importância do planejamento financeiro</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#preparacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Preparação do planejamento financeiro</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – ORÇAMENTO E CONTROLE FINANCEIROS</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula2.html#orcamento">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Orçamento familiar</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula2.html#analise">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Análise do orçamento familiar</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula2.html#plano-emergencia">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Plano de emergência</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – EDUCAÇÃO FINANCEIRA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#dicas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Dicas e mesada</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#dividas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Liquidação de dívidas</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#plano-abcd">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Plano de emergência: orçamento ABCD</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_organizar_orcamento_familiar_Aula3.html#conclusao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Conclusão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

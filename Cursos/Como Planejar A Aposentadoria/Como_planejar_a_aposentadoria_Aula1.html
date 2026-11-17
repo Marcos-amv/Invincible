@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Planejar a Aposentadoria - Módulo I</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO I – PLANEJANDO A APOSENTADORIA</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 12 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo I &bull; Aula 01</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="introducao">Introdução</h2>
+<div class="callout-box tip"><strong>Objetivo do curso:</strong> ajudar as pessoas, juntamente com as suas famílias, a se organizarem da melhor forma para viver bem o período fora do campo formal de trabalho. Ao final, esperamos que você conheça a importância da aposentadoria, saiba investir em aposentadoria, planejar a quantia necessária para se aposentar e investir por conta própria, conheça os tipos de previdência e os diferentes planos e compreenda os detalhes da tributação.</div>
+<p>Uma das maiores preocupações das pessoas é como planejar a aposentadoria. Todas as pesquisas ao redor do mundo indicam a mesma coisa: as pessoas têm grande preocupação com o tema, mas a maioria não está se preparando para essa importante fase da vida.</p>
+<p>A forma como pensamos na aposentadoria está mudando. Até bem pouco tempo atrás, muitas pessoas imaginavam os aposentados passando os dias jogando damas na pracinha. Isso já não existe mais! Atualmente, as pessoas vivem mais e melhor e, muitas vezes, decidem se aposentar para realizar outras atividades e usufruir de um novo momento. Vamos ler uma breve história: Franco e os seus amigos conversam sobre o campo do trabalho em diversos países e, em particular, no Brasil.</p>
+<p><strong>Alfredo:</strong> As atitudes, expectativas e comportamentos em relação ao trabalho e à aposentadoria têm mudado muito nas últimas décadas. Esta semana eu estava lendo as estatísticas do IBGE sobre a expectativa de vida do brasileiro e fiquei impressionado. Em 1940, a expectativa de vida média era perto de 45 anos. Em 1980, já estava próxima a 63 anos e, hoje, atinge os 75,8 anos.</p><p><strong>Franco:</strong> A população brasileira está envelhecendo rapidamente – deixamos de ser um país jovem. Temos de pensar em gastos com saúde, trabalho, tipos de moradia, produtos dedicados aos mais velhos e, principalmente, como lidar com a aposentadoria.</p><p><strong>Tio Júlio:</strong> É, eu não havia pensado nessas coisas todas.</p><p><strong>Franco:</strong> A população brasileira com mais de 65 anos em 1980 era de menos de cinco milhões, ou seja, 4% das pessoas. Em 2010, esse grupo passou de 13 milhões, aproximando-se de 7% de nossa população. Em 2050, a projeção é atingir 49 milhões de pessoas nessa faixa de idade.</p><p><strong>Tio Júlio:</strong> Quer dizer que meus netos vão viver mais do que eu?</p><p><strong>Franco:</strong> É isso mesmo. Isso traz duas notícias: uma boa e outra ruim. A boa é que, graças à medicina, à melhoria de estilo de vida, ao aumento de renda e ao desenvolvimento do país, nós vamos viver mais e melhor. A ruim é a mesma: vamos viver mais e melhor por mais tempo querendo passear, exercer novas atividades, ter uma qualidade de vida melhor. No entanto, cadê o dinheiro para isso? Vamos ter que nos preparar melhor.</p><p><strong>Tio Júlio:</strong> Quando meu irmão se aposentou, há uns 25 anos, ele recebia pelo teto do INSS, algo como 10 salários-mínimos. Naquela época, ele vivia muito bem. Hoje, mal dá para comprar remédios.</p><p><strong>Franco:</strong> Para quem se aposentar agora, o teto da aposentadoria não passa de 5,9 salários-mínimos. E somente para aqueles que consigam receber o teto...</p><p><strong>Ernesto:</strong> Nossa! Com quantos anos vou conseguir me aposentar? A minha contribuição ao INSS é muito baixa. Vou ter de contar com os filhos para me sustentar.</p><p><strong>Franco:</strong> Você não será o único. Uma pesquisa do seguro saúde Bupa (conduzida pela London School of Economics e publicada pela BBC em 20/09/2010) mostra que 75% dos brasileiros acreditam que a sua família irá sustentá-los na velhice. Em outros países, esse índice é abaixo de 70%, e na Inglaterra, somente 30%.</p><p><strong>Tio Júlio:</strong> Ah! Isso não! Eu não quero dar trabalho para ninguém. Quero ter o meu próprio dinheiro e fazer o que quiser.</p><p><strong>Franco:</strong> A mesma pesquisa mostra que 64% dos brasileiros não estão se preparando financeiramente para a velhice, e menos de 7% disseram estar separando dinheiro para quando pararem de trabalhar. Também estamos entre os povos que menos atribuem ao governo o papel principal de sustentar os idosos.</p>
+<p>As pessoas não estão conscientes dessa nova situação. Deixar o campo de trabalho exige um planejamento consistente, com objetivos bem delimitados e metas quantificadas e datadas. Muito provavelmente, viveremos mais do que a expectativa média de vida do brasileiro, hoje de 75,8 anos, o que vai depender das condições sociais de renda, de trabalho e de acesso à medicina de boa qualidade.</p>
+<div class="callout-box warning"><strong>Cuidado com a estatística!</strong> Você tem grandes chances de viver mais do que a média! A tendência é que a idade média da população cresça, e teremos um número maior de pessoas com mais de 70 anos.</div>
+<table class="invest-table"><thead><tr><th>Ano</th><th>Expectativa de vida</th><th>% da população acima de 65 anos</th><th>% dos homens acima de 65</th><th>% das mulheres acima de 65</th></tr></thead><tbody><tr><td>2010</td><td>75,8 anos</td><td>6,8%</td><td>5,9%</td><td>7,7%</td></tr><tr><td>2050</td><td>81,3 anos</td><td>22,7%</td><td>20,4%</td><td>24,8%</td></tr></tbody></table>
+<p><em>Fonte: IBGE.</em> Infelizmente, não podemos contar somente com a Previdência Oficial. Investir em um plano de previdência é um dos aspectos mais importantes de nossa vida financeira: depende de nós mesmos vivermos o futuro nas condições que desejamos!</p>
+
+<h2 id="valor-investimento">Definição do valor de investimento</h2>
+<p>Para mostrar que começar cedo é melhor, vamos exemplificar com números. Suponha que você planeje se aposentar aos 65 anos e que o seu planejamento mostrou que são necessários R$ 5 mil mensais para viver bem e com expectativa de vida longa. Por um cálculo estimativo, é necessário acumular R$ 800 mil até a aposentadoria. Assustado? Considerando uma taxa de 1,0% ao mês:</p>
+<ul>
+<li>aos 55 anos, com 10 anos pela frente, você deve depositar, mensalmente, <strong>R$ 3.477,67</strong>;</li>
+<li>aos 30 anos, com 35 anos pela frente, a aplicação mensal deve ser de apenas <strong>R$ 124,40</strong>.</li>
+</ul>
+<p>Com taxa de 0,5% ao mês, o esforço é ainda maior: começando aos 55 anos, a aplicação deve ser de R$ 4.881,64; começando aos 30, o investimento mensal é de R$ 561,52. É muito mais fácil para quem começa mais cedo! Aplicar um valor mensalmente, sem retirada alguma, faz com que os rendimentos passados sejam reaplicados e também rendam juros.</p>
+<div class="callout-box tip"><strong>Saiba mais:</strong> no exemplo, depositando R$ 124,40 por mês durante 35 anos (420 meses), o total depositado será de R$ 52.248,00, o que representa 6,53% dos R$ 800 mil. A diferença de R$ 747.752,00 é efeito dos juros sobre juros.</div>
+<p>Atrasar o início pode custar caro: a diferença entre começar aos 55 (R$ 3.477,67 por mês) e aos 30 (R$ 124,40) é de R$ 3.353,27, o custo do atraso em começar a poupar para a aposentadoria. Veja a visão mais ampla, com taxa de 1,0% ao mês:</p>
+<table class="invest-table"><thead><tr><th>Anos de investimento</th><th>Investimento mensal</th><th>Espera (anos)</th><th>Custo do atraso</th></tr></thead><tbody><tr><td>35</td><td>R$ 124,40</td><td>0</td><td>—</td></tr><tr><td>34</td><td>R$ 140,45</td><td>1</td><td>R$ 16,05</td></tr><tr><td>33</td><td>R$ 158,62</td><td>2</td><td>R$ 34,22</td></tr><tr><td>32</td><td>R$ 179,18</td><td>3</td><td>R$ 54,78</td></tr><tr><td>31</td><td>R$ 202,48</td><td>4</td><td>R$ 78,08</td></tr><tr><td>30</td><td>R$ 228,00</td><td>5</td><td>R$ 103,60</td></tr><tr><td>29</td><td>R$ 258,87</td><td>6</td><td>R$ 134,47</td></tr><tr><td>28</td><td>R$ 292,90</td><td>7</td><td>R$ 168,50</td></tr><tr><td>27</td><td>R$ 331,59</td><td>8</td><td>R$ 207,19</td></tr><tr><td>26</td><td>R$ 375,62</td><td>9</td><td>R$ 251,22</td></tr><tr><td>25</td><td>R$ 425,79</td><td>10</td><td>R$ 301,39</td></tr><tr><td>20</td><td>R$ 808,69</td><td>15</td><td>R$ 684,29</td></tr><tr><td>15</td><td>R$ 1.601,34</td><td>20</td><td>R$ 1.476,94</td></tr><tr><td>10</td><td>R$ 3.477,67</td><td>25</td><td>R$ 3.353,27</td></tr></tbody></table>
+<p>Embora o segredo seja iniciar o quanto antes, <strong>nunca é tarde para começar</strong>. Não importa sua idade! Comece agora e tenha uma aposentadoria melhor!</p>
+<h3>Como eu quero viver como aposentado?</h3>
+<p>Antes de fazer qualquer orçamento ou cálculo, devemos definir o estilo de vida que queremos ter ao nos aposentarmos. Não podemos esperar que a vida continue a mesma: as condições físicas e emocionais não se mantêm da mesma forma quando paramos de trabalhar. Não há regras exatas, mas podemos ter algumas estimativas das fases:</p>
+<ul>
+<li><strong>1ª fase (perto dos 60):</strong> seremos mais ativos, dispostos a fazer esportes, viajar, cuidar de netos pequenos, e gastaremos mais cuidando do corpo e da aparência.</li>
+<li><strong>2ª fase (após os 70):</strong> os gastos com lazer devem diminuir, pois nossa disposição e forma física já não são as mesmas.</li>
+<li><strong>3ª fase (depois dos 80):</strong> os gastos com saúde normalmente crescem bastante.</li>
+</ul>
+<p><strong>Ernesto:</strong> Eu nem imagino como é estar aposentado...</p><p><strong>Tio Júlio:</strong> Eu acordo, leio o jornal, vou à praça encontrar amigos, e assim vão-se passando os dias.</p><p><strong>Franco:</strong> Tio Júlio, esse tipo de aposentadoria não existe mais. Talvez o título aposentadoria nem seja adequado hoje. As pessoas deixam o tipo de atividade profissional que exerciam e passam a se ocupar com novos afazeres: alguns começam um novo negócio em ramo pelo qual sempre tiveram atração, outros exercem atividade beneficente, uns começam a viajar ou, simplesmente, aproveitam a vida.</p><p><strong>Alfredo:</strong> Hoje, a sociedade está em transformação, com as pessoas vivendo mais. Esse é nosso desafio! Como dar vida digna a todos que chegam nessa fase?</p><p><strong>Franco:</strong> Isso é um dever de todos: governo, empresas e a sociedade. Quem nunca pensou em montar uma pousada na praia ou no campo, ou comprar um veleiro e viajar pelo mundo? Ou à frente de seu próprio negócio, ou tendo tempo para cuidar dos netos? Uma vez determinado como pretende viver, seu objetivo está marcado, e você poderá avaliar quanto é necessário para manter o padrão definido.</p><p><strong>Ernesto:</strong> Há tantas opções, coisas tão distintas. Cada uma tem o seu custo.</p><p><strong>Franco:</strong> Exato. Trocar a cidade por um sítio traz benefícios imediatos, como menor condomínio e menor imposto predial. Já viver viajando pode custar mais do que no seu período de trabalho.</p>
+<p>Daí a pergunta importante: de quanto vou precisar para viver como planejo nessa nova fase? Há gastos que serão eliminados ou reduzidos, e outros que devem aumentar. Aparecem, no mundo das finanças pessoais, máximas com números mágicos, como a de que bastam 70% dos gastos da família no período imediatamente anterior à aposentadoria. A premissa esconde uma série de problemas: não podemos usar um número fixo para todas as fases, pois os gastos dependem do modelo de vida que queremos.</p>
+
+<h2 id="planejamento-despesas">Planejamento de despesas</h2>
+<p>Independentemente do estilo de vida, algumas despesas diminuem e outras aumentam. Crescem as despesas com saúde, benefícios que eram concedidos pela empresa e lazer. Diminuem as despesas com filhos, casa e carro, plano de aposentadoria, transporte e roupas.</p>
+<h3>Despesas que podem diminuir</h3>
+<ul>
+<li><strong>Filhos:</strong> mesmo com a tendência de retardar o momento de ter filhos, espera-se que, na aposentadoria, a maioria das famílias esteja com os filhos financeiramente independentes.</li>
+<li><strong>Casa e carro:</strong> a maioria das pessoas deve ter, ao se aposentar, uma solução de moradia mais estável (casa própria, financiamento quitado ou aluguel mais barato). Os gastos com carro diminuem porque os automóveis são usados de maneira menos rotineira.</li>
+<li><strong>Plano de aposentadoria:</strong> o período de acumulação acabou; agora é o momento de resgatar os benefícios do plano.</li>
+<li><strong>Transportes e roupas:</strong> não há mais a mesma rotina de deslocamentos nem a necessidade de roupas sempre novas para o ambiente de trabalho. Em muitas localidades e no transporte interestadual, as passagens são gratuitas para maiores de 60 ou 65 anos, dependendo da região.</li>
+</ul>
+<h3>Despesas que aumentam</h3>
+<ul>
+<li><strong>Saúde:</strong> o primeiro impacto é na assistência médica, principalmente para quem tinha essas despesas pagas pela empresa. Conforme a idade avança, os planos de saúde ficam mais caros e os gastos com remédios também aumentam.</li>
+<li><strong>Benefícios da empresa:</strong> seguro-saúde, transporte, vale-alimentação, vale-compras, cestas básicas, entre outros, passam a ficar sob a sua responsabilidade.</li>
+<li><strong>Lazer:</strong> tende a aumentar no período inicial da aposentadoria, quando há tempo livre sobrando. Isso custa dinheiro, então estime corretamente os gastos com lazer e viagens.</li>
+</ul>
+<p>Calcular o total de gastos é fundamental. Anote estas dicas: faça uma lista por grupos de despesas, estime quanto deseja gastar com cada uma ao se aposentar e some tudo. Assim, você estimará o valor que deverá ter como receita. Muitas pessoas acham que projetar gastos futuros é inútil porque os cálculos nunca se tornarão realidade, mas esse raciocínio é enganoso. Não é possível saber quanto gastaremos em roupa em julho daqui a 20 anos, mas ter uma estimativa é melhor do que nada; ao menos, devemos estabelecer uma porcentagem de gastos para calcular o comprometimento da renda.</p>
+<p>Devemos trabalhar com o orçamento familiar projetando as condições em que pretendemos viver na aposentadoria. Não precisamos buscar todos os valores em detalhes: a dica é trabalhar com grupos de despesas de acordo com o orçamento. Alguns gastos são mais fáceis de projetar, como o valor do plano de saúde de uma pessoa com mais de 60 anos e dos 70 em diante. Para outros, teremos de estipular um limite e fazer de tudo para ficar dentro dele. Seja o mais realista possível.</p>
+<div class="callout-box tip"><strong>Saiba mais:</strong> veja o curso <a href="Como_organizar_orcamento_familiar_Aula1.html">Como organizar o orçamento familiar</a>, com todas as dicas sobre como planejar o seu orçamento.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_planejar_a_aposentadoria_Aula2.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Planejar a Aposentadoria</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – PLANEJANDO A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#introducao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#valor-investimento">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Definição do valor de investimento</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#planejamento-despesas">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Planejamento de despesas</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – PREPARAÇÃO PARA A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula2.html#plano-financeiro">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Plano financeiro</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula2.html#fundos">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Fundos de investimento</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – TIPOS DE PREVIDÊNCIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#pgbl-vgbl">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Planos de previdência: PGBL e VGBL</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#fapi">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. FAPI e sucessão familiar</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#tributacao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Tributação dos planos de previdência</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#fundos-pensao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Fundos de pensão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#prepare-se">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>05. Prepare-se para a aposentadoria</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

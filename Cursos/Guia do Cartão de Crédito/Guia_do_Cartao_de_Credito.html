@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Cartão de Crédito</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">GUIA DO CARTÃO DE CRÉDITO</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 16 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> E-book &bull; Meu Bolso em Dia</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="o-que-e">O que é cartão de crédito</h2>
+<p>O cartão de crédito pode facilitar a vida, permitindo concentrar o pagamento dos gastos do mês em uma única data, parcelar sem juros ou, ainda, resolver na hora uma situação inesperada, pagando até 40 dias depois. Nesse sentido, ele pode ser uma ferramenta de organização financeira. A questão é que, como qualquer produto ou serviço, quando utilizado incorretamente, o cartão pode levar a muitas dores de cabeça: o uso descontrolado é uma das principais causas do endividamento da população. Com o avanço do comércio digital e do uso dos cartões, é necessário ampliar a informação sobre o melhor uso do produto.</p>
+<p>Neste guia, você vai entender como funcionam o crédito rotativo, as tarifas e demais taxas, e encontrar dicas valiosas para aproveitar as vantagens do cartão e fazer com que elas sejam aliadas da sua prosperidade financeira.</p>
+<p>O cartão de crédito é, basicamente, uma forma de pagamento eletrônico. Ele foi criado para facilitar as compras e reduzir a quantidade de dinheiro “vivo” em circulação, podendo ser utilizado para comprar bens ou contratar serviços. Surgiu na década de 1920, nos Estados Unidos, mas pouca gente tinha um até sua popularização, a partir da década de 1950. No Brasil, o uso é mais recente: o primeiro cartão foi lançado em 1968.</p>
+<p>Todo cartão possui um <strong>titular</strong>, que recebe mensalmente a fatura para pagamento. Pode-se escolher pagar o valor total, somente o mínimo ou algum valor intermediário, deixando o resto para o mês seguinte, mediante cobrança de juros. Nesse caso, utiliza-se o <strong>crédito rotativo</strong>, que tem uma das taxas de juros mais elevadas do mercado atualmente. Esse empréstimo é mais caro justamente por conta da facilidade de contratação, que eleva o risco de inadimplência para o banco ou instituição financeira.</p>
+<p>Outra característica básica é o <strong>limite de compras</strong>, definido pelo emissor. Cada compra efetuada reduz o limite disponível e, quando ele se esgota, novas compras são negadas. Basta pagar a fatura para liberar o limite novamente.</p>
+<div class="callout-box"><strong>Você sabia?</strong>
+<ul>
+<li>Dados do Banco Central indicam que o Brasil possui cerca de 208,7 milhões de cartões de crédito, quase o dobro da população economicamente ativa do país. Em 2018, eram 98,9 milhões de cartões ativos.</li>
+<li>A compra parcelada no cartão é uma invenção brasileira, surgida na década de 1990 para substituir os cheques pré-datados. Hoje, o parcelamento sem juros responde por quase 90% do faturamento do varejo e movimenta R$ 2,8 trilhões anuais, segundo levantamento da Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC).</li>
+</ul></div>
+
+<h2 id="entenda">Entenda seu cartão</h2>
+<p>O cartão de crédito possibilita a compra de bens e a contratação de serviços à vista ou em parcelas. Possuir um traz segurança, já que você não precisa andar com dinheiro em espécie, e flexibilidade, com a possibilidade de pagar em um prazo de até 40 dias, sem juros e sem precisar ter o dinheiro no ato da compra. O limite é definido pelos emissores (bancos e instituições financeiras) de acordo com seu salário ou renda mensal, fixando o valor máximo de crédito que você pode utilizar.</p>
+<p>A data de vencimento da fatura determina o prazo que você possui para pagar. Os bancos fecham a fatura alguns dias antes da data do pagamento. Isso significa que, se você fizer uma compra logo após o fechamento, terá até 40 dias para pagá-la. Se a fatura vence no dia 15 e fecha por volta do dia 8, tudo que for comprado após essa data só será pago no dia 15 do mês seguinte. É muito importante pagar dentro do prazo: caso contrário, começam a ser cobrados juros, multas e taxas, que aumentam proporcionalmente ao tempo que se demora para quitar a dívida.</p>
+<p>Quando bem utilizado, o cartão traz benefícios:</p>
+<ul>
+<li>extensão do prazo de pagamento;</li>
+<li>facilidade e praticidade na hora da compra;</li>
+<li>possibilidade de parcelamento sem juros;</li>
+<li>maior segurança e</li>
+<li>vantagens exclusivas, como bônus e milhagens.</li>
+</ul>
+<h3>Cartão de crédito × cartão de débito</h3>
+<p>No crédito, você “compra já e paga depois”; no débito, você “compra agora e paga já”. O cartão de débito está diretamente atrelado à sua conta corrente: quando você o utiliza, o dinheiro sai automaticamente de lá. Já o cartão de crédito é uma categoria de empréstimo concedido por uma instituição financeira, e o valor é pago depois, na data definida pela fatura.</p>
+<h3>Cartão de crédito consignado</h3>
+<p>Funciona como um cartão comum, que pode ser usado para fazer compras no comércio, saques ou pagar serviços. A diferença é que a fatura é descontada diretamente do holerite ou da conta bancária de funcionários públicos, civis, militares e beneficiários do INSS que optam por contratar o produto.</p>
+
+<h2 id="pontos-atencao">Pontos de atenção</h2>
+<p>Agora que já entendemos um pouco mais sobre o tema, é hora de abordar alguns pontos importantes, para compreender o funcionamento e fazer o melhor uso do seu cartão de crédito.</p>
+<h3>Quais tarifas podem ser cobradas?</h3>
+<p>São até cinco tarifas, válidas para qualquer tipo de cartão de crédito:</p>
+<ol><li>anuidade;</li><li>emissão de 2ª via do cartão;</li><li>retirada em espécie na função saque;</li><li>uso do cartão para pagamento de contas e</li><li>pedido de avaliação emergencial do limite de crédito.</li></ol>
+<h3>Limite do cartão</h3>
+<p>O limite é definido pela instituição financeira emissora, precisa ser compatível com o seu perfil e deve ser informado nas faturas e/ou demonstrativos. Se a instituição decidir alterar os limites sem que você tenha solicitado, há duas situações:</p>
+<ul>
+<li><strong>Redução:</strong> você deve ser informado previamente com, no mínimo, 30 dias de antecedência. A exceção é a deterioração do perfil de risco de crédito do titular: nesse caso, o limite pode ser reduzido sem aviso prévio.</li>
+<li><strong>Aumento:</strong> deve haver concordância prévia do cliente.</li>
+</ul>
+<p>Você pode solicitar a alteração do limite a qualquer momento, mas cabe à instituição, baseada em uma análise de crédito, decidir se concede ou não.</p>
+<h3>O que é crédito rotativo?</h3>
+<p>É utilizado para financiar a fatura. Ele é concedido quando você não consegue pagar o valor total, mas pode pagar um valor igual ou superior ao mínimo mensal. Ao utilizá-lo, você está sujeito ao pagamento de juros e demais encargos. O prazo máximo de utilização do crédito rotativo é de cerca de 30 dias.</p>
+<h3>Como funciona o pagamento mínimo?</h3>
+<p>Se você não conseguir quitar o total da fatura em determinado mês, é possível pagar 15% do valor. Só que, na fatura seguinte, isso não poderá se repetir: quem paga o mínimo uma vez não pode fazer isso novamente no mês seguinte. No mês seguinte, serão incorporados juros rotativos sobre o valor restante. Na prática, na segunda vez que você precisar recorrer ao mínimo, o banco oferecerá outro tipo de crédito para que você parcele a dívida.</p>
+<h3>Parcelamento</h3>
+<p>O número total de parcelas para o pagamento da fatura deve ser definido previamente no contrato com a instituição financeira ou discutido caso a caso. No parcelamento há cobrança de encargos financeiros, juros e IOF (Imposto sobre Operações Financeiras), e tudo isso virá no valor das faturas seguintes.</p>
+<h3>Juros</h3>
+<p>As taxas são livremente pactuadas entre as instituições financeiras e os clientes. Ou seja, não há um limite máximo para os juros do cartão de crédito: eles variam de um banco para outro.</p>
+<h3>O que deve constar na fatura?</h3>
+<p>Além das tarifas, a fatura deve conter informações sobre:</p>
+<ul>
+<li>limite de crédito total e limite de cada tipo de operação de crédito disponível para contratação;</li>
+<li>gastos realizados com o cartão, por evento, inclusive quando parcelados;</li>
+<li>identificação dos financiamentos contratados e respectivos valores;</li>
+<li>valores relativos aos encargos cobrados, informados separadamente;</li>
+<li>valor dos encargos a serem cobrados no mês seguinte, caso você opte pelo pagamento mínimo e</li>
+<li>Custo Efetivo Total (CET) para o próximo período.</li>
+</ul>
+<h3>Programas de benefícios, pontos e cashback</h3>
+<p>Alguns cartões permitem o acúmulo de pontos, que podem ser trocados por benefícios, produtos ou descontos em empresas parceiras. Os programas de recompensas possuem regulamento próprio, que especifica as regras e condições de acesso aos benefícios.</p>
+<ul>
+<li><strong>Sistema de pontos:</strong> você precisa se cadastrar no programa de fidelidade do seu cartão, pela internet ou por telefone. Depois, suas compras começam a se converter em pontos, que podem ser trocados por milhas aéreas ou outras vantagens. A quantidade acumulada a cada compra varia conforme a instituição financeira. Ao juntar o suficiente, basta solicitar o resgate.</li>
+<li><strong>Cashback:</strong> programa de recompensas oferecido por empresas, lojas e marcas por compras realizadas com o cartão. A tradução literal é “dinheiro de volta”: quando você gasta determinada quantia, recebe de volta uma parte do valor, como crédito na fatura ou conta corrente, ou desconto em anuidade. Informe-se sobre as regras do programa a que você tem direito.</li>
+</ul>
+<h3>Anuidade</h3>
+<p>Geralmente, a anuidade é cobrada de forma automática e sempre discriminada na fatura. O valor varia conforme a instituição financeira e deve estar disponível em seu site ou aplicativo, na seção do cartão de crédito. Pode ser cobrada mensalmente, dividida em parcelas, ou anualmente, à vista. Alguns cartões têm como diferencial a isenção de anuidade, às vezes atrelada a um gasto mínimo mensal. Vale procurar o seu banco e saber como acessar esse benefício.</p>
+<h3>Compras online</h3>
+<p>É possível realizar compras online sem a necessidade de fazer transferências bancárias. O processo é rápido e simples: basta digitar número, data de validade, nome do portador e código de segurança do cartão. Entretanto, é preciso estar atento para evitar golpes e fraudes, certificando-se de que o site é seguro. Fique atento a detalhes como endereço, cores e logotipo: muitas vezes, os sites maliciosos são muito parecidos com os originais, mas nunca idênticos. Acompanhe regularmente sua fatura e, ao notar compras não reconhecidas, entre imediatamente em contato com a instituição emissora para contestar o lançamento.</p>
+<h3>Compras internacionais</h3>
+<p>Em viagens ao exterior ou em sites de e-commerce estrangeiros, você precisa de um cartão de crédito internacional, que pode ser solicitado à sua instituição financeira. Após a compra, o valor será cobrado em reais na fatura, de acordo com a conversão monetária pela cotação da moeda no dia da compra, mais IOF e taxas. Alguns cartões oferecem ainda a vantagem do seguro de viagem.</p>
+<h3>Pix no cartão de crédito</h3>
+<p>Algumas instituições oferecem a possibilidade de usar o limite do cartão para pagamentos via Pix. Basta selecionar a opção de cobrança no cartão de crédito durante a transação e escolher o número de parcelas. A incidência de juros e taxas varia de acordo com cada instituição.</p>
+<h3>Cancelamento de cartão com parcelamento em aberto</h3>
+<p>O contrato de cartão de crédito pode ser cancelado a qualquer momento. No entanto, o cancelamento <strong>não quita nem extingue dívidas pendentes</strong>. Se você deseja cancelar o cartão com parcelamento em aberto, é necessário buscar um acordo com o emissor para definir a melhor forma de liquidar a dívida.</p>
+<h3>Negociação de dívidas no cartão</h3>
+<p>No processo de negociação, assegure-se de que vai conseguir pagar as parcelas mensais propostas e fique atento a todos os detalhes do contrato. Informe-se também sobre o detalhamento da dívida: juros e outras taxas. Se não for possível fechar um acordo diretamente com a instituição, você também pode recorrer a outros serviços e canais para buscar ajuda. Veja a matéria sobre negociação de dívidas com bancos, na plataforma Meu Bolso em Dia.</p>
+<h3>Portabilidade da dívida no cartão</h3>
+<p>Você pode transferir uma dívida de uma instituição financeira para outra que ofereça condições mais atraentes, com o objetivo de diminuir custos como juros, taxas e encargos. A portabilidade pode ser pedida a qualquer momento.</p>
+
+<h2 id="escolher-cartao">Como escolher o cartão ideal para sua necessidade</h2>
+<ul>
+<li><strong>Cartão de crédito básico:</strong> utilizado exclusivamente para o pagamento de compras, contas ou serviços. A anuidade deve ser o menor preço cobrado pela emissora entre todos os tipos de cartões que ela oferece. Bancos e instituições financeiras são obrigados a oferecer o cartão básico no processo de negociação com os clientes, que pode ser nacional e/ou internacional. Essa categoria não pode ser associada a programas de benefícios e/ou recompensas.</li>
+<li><strong>Cartão de crédito diferenciado:</strong> além de permitir o pagamento de compras, está associado a programas de benefícios e recompensas e, por isso, sua anuidade é mais elevada. A aquisição é opcional.</li>
+<li><strong>Cartão de crédito de loja:</strong> conhecido tecnicamente como <em>Private Label</em> (Marca Própria), é oferecido pelo varejo, podendo conter uma bandeira ou não. Sem bandeira, só pode ser utilizado na loja em questão; com bandeira, pode ser utilizado em quaisquer estabelecimentos ou serviços que o aceitem. Geralmente oferece promoções e vantagens exclusivas, incluindo parcelamentos maiores que o normal. Como qualquer outro cartão, é preciso saber utilizá-lo: os juros rotativos desses cartões também são muito elevados.</li>
+<li><strong>Cartão de crédito pré-pago:</strong> funciona como um celular pré-pago: você deposita determinado valor e consome o crédito conforme a necessidade. Pode ser de utilização única ou recarregável, a depender do modelo. Exemplos: vale-alimentação, vale-refeição, cartão mesada e vale-presente.</li>
+</ul>
+<h3>Cartão de crédito para os filhos?</h3>
+<p>Existe cartão para menores de idade: o <strong>cartão mesada</strong>, uma categoria de cartão pré-pago que auxilia o controle dos pais e evita que os filhos andem com dinheiro. Se você dá mesada, é uma oportunidade de estimular a educação financeira de crianças e adolescentes para o bom uso do dinheiro, já que eles serão responsáveis pelo controle de seus gastos. Esses cartões funcionam em conjunto com um aplicativo, que permite ao jovem saber quanto há de saldo e quanto já gastou. Os pais têm todo o controle: podem acompanhar os gastos, recarregar o cartão e bloqueá-lo.</p>
+
+<h2 id="a-seu-favor">Usando o cartão de crédito a seu favor</h2>
+<p>Veja algumas dicas de como utilizar o cartão da maneira correta, evitando os enroscos mais comuns.</p>
+<h3>Antes de comprar, lembre-se de:</h3>
+<ul>
+<li>verificar se o valor da compra está dentro do seu orçamento;</li>
+<li>conferir se você tem limite de crédito disponível suficiente para o pagamento da compra e</li>
+<li>incluir os valores de compras parceladas na lista de gastos dos meses seguintes.</li>
+</ul>
+<h3>Parcelar é uma boa ideia?</h3>
+<p>Ao parcelar uma compra, lembre-se de que as parcelas irão comprometer uma parte do seu orçamento nos meses seguintes. Além disso, o valor total da compra consome o limite do seu cartão, que vai sendo restabelecido à medida que as faturas são pagas.</p>
+<h3>Vale a pena ter mais de um cartão?</h3>
+<p>Ter um número grande de cartões pode ser arriscado para a sua organização financeira. O ideal é concentrar as compras em um único cartão, para facilitar o controle e limitar os gastos, evitando estouros no orçamento.</p>
+<h3>Pagar em dia é sempre a melhor opção</h3>
+<p>Se você pagar após o vencimento, além dos juros sobre o valor total da fatura, serão cobradas multas e outras taxas previstas em contrato. Seu cartão pode ainda ser bloqueado pelo emissor até que a fatura em atraso seja paga.</p>
+<h3>Proteja seu cartão</h3>
+<ul>
+<li>Guarde-o em local seguro e nunca o perca de vista, principalmente ao fazer pagamentos em qualquer estabelecimento.</li>
+<li>Não molhe, não dobre e nem amasse seu cartão.</li>
+<li>Seu cartão é pessoal e intransferível. Nunca o empreste nem revele sua senha a ninguém.</li>
+<li>Em caso de perda ou roubo, entre em contato imediatamente com a central de atendimento da instituição emissora. Se possível, contrate um seguro que o proteja dessas situações.</li>
+<li>Se não reconhecer algum lançamento na fatura, ligue imediatamente para a central de atendimento do emissor e relate o ocorrido.</li>
+<li>Ao usar o cartão na internet, certifique-se de que a empresa e o site são reais e seguros. Utilize o cartão virtual para uma proteção a mais.</li>
+<li>Ao vincular o cartão a carteiras digitais, proteja suas informações contra golpes, com autenticação biométrica ou por senha.</li>
+<li>O pagamento por aproximação é rápido e seguro, reduzindo o risco de clonagem, com autenticação adicional para transações seguras.</li>
+</ul>
+<h3>Dicas de uso consciente do cartão</h3>
+<div class="callout-box tip"><ul>
+<li>Planeje suas compras e faça as contas para ter certeza de que o valor cabe no seu bolso.</li>
+<li>Estabeleça um limite para suas despesas, de acordo com o que você ganha, e siga rigorosamente o que foi estipulado.</li>
+<li>Use o pagamento mínimo e o crédito rotativo somente em caso de emergência e procure quitar o restante o mais rápido possível.</li>
+<li>Se precisar de crédito, procure alternativas com juros mais baixos que os do cartão.</li>
+<li>Não utilize seu cartão de crédito como se fosse um complemento de renda ou um segundo salário.</li>
+</ul></div>
+<h3>Cuidado com as dívidas</h3>
+<div class="callout-box warning">É comum as pessoas não perceberem que estão se endividando até chegarem a um ponto crítico, do qual é mais difícil sair. Assim que você perceber que está com problemas para pagar as faturas, procure imediatamente a instituição financeira e busque alternativas. Se precisar negociar dívidas no cartão, reveja o seu planejamento financeiro e certifique-se de que terá condições de pagar as parcelas acordadas. Em alguns casos, o não pagamento da dívida renegociada pode fazer com que o valor que você deve volte ao patamar original, porém com mais multas e juros.</div>
+
+<h2 id="finalmente">Finalmente...</h2>
+<p>Neste guia, aprendemos mais sobre o cartão de crédito, como utilizá-lo, suas principais vantagens e pontos de atenção. Entendemos como ele pode trazer conforto, segurança e praticidade, mas também como o uso indevido pode trazer riscos, principalmente de endividamento. A conclusão? <strong>Você é quem determina o impacto do cartão de crédito em sua vida, pela maneira como utiliza o produto.</strong></p>
+<p>Esperamos que as informações tenham sido úteis! Compartilhe este guia com colegas, amigos e familiares que também possam se beneficiar do bom uso do cartão.</p>
+<h3>Ferramenta de controle do cartão de crédito</h3>
+<p>Antes de nos despedirmos, um rápido exercício: preencha a tabela a seguir, um modelo bem simples de controle de gastos com o seu cartão.</p>
+<table class="invest-table"><thead><tr><th>Dia da compra</th><th>Estabelecimento onde comprou</th><th>Tipo de despesa (lanche, farmácia, supermercado etc.)</th><th>Quantidade de parcelas</th><th>Mês da última parcela</th><th>Valor da compra ou parcela</th></tr></thead><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>
+<div class="callout-box tip"><strong>Fonte:</strong> <em>Guia do Cartão de Crédito</em>, e-book da Equipe Meu Bolso em Dia | FEBRABAN. Aprenda gratuitamente a se organizar, sair das dívidas e juntar dinheiro na plataforma <a href="https://plataforma.meubolsoemdia.com.br/">Meu Bolso em Dia</a>.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a href="/Cursos/Guia do Cartão de Crédito/Guia_do_Cartao_conclusao.html" class="btn-nav btn-complete">
+                    <i class="fa-solid fa-check"></i> Marcar como Lida
+                    </a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Guia do Cartão de Crédito</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 1 guia concluído (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>GUIA DO CARTÃO DE CRÉDITO</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#o-que-e">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. O que é cartão de crédito</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#entenda">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Entenda seu cartão</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#pontos-atencao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Pontos de atenção</span>
+                                <span class="lesson-duration">6 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#escolher-cartao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>04. Como escolher o cartão ideal para sua necessidade</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#a-seu-favor">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>05. Usando o cartão de crédito a seu favor</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#finalmente">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>06. Finalmente...</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Planejar a Aposentadoria - Módulo II</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .invest-table { width: 100%; border-collapse: collapse; margin: 0 0 24px 0; font-size: 1rem; }
+    .invest-table th, .invest-table td { padding: 10px 14px; border: 1px solid var(--border-color); text-align: left; }
+    .invest-table th { background-color: #f8fafc; }
+    @media (max-width: 640px) { .invest-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">MÓDULO II – PREPARAÇÃO PARA A APOSENTADORIA</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 6 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> Módulo II &bull; Aula 02</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="plano-financeiro">Plano financeiro</h2>
+<p>Neste módulo, vamos apresentar o primeiro passo para começar o planejamento da aposentadoria: a preparação do plano financeiro para conquistar um alto nível de bem-estar quando estiver aposentado.</p>
+<p>O plano financeiro dedicado à aposentadoria não é, em essência, diferente do orçamento familiar, mas exige um pouco mais de cuidado com as projeções de receitas e despesas. Ele não precisa ser perfeito de imediato: podemos aperfeiçoá-lo com o tempo. Deve ser preparado em planilha eletrônica ou por escrito, para controlarmos a execução, acompanharmos as metas e realizarmos as correções necessárias. Algumas dicas:</p>
+<ol>
+<li><strong>Aperfeiçoar os conhecimentos sobre investimentos:</strong> tipos de ativos financeiros, diferenças entre renda fixa e variável, equilíbrio entre risco e retorno, tipos de risco e nosso grau de aversão a risco. Veja o curso <a href="Como_fazer_investimentos_Aula1.html">Como fazer investimentos (básico)</a>.</li>
+<li><strong>Conhecer nossas necessidades de aposentados:</strong> muitas pessoas acreditam que as necessidades de um aposentado são menores, mas isso não é verdadeiro. Dependem dos objetivos traçados para esse período; se quisermos manter o padrão atual, provavelmente precisaremos de mais dinheiro que antes.</li>
+<li><strong>Possuir plano de investimentos compatível com os objetivos:</strong> há muitos ativos e produtos, com diferentes graus de risco, prazo e liquidez, cada um com vantagens e desvantagens. O objetivo (a aposentadoria) tem prazo bem definido, então o valor estipulado tem de ser conquistado nesse prazo, e não é adequado escolher aleatoriamente qualquer produto.</li>
+<li><strong>Não tocar na poupança:</strong> devemos fazer os depósitos religiosamente e ter como lei nunca tocar no dinheiro. Caso contrário, além da quebra do hábito de poupar, o valor retirado perde rendimentos e, em alguns casos, benefícios fiscais.</li>
+<li><strong>Saber no que se está investindo:</strong> faça quantas perguntas julgar necessárias sobre as condições e os direitos, e tire todas as dúvidas com o profissional que oferece a aplicação.</li>
+<li><strong>Planos empresariais:</strong> muitas empresas oferecem planos de aposentadoria como benefício. Conheça em detalhes o plano da sua empresa, o que é importante se surgir a possibilidade de mudar de emprego.</li>
+<li><strong>Descobrir sobre os benefícios da seguridade social pública:</strong> o plano do INSS pode não ser o ideal, mas tem condições e garantias que dificilmente serão oferecidas por outros planos.</li>
+</ol>
+<div class="callout-box tip"><strong>Conhecer a si mesmo e sobre investimentos é essencial</strong> para o planejamento da vida de aposentado. O curso <a href="Como_fazer_investimentos_Aula1.html">Como fazer investimentos</a> traz um conteúdo completo sobre o tema, a relação entre risco e retorno e a diferença entre renda fixa e variável.</div>
+<p>O orçamento dedicado ao planejamento já determina a quantidade de recursos que devemos ter ao nos aposentar. Algumas bases dessa estratégia:</p>
+<ul>
+<li><strong>Proteção:</strong> saber, de antemão, que não podemos correr risco exagerado, porque devemos proteger o nosso patrimônio;</li>
+<li><strong>Renda:</strong> a busca deve ser de obtenção de renda, para viver dignamente como aposentado e dentro de todas as perspectivas que traçamos;</li>
+<li><strong>Longo prazo:</strong> é uma estratégia que devemos ter em prazo longo.</li>
+</ul>
+<p>Há dois caminhos: gerir nossos investimentos atuando diretamente no mercado, por ordens de compra e venda de títulos, ou recorrer a um profissional ou a uma instituição financeira. Hoje é muito fácil acessar o mercado: bancos, corretoras e bolsas mantêm serviços de acesso remoto via internet, denominados <em>home banking</em> e, no caso da bolsa e das corretoras, <em>home broker</em>.</p>
+
+<h2 id="fundos">Fundos de investimento</h2>
+<p>Os fundos de investimento (condomínios) são associações de investidores organizadas por uma instituição financeira ou por um administrador de recursos, geridas por profissionais de mercado para aplicação em títulos, valores mobiliários, empreendimentos imobiliários ou outros ativos disponíveis no mercado financeiro e de capitais.</p>
+<ul>
+<li><strong>Fundos abertos:</strong> as cotas não têm data de vencimento; os investidores podem solicitar aplicação e resgate durante a vigência.</li>
+<li><strong>Fundos fechados:</strong> as cotas têm data de vencimento; o resgate só é possível ao término do prazo, podendo ocorrer amortizações esporádicas.</li>
+</ul>
+<p>Segundo a ANBIMA (Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais), a classificação dos fundos está dividida em três níveis, em uma hierarquia que parte das classes de ativos até estratégias mais específicas, explicitando as estratégias e os riscos associados às carteiras:</p>
+<table class="invest-table"><thead><tr><th>Nível 1 – classe de ativos (regulação)</th><th>Nível 2 – tipos de gestão e riscos (autorregulação)</th><th>Nível 3 – estratégias (autorregulação)</th></tr></thead><tbody><tr><td>renda fixa; ações; multimercados; cambial</td><td>indexados; ativos; investimento no exterior</td><td>conforme a estratégia</td></tr></tbody></table>
+<p><em>Fonte: ANBIMA.</em> Todos os detalhes sobre a classificação estão no curso <a href="Como_fazer_investimentos_Aula1.html">Como fazer investimentos</a>.</p>
+<h3>Vantagens dos fundos</h3>
+<ul>
+<li><strong>Gestão profissional:</strong> exige bons conhecimentos e tempo de dedicação, ficando aos cuidados de profissionais que acompanham as tendências e identificam oportunidades.</li>
+<li><strong>Redução de custos:</strong> fica mais caro criar, individualmente, uma boa carteira; os custos de administração diminuem com um número maior de cotistas.</li>
+<li><strong>Diversificação de risco:</strong> um maior volume de capital possibilita a correta diversificação das aplicações e uma potencial redução do risco.</li>
+<li><strong>Ganhos de escala:</strong> o fundo pode conseguir taxas administrativas melhores que as do pequeno investidor isolado.</li>
+<li><strong>Acesso mais fácil:</strong> permite acesso a mercados que, de outra maneira, as pessoas não teriam.</li>
+</ul>
+<h3>Custos dos fundos</h3>
+<ul>
+<li><strong>Taxa de administração:</strong> remuneração dos fundos mútuos, uma porcentagem sobre o valor de mercado dos ativos da carteira administrada. Fique atento: há grande variação no mercado.</li>
+<li><strong>Taxa de performance:</strong> alguns fundos cobram, além da taxa de administração, um prêmio pelo bom desempenho do gestor, para incentivar a busca por melhor rentabilidade. É devida quando o retorno do fundo supera determinado patamar combinado; por exemplo, 20% do que for obtido acima da rentabilidade do Ibovespa.</li>
+</ul>
+<h3>Poupança ou fundo DI?</h3>
+<p><strong>Ernesto:</strong> Eu até posso entender as vantagens de investir para estar preparado para a aposentadoria, mas é muito chato acompanhar o valor do rendimento e como estão indo as aplicações.</p><p><strong>Tio Júlio:</strong> Meu negócio é caderneta de poupança.</p><p><strong>Franco:</strong> Vocês não se importam com a diferença entre o rendimento da caderneta de poupança e o do fundo DI? Acreditam que, no final, todas as alternativas mais seguras dão o mesmo resultado? Calculei a diferença no resultado final de uma aplicação de R$ 1.000,00 por mês ao longo de 20 anos com taxas mensais de 0,5%, 0,6% e 1,0%.</p><table class="invest-table"><thead><tr><th>Taxa mensal</th><th>Resultado após 20 anos</th></tr></thead><tbody><tr><td>0,5%</td><td>R$ 462.000</td></tr><tr><td>0,6%</td><td>R$ 534.000</td></tr><tr><td>1,0%</td><td>R$ 990.000</td></tr></tbody></table>
+<p>Pequenas diferenças de taxa, ao longo de muitos anos, geram diferenças enormes no resultado final.</p>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a class="btn-nav" href="Como_planejar_a_aposentadoria_Aula1.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
+                    <button class="btn-nav btn-complete"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="Como_planejar_a_aposentadoria_Aula3.html">Próxima Aula <i class="fa-solid fa-chevron-right"></i></a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Como Planejar a Aposentadoria</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 3 módulos concluídos (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO I – PLANEJANDO A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#introducao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Introdução</span>
+                                <span class="lesson-duration">5 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#valor-investimento">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. Definição do valor de investimento</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula1.html#planejamento-despesas">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Planejamento de despesas</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO II – PREPARAÇÃO PARA A APOSENTADORIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#plano-financeiro">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Plano financeiro</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#fundos">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Fundos de investimento</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>MÓDULO III – TIPOS DE PREVIDÊNCIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#pgbl-vgbl">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>01. Planos de previdência: PGBL e VGBL</span>
+                                <span class="lesson-duration">4 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#fapi">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>02. FAPI e sucessão familiar</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#tributacao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>03. Tributação dos planos de previdência</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#fundos-pensao">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>04. Fundos de pensão</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="Como_planejar_a_aposentadoria_Aula3.html#prepare-se">
+                                <i class="fa-regular fa-circle status-icon"></i>
+                                <span>05. Prepare-se para a aposentadoria</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia da Reserva de Emergência</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+
+    <style>
+    /* ==========================================
+       ESTILOS ESPECÍFICOS PARA AULA EM TEXTO
+       ========================================== */
+
+    /* Layout da Sala de Aula: Conteúdo Leitura + Menu Lateral */
+    .classroom-container {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+    }
+
+    /* Área Principal de Leitura */
+    .lesson-main {
+        flex: 1;
+        padding: 40px 6%;
+        background-color: var(--color-background);
+        overflow-y: auto;
+    }
+
+    /* Container do Artigo/Texto */
+    .reader-container {
+        max-width: 840px;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Cabeçalho do Artigo */
+    .article-header {
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .article-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .article-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--color-text);
+        line-height: 1.3;
+        margin: 0 0 16px 0;
+    }
+
+    .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Corpo do Texto da Aula */
+    .article-body {
+        color: #334155;
+        font-size: 1.1rem;
+        line-height: 1.85;
+    }
+
+    .article-body p {
+        margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin: 36px 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f3f5;
+    }
+
+    .article-body h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 28px 0 12px 0;
+    }
+
+    /* Destaque de Citação / Alertas em Texto */
+    .callout-box {
+        background-color: #f8fafc;
+        border-left: 4px solid var(--color-primary);
+        padding: 20px 24px;
+        border-radius: 0 8px 8px 0;
+        margin: 28px 0;
+        font-size: 1.05rem;
+        color: #1e293b;
+    }
+
+    .callout-box.tip {
+        border-left-color: #198754;
+        background-color: #f0fdf4;
+    }
+
+    .callout-box.warning {
+        border-left-color: #ffc107;
+        background-color: #fffbeb;
+    }
+
+    /* Listas no Corpo do Artigo */
+    .article-body ul, 
+    .article-body ol {
+        padding-left: 24px;
+        margin-bottom: 24px;
+    }
+
+    .article-body li {
+        margin-bottom: 10px;
+    }
+
+    /* Barra de Navegação Inferior */
+    .article-footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--border-radius);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 1px solid var(--border-color);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .btn-nav:hover {
+        background-color: #f1f3f5;
+    }
+
+    .btn-complete {
+        background-color: #198754;
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-complete:hover {
+        background-color: #157347;
+    }
+
+    /* Sidebar dos Módulos */
+    .playlist-sidebar {
+        width: 380px;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .playlist-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+    }
+
+    .playlist-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-text);
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        width: 60%;
+        background-color: #198754;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .modules-accordion {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .module-group {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title {
+        padding: 16px 20px;
+        background: #f8f9fa;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .module-lessons {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lesson-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        color: #495057;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-left: 4px solid transparent;
+        transition: background var(--transition-fast);
+    }
+
+    .lesson-item a:hover {
+        background-color: #f1f3f5;
+    }
+
+    .lesson-item.active a {
+        background-color: #e7f1ff;
+        color: var(--color-primary);
+        font-weight: 600;
+        border-left-color: var(--color-primary);
+    }
+
+    .lesson-item completed i.status-icon {
+        color: #198754;
+    }
+
+    .lesson-duration {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+        .classroom-container {
+            flex-direction: column;
+        }
+        .playlist-sidebar {
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .reader-container {
+            padding: 24px 20px;
+        }
+        .article-footer-nav {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .article-footer-nav .btn-nav {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+    <div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+
+    <a href="/index.html" id="brand">
+        <span id="brand_name">INVINCIBLE</span>
+        <span id="brand_subtitle">Educação Financeira</span>
+    </a>
+
+    <button
+        id="menu_toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="topbar_links"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <ul id="topbar_links">
+
+        <li class="topbar-item">
+            <a href="/index.html">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li class="topbar-item active">
+            <a href="/index.html" aria-current="page">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Cursos</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Sobre o projeto</span>
+            </a>
+        </li>
+
+        <li class="topbar-item">
+            <a href="#sobre">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Marcos Paulo</span>
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- Container do Leitor de Texto em Sala de Aula -->
+    <div class="classroom-container">
+        
+        <!-- 1. CONTEÚDO DA LEITURA (ESQUERDA) -->
+        <main class="lesson-main">
+            <article class="reader-container">
+                
+                <!-- Cabeçalho da Aula de Leitura -->
+                <header class="article-header">
+                    <span class="article-badge">
+                        <i class="fa-regular fa-file-lines"></i> Aula em Texto
+                    </span>
+                    <h1 class="article-title">GUIA DA RESERVA DE EMERGÊNCIA</h1>
+                    
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-clock"></i> Tempo de leitura: 13 min</span>
+                        <span><i class="fa-solid fa-layer-group"></i> E-book &bull; Meu Bolso em Dia</span>
+                    </div>
+                </header>
+
+                <!-- Corpo do Artigo Educacional -->
+                <div class="article-body">
+<h2 id="apresentacao">Apresentação</h2>
+<div class="callout-box tip"><strong>Descubra seu índice de saúde financeira:</strong> o I-SFB/FEBRABAN (Índice de Saúde Financeira do Brasileiro) foi criado para ajudar você a fazer um diagnóstico da sua situação atual e encontrar caminhos para melhorar o seu bem-estar financeiro. Antes de começar a ler, responda ao questionário: o preenchimento é simples, rápido, e você fica sabendo na hora a sua nota geral e as notas em cada uma das dimensões do índice. Acesse: <a href="https://indice.febraban.org.br/">indice.febraban.org.br</a>.</div>
+<p>A reserva de emergência é uma quantia de dinheiro que guardamos para lidar com imprevistos, como a perda do emprego, acidentes, despesas médicas ou um bem quebrado que precisamos consertar. Ela é importante, pois nos ajuda a enfrentar situações adversas com mais tranquilidade, sem a necessidade de entrar no rotativo do cartão, no cheque especial ou, ainda, contratar empréstimos não programados nessas situações.</p>
+<p>Mas, para construir uma reserva desse tipo, é preciso mais do que simplesmente querer. É necessário criar o hábito de poupar ao menos uma pequena parte de tudo o que recebemos. Dessa maneira, pouco a pouco, vamos montando um suporte financeiro para nós mesmos, sem que o orçamento fique comprometido. Como qualquer hábito, uma vez adquirido, o costume de guardar dinheiro passa a fazer parte da vida e se transforma em algo quase automático. Mas existe um caminho a percorrer para se tornar um poupador, e não dá para se acostumar com algo que a gente não conhece muito bem, não é?</p>
+<p>Pensando nisso, criamos este guia para explicar tudo sobre a reserva de emergência. Aqui, você vai entender como fazer isso ao longo do tempo, quanto guardar e onde investir o dinheiro para render mais. Esperamos, assim, te ajudar nessa caminhada. Continue lendo e confira!</p>
+
+<h2 id="importancia">Por que é importante ter uma reserva?</h2>
+<p>A cultura de guardar dinheiro ainda não é muito enraizada no Brasil, por uma série de questões tanto históricas quanto econômicas. Não vamos entrar aqui nessa análise, mas é importante situar que essa é uma questão social que pode ser resolvida com atitudes individuais.</p>
+<p>Muitas pessoas acabam enfrentando problemas com dinheiro por não colocarem esse tema em prática no dia a dia – por desconhecimento, por acharem desnecessário, porque o “dinheiro não sobra” ou por falta de disciplina mesmo. Porém, uma coisa é certa: construir uma reserva de emergência torna a vida bem menos estressante.</p>
+<p>Com um dinheiro guardado, você não precisará recorrer a empréstimos não programados nem deixar de pagar as contas em dia para resolver um imprevisto, já que a reserva serve justamente para lidar com esses momentos difíceis. Os motivos pelos quais você pode ter que usar sua reserva são muitos:</p>
+<ul>
+<li>a perda súbita de seu emprego;</li>
+<li>uma doença que necessite de um tratamento mais caro;</li>
+<li>um acidente que te afaste do trabalho;</li>
+<li>problemas com o carro que envolvam troca de peças;</li>
+<li>manutenção de um imóvel, entre outros.</li>
+</ul>
+<p>Além dos imprevistos “normais”, existem também outros, mais atípicos. Um bom exemplo foi a crise provocada pela pandemia do novo coronavírus: quem tinha algum dinheiro guardado teve mais fôlego para lidar com a perda de emprego e buscar novas oportunidades de fazer renda.</p>
+<div class="callout-box warning">Para cada desafio que precisamos enfrentar sem reserva de emergência, os problemas dobram de tamanho. Afinal, além de encontrar meios para solucioná-los, você precisará contrair dívidas para bancar a solução.</div>
+<p>Como vimos, as razões para construir uma reserva de emergência são muitas! Surge, então, a primeira dúvida: se vamos lidar com imprevistos, como saber qual é o valor adequado para garantir essa reserva financeira?</p>
+
+<h2 id="calcular">Como calcular o valor necessário para a sua reserva?</h2>
+<p>Embora cada vez mais pessoas venham abrindo os olhos para a necessidade de uma reserva, o tamanho que ela deve ter ainda gera dúvidas. Isso porque cada um de nós vive uma situação diferente em termos de ganhos, gastos e prioridades.</p>
+<p>O valor dessa reserva deve ser suficiente para cobrir entre <strong>3 e 12 vezes</strong> os gastos mensais da pessoa ou família. A ideia por trás desse cálculo é chegar a um valor que dê a você algum tempo para se reestruturar, ou seja, um fôlego para você não atrasar contas nem assumir dívidas enquanto resolve os imprevistos.</p>
+<div class="callout-box"><strong>Exemplo:</strong> quem tem despesas de R$ 2 mil por mês deveria juntar de R$ 6 mil a R$ 24 mil.</div>
+<p>Entretanto, cada pessoa possui uma situação particular, com necessidades específicas. Antes de definir o valor ideal, é preciso considerar algumas condições:</p>
+<ul>
+<li><strong>Regularidade das receitas:</strong> quanto mais regulares as receitas, mais fácil é prever quanto você pode gastar e quanto deve poupar. Uma pessoa contratada sob o regime de CLT, ou seja, com registro em carteira, recebe praticamente o mesmo salário todos os meses, enquanto um profissional autônomo ou da área comercial normalmente tem variações de renda de um mês para o outro.</li>
+<li><strong>Empregabilidade:</strong> uma das emergências financeiras mais comuns é o desemprego. Dependendo da facilidade que você encontra para se recolocar no mercado, o valor da reserva pode ser maior ou menor. Quem atua em áreas muito restritas, com pouca oferta de vagas, ou está com a formação defasada em relação às exigências do mercado tende a levar mais tempo para conseguir um novo emprego.</li>
+<li><strong>Compromissos financeiros:</strong> os gastos que você já possui e não pode interromper, como um financiamento imobiliário. Caso haja um comprometimento mensal de parte da renda com esse tipo de gasto, a reserva deverá cobrir também esse compromisso.</li>
+</ul>
+<p>Uma vez considerados esses pontos, começamos a ter mais clareza sobre qual deve ser o valor necessário para a nossa reserva. Mas <strong>quanto devemos guardar por mês</strong> para alcançar esse objetivo, sem comprometer nosso orçamento? É o que você descobre a seguir.</p>
+
+<h2 id="quanto-guardar">Quanto guardar por mês?</h2>
+<p>O primeiro passo para saber quanto de sua receita você deve guardar por mês é fazer um <strong>orçamento</strong> pessoal ou familiar, ou seja, o registro mensal de todos os seus ganhos e gastos. É fundamental desenvolver o hábito de registrar tudo para, assim, calcular quanto você precisará poupar mensalmente. Há várias maneiras de fazer isso, tanto à moda antiga, no papel, quanto virtualmente, por aplicativos. Veja também o curso <a href="Como_organizar_orcamento_familiar_Aula1.html">Como organizar o orçamento familiar</a>.</p>
+<p>O ideal é que a reserva de emergência tenha de 3 a 12 vezes o dinheiro necessário para pagar suas despesas mensais, mas o montante exato depende muito de pessoa para pessoa, conforme o padrão de vida de cada um. Para chegar a um valor mensal, é preciso encontrar um meio-termo: um valor que seja proporcional ao seu orçamento pessoal ou familiar, mas não o comprometa.</p>
+<p>Um bom começo é poupar o <strong>excedente</strong>, ou seja, o dinheiro que sobra, no fim do mês, após o pagamento de todas as despesas fixas. Pode ser bem pouquinho, não tem problema. Assim, você evita o erro, muito comum, de esperar ter mais dinheiro para só então começar a investir na reserva, o que prorroga a construção desse fundo quando o dinheiro já poderia estar sendo guardado – e rendendo há algum tempo.</p>
+<div class="callout-box tip"><strong>Comece a poupar já. O tempo é sempre um aliado do poupador.</strong> Uma boa ideia é guardar 10% do que você recebe todo mês. Mas não tem problema se isso for muito para você: guarde, mesmo que seja um percentual bem menor.</div>
+<p>Sabemos que muita gente pode achar difícil ter alguma sobra. Isso é normal. Em um país como o Brasil, onde muitos trabalhadores fazem parte da informalidade ou precisam arcar com todas as despesas domésticas sozinhos – como é o caso de milhões de mulheres chefes de família –, às vezes o excedente é justamente aquele dinheirinho que a gente gasta para comprar um agrado para os filhos (ou para nós mesmos), tomar um cafezinho etc.</p>
+<p>Mas, ainda assim, alguma coisa deve sobrar. Se isso não acontece, reveja minuciosamente todas as suas despesas e identifique o que pode fazer para diminuir seus gastos ou aumentar sua renda. Se nunca tem dinheiro sobrando no fim do mês e, pior, não consegue nem ao menos pagar suas despesas com o que recebe, vale a pena repensar os seus gastos e conferir se o seu padrão de vida cabe no seu bolso. Aproveite para colocar a família toda a par da necessidade de uma reserva, mesmo que para isso você tenha que ser o “educador financeiro” de plantão. Este conselho vale, inclusive, para as crianças.</p>
+<p>O tempo da construção da reserva irá variar conforme o valor poupado. Se você poupar 1/4 de tudo que recebe, levará quatro meses para juntar o equivalente a um mês. Se poupar 1/5, precisará de cinco meses, e assim por diante. Quanto mais você guardar mensalmente, mais rápido conseguirá formar a sua reserva. Lembre-se: o esforço da família valerá a pena, pois a tranquilidade conquistada não tem preço.</p>
+<p>Encontrou um valor mensal para destinar à sua reserva, sem comprometer os seus gastos fixos? É hora de escolher onde investir esse dinheiro para turbinar suas economias.</p>
+
+<h2 id="onde-investir">Onde investir para aumentar a reserva?</h2>
+<p>Antes de decidir onde investir, é preciso entender o tipo de investimento que você deve buscar para esse propósito. Algumas características são importantes:</p>
+<ul>
+<li><strong>Alta liquidez:</strong> como a ideia é utilizar o dinheiro poupado para algum imprevisto, escolha investimentos que tenham acesso rápido, ou seja, que possam ser transformados facilmente em caixa, disponível para o uso.</li>
+<li><strong>Baixo risco:</strong> o dinheiro da reserva deve ser utilizado em situações imprevisíveis e cruciais, nas quais o dinheiro guardado representa a resolução do problema. Ações, por exemplo, estão fora da lista, pois o valor delas pode oscilar muito e, se ocorrer um imprevisto e você precisar vendê-las com urgência, poderá perder dinheiro.</li>
+<li><strong>Previsibilidade:</strong> é importante escolher investimentos para os quais seja possível prever o rendimento em determinado período. Assim, você consegue saber quanto deve investir e o tempo necessário para conquistar uma reserva de acordo com suas necessidades.</li>
+</ul>
+<p>Tendo esses fatores em mente, veja três exemplos de investimentos adequados, por aliarem alta liquidez, baixo risco e alta previsibilidade:</p>
+<h3>1. Tesouro Selic</h3>
+<p>É considerado um dos investimentos mais seguros do Brasil: um título público federal com rendimento atrelado à taxa básica de juros da economia, a Taxa Selic. Por contar com liquidez diária, você não precisa esperar o vencimento e não perde o rendimento pelo tempo em que o dinheiro permaneceu aplicado. Pode sacar os recursos a qualquer momento, e o dinheiro cairá na sua conta no dia seguinte.</p>
+<p>Sobre os rendimentos é descontado Imposto de Renda, de 15% a 22,5%, conforme o tempo de aplicação: até 180 dias, a taxa maior (22,5%); acima de 720 dias, a menor (15%). Há também a taxa de custódia da Bolsa de Valores (responsável pela operação), de 0,30% sobre o valor dos títulos, e cobrança de IOF (Imposto sobre Operações Financeiras) caso o resgate seja feito antes de 30 dias.</p>
+<p>Mesmo com esses encargos, o Tesouro Selic costuma ser mais vantajoso do que a poupança, pois possui rentabilidade diária e baixa volatilidade: o preço de compra é muito próximo ao preço de venda. Portanto, se você tiver que solicitar o resgate, as perdas tendem a ser menores.</p>
+<h3>2. CDB com liquidez diária</h3>
+<p>Outra opção segura, com retornos previsíveis, é o CDB (Certificado de Depósito Bancário) com liquidez diária. Como é emitido por bancos, é possível encontrar taxas de rentabilidade próximas ou até maiores que o CDI (Certificado de Depósito Interbancário). É possível resgatar o valor investido a qualquer momento. Sobre a rentabilidade incide Imposto de Renda (pela mesma tabela regressiva do Tesouro Selic) e, em resgates com menos de 30 dias, também há cobrança de IOF.</p>
+<p>Outro ponto positivo é que esse investimento é protegido pelo Fundo Garantidor de Créditos (FGC), que assegura até R$ 250 mil investidos por pessoa física ou jurídica.</p>
+<h3>3. Fundos de Renda Fixa Referenciados DI</h3>
+<p>São investimentos de baixo risco, com liquidez diária, compostos por títulos (públicos e privados) atrelados à Taxa Selic e ao CDI. O rendimento desse modelo de fundos é, geralmente, próximo ao CDI. O diferencial é contar com um gestor profissional para administrar o seu dinheiro e buscar o melhor retorno. Por ser pós-fixado, você só saberá quanto seu dinheiro rendeu na data de vencimento.</p>
+<p>Sobre os Fundos DI incide a taxa de administração paga ao gestor. Além disso, os rendimentos são tributados pela tabela regressiva do Imposto de Renda, com uma peculiaridade chamada “come-cotas”: nos meses de maio e novembro, parte da incidência do IR é adiantada, recaindo sobre o rendimento do período investido.</p>
+<div class="callout-box warning"><strong>Atenção:</strong> o Fundo DI não está protegido pelo Fundo Garantidor de Crédito (FGC). Ou seja, se o emissor dos títulos quebrar, você pode não receber o dinheiro de volta. Por isso, é importante escolher emissores com rating (ou pontuação) alta.</div>
+
+<h2 id="resumindo">Resumindo...</h2>
+<p>Neste guia, aprendemos mais sobre reserva de emergência, sua importância, como começar e onde investir. Como vimos, <strong>a construção de uma reserva de emergência requer planejamento e disciplina para poupar</strong>. É importante guardar qualquer valor disponível: começando com pouco e escolhendo o investimento certo, o bolo irá crescer.</p>
+<p>Esperamos que esta leitura tenha ajudado você a dar um passo a mais em direção à conquista de sua reserva de emergência, garantindo maior tranquilidade frente aos imprevistos. Se gostou deste guia, compartilhe com outras pessoas e ajude colegas, amigos e familiares que também buscam uma vida financeira saudável. Até a próxima!</p>
+<div class="callout-box tip"><strong>Fonte:</strong> <em>Guia da reserva de emergência: como construir sua reserva financeira do zero e conquistar uma vida financeira saudável</em>, e-book da Equipe Meu Bolso em Dia | FEBRABAN Educação. Mais conteúdos em <a href="https://www.meubolsoemdia.com.br">meubolsoemdia.com.br</a>.</div>
+</div>
+
+                <!-- Navegação do Artigo -->
+                <footer class="article-footer-nav">
+                    <a href="/Cursos/Guia Reserva de Emergência/Guia_do_Reserva_conclusao.html" class="btn-nav btn-complete">
+                    <i class="fa-solid fa-check"></i> Marcar como Lida
+                    </a>
+                </footer>
+
+            </article>
+        </main>
+
+        <!-- 2. SIDEBAR DE NAVEGAÇÃO DOS MÓDULOS (DIREITA) -->
+        <aside class="playlist-sidebar">
+            
+            <div class="playlist-header">
+                <h2>Guia da Reserva de Emergência</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0 de 1 guia concluído (0%)</span>
+            </div>
+
+            <!-- Lista de Conteúdos da Trilha -->
+            <div class="modules-accordion">
+                <div class="module-group">
+                    <div class="module-title">
+                        <span>GUIA DA RESERVA DE EMERGÊNCIA</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <ul class="module-lessons">
+                        <li class="lesson-item active">
+                            <a href="#apresentacao">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>01. Apresentação</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#importancia">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>02. Por que é importante ter uma reserva?</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#calcular">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>03. Como calcular o valor necessário para a sua reserva?</span>
+                                <span class="lesson-duration">2 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#quanto-guardar">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>04. Quanto guardar por mês?</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#onde-investir">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>05. Onde investir para aumentar a reserva?</span>
+                                <span class="lesson-duration">3 min</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="#resumindo">
+                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <span>06. Resumindo...</span>
+                                <span class="lesson-duration">1 min</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<!-- Script de suporte ao menu mobile -->
+<script>
+    const menuToggle = document.getElementById('menu_toggle');
+    const topbarLinks = document.getElementById('topbar_links');
+
+    menuToggle.addEventListener('click', () => {
+        topbarLinks.classList.toggle('open');
+    });
+</script>
+
+</body>
+</html>
