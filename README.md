@@ -1,4 +1,4 @@
-![Página inicial do BLUE LOCK TV](.\assets\Imagens\invincible.png)
+![Página inicial do BLUE LOCK TV](./assets/Imagens/invincible.png)
 ## 🖥️ Prévia do projeto
 
 # Invincible — Plataforma Educacional de Finanças
