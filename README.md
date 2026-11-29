@@ -1,3 +1,6 @@
+![Página inicial do BLUE LOCK TV](.\assets\Imagens\invincible.png)
+## 🖥️ Prévia do projeto
+
 # Invincible — Plataforma Educacional de Finanças
 
 O **Invincible** é um projeto frontend responsivo e minimalista desenvolvido para representar uma plataforma online de educação financeira. A interface foi planejada para proporcionar uma experiência de navegação intuitiva, reunindo páginas institucionais, apresentação de cursos e ambientes de aprendizagem.
