@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado - INVINCIBLE Educação Financeira</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cert-toolbar {
+            max-width: 1020px;
+            margin: 28px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-cert {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--color-surface);
+            color: var(--color-text);
+        }
+        .btn-cert.primary {
+            background: var(--color-primary);
+            color: #ffffff;
+            border: none;
+        }
+        .cert-stage {
+            padding: 28px 20px 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Folha do Certificado no padrão do modelo */
+        .certificate-sheet {
+            width: 100%;
+            max-width: 1020px;
+            aspect-ratio: 1.414 / 1;
+            background: #f6f7f9;
+            border: 1.5px solid #162b4d;
+            box-shadow: 0 12px 34px rgba(15, 23, 42, 0.12);
+            position: relative;
+            box-sizing: border-box;
+            padding: 46px 64px 36px 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Faixas verticais laterais (azul-marinho + azul) */
+        .certificate-sheet::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 14px;
+            background: linear-gradient(90deg, #0b2545 0 7px, #1d63dc 7px 14px);
+        }
+
+        /* Moldura interna fina */
+        .certificate-sheet::after {
+            content: "";
+            position: absolute;
+            inset: 14px 14px 14px 24px;
+            border: 1px solid #cbd5e1;
+            pointer-events: none;
+        }
+
+        .cert-header {
+            position: relative;
+            z-index: 1;
+            margin-top: 8px;
+        }
+        .cert-brand {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .cert-heading {
+            font-size: 3.1rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #090d16;
+            margin: 0;
+            line-height: 1.05;
+        }
+        .cert-accent-bar {
+            width: 68px;
+            height: 3px;
+            background-color: #2563eb;
+            margin: 14px auto 0;
+            border-radius: 2px;
+        }
+
+        .cert-main {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .cert-lead {
+            font-size: 1.05rem;
+            color: #1e293b;
+            margin: 0 0 14px;
+        }
+        .cert-student {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: #090d16;
+            margin: 0;
+            padding: 0 24px 14px;
+            width: 72%;
+            max-width: 620px;
+            border-bottom: 1px solid #cbd5e1;
+            line-height: 1.15;
+        }
+        .cert-body-text {
+            font-size: 1.06rem;
+            line-height: 1.75;
+            color: #1e293b;
+            max-width: 760px;
+            margin: 24px auto 0;
+        }
+        .cert-location-date {
+            font-size: 0.98rem;
+            color: #1e293b;
+            margin: 22px 0 0;
+        }
+
+        .cert-footer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 12px;
+        }
+        .cert-signatures {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 96px;
+        }
+        .cert-sign {
+            width: 220px;
+            text-align: center;
+        }
+        .cert-sign-script {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0f172a;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 6px;
+        }
+        .cert-sign-script.secondary {
+            font-size: 1.02rem;
+        }
+        .cert-sign-role {
+            display: block;
+            font-size: 0.82rem;
+            color: #334155;
+        }
+
+        .cert-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 8px;
+        }
+        .cert-meta-code {
+            text-align: left;
+            font-size: 0.78rem;
+            color: #334155;
+        }
+
+        /* Selo circular no canto inferior direito */
+        .cert-seal {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid #1e3a5f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            background: #ffffff;
+        }
+        .cert-seal-inner {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid #64748b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
+        }
+        .cert-seal-inner strong {
+            font-size: 0.56rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: #0f172a;
+        }
+        .cert-seal-inner span {
+            font-size: 0.44rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #334155;
+            margin-top: 2px;
+        }
+
+        @media print {
+            @page { size: A4 landscape; margin: 0; }
+            body { background: #ffffff !important; margin: 0; }
+            #topbar, .cert-toolbar { display: none !important; }
+            .cert-stage { padding: 0; }
+            .certificate-sheet {
+                width: 297mm;
+                height: 210mm;
+                max-width: none;
+                box-shadow: none;
+                margin: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        @media (max-width: 820px) {
+            .certificate-sheet { aspect-ratio: auto; padding: 36px 24px 28px 34px; gap: 24px; }
+            .cert-heading { font-size: 2rem; }
+            .cert-student { font-size: 1.8rem; width: 90%; }
+            .cert-signatures { flex-direction: column; align-items: center; gap: 24px; }
+            .cert-bottom-row { flex-direction: column; align-items: center; gap: 14px; }
+            .cert-meta-code { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="topbar" aria-label="Menu principal">
+        <a href="/index.html" id="brand">
+            <span id="brand_name">INVINCIBLE</span>
+            <span id="brand_subtitle">Educação Financeira</span>
+        </a>
+        <ul id="topbar_links">
+            <li class="topbar-item"><a href="/index.html"><i class="fa-solid fa-house"></i><span>Início</span></a></li>
+            <li class="topbar-item active"><a href="/index.html"><i class="fa-solid fa-book-open"></i><span>Cursos</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="cert-toolbar">
+        <a id="btn-back" href="/index.html" class="btn-cert"><i class="fa-solid fa-arrow-left"></i> Voltar aos Cursos</a>
+        <button type="button" id="btn-print" class="btn-cert primary"><i class="fa-solid fa-print"></i> Imprimir / Salvar em PDF</button>
+    </div>
+
+    <main class="cert-stage">
+        <article class="certificate-sheet" id="certificate-sheet">
+            <header class="cert-header">
+                <div class="cert-brand">INVINCIBLE &bull; EDUCAÇÃO FINANCEIRA</div>
+                <h1 class="cert-heading">CERTIFICADO</h1>
+                <div class="cert-accent-bar"></div>
+            </header>
+
+            <section class="cert-main">
+                <p class="cert-lead">Certificamos que</p>
+                <div class="cert-student" id="cert-student-name">-</div>
+                <p class="cert-body-text">
+                    concluiu com êxito o curso livre de <strong id="cert-course-name">-</strong> promovido pela plataforma INVINCIBLE, com
+                    carga horária de <strong id="cert-workload">-</strong>.
+                </p>
+                <p class="cert-location-date" id="cert-location-date">-</p>
+            </section>
+
+            <footer class="cert-footer">
+                <div class="cert-signatures">
+                    <div class="cert-sign">
+                        <div class="cert-sign-script">Marcos Paulo</div>
+                        <span class="cert-sign-role">Coordenação Acadêmica</span>
+                    </div>
+                    <div class="cert-sign">
+                        <div class="cert-sign-script secondary">Coordenação Invincible</div>
+                        <span class="cert-sign-role">Diretoria do Programa</span>
+                    </div>
+                </div>
+
+                <div class="cert-bottom-row">
+                    <div class="cert-meta-code">
+                        Registro de emissão: <span id="cert-code">-</span>
+                    </div>
+                    <div class="cert-seal" aria-hidden="true">
+                        <div class="cert-seal-inner">
+                            <strong>INVINCIBLE</strong>
+                            <span>CERTIFICADO</span>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <script>
+        function renderCertificate(data) {
+            if (!data) return;
+
+            const studentName = data.studentName || data.nome_aluno || data.nome || '';
+            const courseName = data.courseName || data.nome_curso || data.curso || '';
+            const workload = data.workload || data.carga_horaria || '';
+            const validationCode = data.validationCode || data.codigo_validacao || data.registro || '-';
+            const city = data.city || data.cidade || 'Lavras';
+
+            let formattedDate = data.issuedAt || data.data_emissao || '';
+            if (!formattedDate && data.created_at) {
+                formattedDate = new Date(data.created_at).toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('cert-course-name').textContent = courseName;
+            document.getElementById('cert-workload').textContent = workload;
+            document.getElementById('cert-location-date').textContent = formattedDate
+                ? `${city}, ${formattedDate}.`
+                : '';
+            document.getElementById('cert-code').textContent = validationCode;
+        }
+
+        // Exemplo de carregamento via API/banco de dados usando os parâmetros da URL (?curso=... ou ?codigo=...)
+        async function loadCertificateFromDatabase() {
+            const params = new URLSearchParams(window.location.search);
+            const curso = params.get('curso');
+            const codigo = params.get('codigo');
+
+            // Se os dados já forem injetados diretamente pelo servidor em window.CERTIFICADO_DATA:
+            if (window.CERTIFICADO_DATA) {
+                renderCertificate(window.CERTIFICADO_DATA);
+                return;
+            }
+
+            if (!curso && !codigo) {
+                window.location.replace('/index.html');
+                return;
+            }
+
+            try {
+                const query = codigo
+                    ? `codigo=${encodeURIComponent(codigo)}`
+                    : `curso=${encodeURIComponent(curso)}`;
+
+                const response = await fetch(`/api/certificados?${query}`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Certificado não encontrado');
+                }
+
+                const certData = await response.json();
+                renderCertificate(certData);
+            } catch (err) {
+                console.error(err);
+                window.location.replace(curso ? `/conclusao.html?curso=${encodeURIComponent(curso)}` : '/index.html');
+            }
+        }
+
+        loadCertificateFromDatabase();
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+    </script>
+</body>
+</html>

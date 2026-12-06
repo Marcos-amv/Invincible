@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Final - Como Planejar a Aposentadoria</title>
+    <link rel="stylesheet" href="/css/cursos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    .classroom-container { display: flex; flex: 1; width: 100%; min-height: calc(100vh - 76px); }
+    .lesson-main { flex: 1; padding: 40px 6%; background-color: var(--color-background); overflow-y: auto; }
+    .reader-container { max-width: 840px; margin: 0 auto; background-color: var(--color-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 40px 48px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04); }
+    .article-header { margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid #edf0f5; }
+    .article-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background-color: #e7f1ff; color: var(--color-primary); border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+    .article-title { font-size: 2.1rem; font-weight: 800; color: var(--color-text); line-height: 1.3; margin: 0 0 16px 0; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 0.9rem; color: #6c757d; }
+    .article-meta span { display: flex; align-items: center; gap: 6px; }
+    .article-body { color: #334155; font-size: 1.1rem; line-height: 1.85; }
+    .article-footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #edf0f5; }
+    .btn-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: var(--border-radius); font-size: 0.95rem; font-weight: 600; font-family: inherit; text-decoration: none; cursor: pointer; transition: all var(--transition-fast); border: 1px solid var(--border-color); background-color: var(--color-surface); color: var(--color-text); }
+    .btn-nav:hover { background-color: #f1f3f5; }
+    .btn-nav:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-nav:disabled:hover { background-color: var(--color-surface); }
+    .btn-complete { background-color: #198754; color: #ffffff; border: none; }
+    .btn-complete:hover { background-color: #157347; }
+    .btn-complete:disabled:hover { background-color: #198754; }
+    .btn-certificate { background-color: var(--color-primary); color: #ffffff; border: none; }
+    .btn-certificate:hover { filter: brightness(0.92); }
+    .playlist-sidebar { width: 380px; background-color: var(--color-surface); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; flex-shrink: 0; }
+    .playlist-header { padding: 20px; border-bottom: 1px solid var(--border-color); background-color: #f8f9fa; }
+    .playlist-header h2 { font-size: 1.1rem; font-weight: 700; margin: 0 0 10px; color: var(--color-text); }
+    .progress-bar-container { width: 100%; height: 8px; background-color: #e9ecef; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .progress-bar-fill { height: 100%; width: 0%; background-color: #198754; transition: width 0.3s ease; }
+    .progress-text { font-size: 0.8rem; color: #6c757d; }
+    .modules-accordion { flex: 1; overflow-y: auto; }
+    .module-title { padding: 16px 20px; background: #f8f9fa; font-weight: 700; font-size: 0.95rem; color: var(--color-text); border-bottom: 1px solid var(--border-color); }
+    .module-lessons { list-style: none; padding: 0; margin: 0; }
+    .lesson-item a { display: flex; align-items: center; gap: 12px; padding: 14px 20px; color: #495057; text-decoration: none; font-size: 0.9rem; border-left: 4px solid transparent; transition: background var(--transition-fast); cursor: pointer; }
+    .lesson-item a:hover { background-color: #f1f3f5; }
+    .lesson-item.active a { background-color: #e7f1ff; color: var(--color-primary); font-weight: 600; border-left-color: var(--color-primary); }
+    .lesson-item.answered .status-icon, .lesson-item.ok .status-icon { color: #198754; }
+    .lesson-item.fail .status-icon { color: var(--color-danger); }
+    .lesson-duration { margin-left: auto; font-size: 0.8rem; color: #868e96; }
+    .question-module { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 8px; }
+    .question-text { font-size: 1.35rem; font-weight: 700; color: var(--color-text); line-height: 1.5; margin: 0 0 24px; }
+    .option-label { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--border-color); border-radius: 10px; background-color: var(--color-surface); color: #334155; font-size: 1.02rem; line-height: 1.55; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+    .option-label:hover { background-color: #f1f5f9; }
+    .option-label input { margin-top: 6px; accent-color: var(--color-primary); }
+    .option-label .opt-letter { font-weight: 800; color: var(--color-primary); min-width: 22px; }
+    .option-label.selected { border-color: var(--color-primary); background-color: #e7f1ff; }
+    .result-view { text-align: center; }
+    .result-status { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; font-size: 2.6rem; margin-bottom: 20px; }
+    .result-view.approved .result-status { background: #f0fdf4; color: #198754; box-shadow: 0 0 0 10px rgba(25, 135, 84, 0.1); }
+    .result-view.failed .result-status { background: #fef2f2; color: var(--color-danger); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0.1); }
+    .result-pill { display: inline-block; padding: 6px 20px; border-radius: 20px; font-size: 1rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+    .result-view.approved .result-pill { background: #198754; }
+    .result-view.failed .result-pill { background: var(--color-danger); }
+    .result-view h2 { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; color: var(--color-text); }
+    .result-view .result-sub { color: #4b5563; font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px; }
+    .result-score { display: flex; justify-content: space-around; gap: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 28px; }
+    .result-score div { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .result-score strong { font-size: 1.8rem; color: var(--color-text); }
+    .result-score span { font-size: 0.85rem; color: #64748b; }
+    .review-list { text-align: left; margin: 0 0 28px; padding: 0; list-style: none; }
+    .review-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid #edf0f5; border-radius: 10px; margin-bottom: 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+    .review-list li i { margin-top: 3px; }
+    .review-list li.ok i { color: #198754; }
+    .review-list li.fail { background: #fef2f2; border-color: #fecaca; }
+    .review-list li.fail i { color: var(--color-danger); }
+    .review-list small { display: block; color: #64748b; margin-top: 2px; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .hidden { display: none !important; }
+    @media (max-width: 1024px) {
+        .classroom-container { flex-direction: column; }
+        .playlist-sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border-color); }
+        .reader-container { padding: 24px 20px; }
+        .article-footer-nav { flex-direction: column; gap: 12px; }
+        .article-footer-nav .btn-nav { width: 100%; }
+        .article-title { font-size: 1.7rem; }
+        .result-score { flex-direction: column; }
+    }
+    </style>
+</head>
+<body>
+<div id="main-content">
+    <nav id="topbar" aria-label="Menu principal">
+        <a href="/index.html" id="brand">
+            <span id="brand_name">INVINCIBLE</span>
+            <span id="brand_subtitle">Educação Financeira</span>
+        </a>
+        <button id="menu_toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="topbar_links">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul id="topbar_links">
+            <li class="topbar-item"><a href="/index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span></a></li>
+            <li class="topbar-item active"><a href="/index.html" aria-current="page"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Cursos</span></a></li>
+            <li class="topbar-item"><a href="#sobre"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Sobre o projeto</span></a></li>
+            <li class="topbar-item"><a href="#sobre"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Marcos Paulo</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="classroom-container">
+        <main class="lesson-main">
+            <article class="reader-container">
+                <section id="quiz-view">
+                    <header class="article-header">
+                        <span class="article-badge"><i class="fa-solid fa-clipboard-question"></i> Avaliação Final</span>
+                        <h1 class="article-title">Questão <span id="q-number">1</span> de <span id="q-total">7</span></h1>
+                        <div class="article-meta">
+                            <span><i class="fa-solid fa-bullseye"></i> <span id="meta-min">Nota mínima: 70%</span></span>
+                            <span><i class="fa-solid fa-rotate"></i> Tentativas ilimitadas</span>
+                        </div>
+                    </header>
+
+                    <div class="article-body">
+                        <div class="question-module" id="q-module"></div>
+                        <h2 class="question-text" id="q-text"></h2>
+                        <div id="q-options"></div>
+                    </div>
+
+                    <footer class="article-footer-nav">
+                        <button type="button" class="btn-nav" id="btn-prev"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                        <button type="button" class="btn-nav btn-complete" id="btn-next">Próxima <i class="fa-solid fa-chevron-right"></i></button>
+                    </footer>
+                </section>
+
+                <section id="result-view" class="result-view hidden" aria-live="polite">
+                    <div class="result-status"><i id="result-icon" class="fa-solid fa-trophy"></i></div>
+                    <span class="result-pill" id="result-pill"></span>
+                    <h2 id="result-title"></h2>
+                    <p class="result-sub" id="result-sub"></p>
+
+                    <div class="result-score">
+                        <div><strong id="score-correct">0</strong><span>Acertos</span></div>
+                        <div><strong id="score-wrong">0</strong><span>Erros</span></div>
+                        <div><strong id="score-percent">0%</strong><span>Aproveitamento</span></div>
+                        <div><strong>70%</strong><span>Nota mínima</span></div>
+                    </div>
+
+                    <ul class="review-list" id="review-list"></ul>
+
+                    <div class="result-actions" id="result-actions">
+                        <a class="btn-nav btn-certificate hidden" id="btn-certificate" href="/conclusao.html?curso=planejar-aposentadoria"><i class="fa-solid fa-certificate"></i> Gerar Certificado</a>
+                        <button type="button" class="btn-nav btn-complete hidden" id="btn-retry"><i class="fa-solid fa-rotate-left"></i> Refazer o Questionário</button>
+                        <a class="btn-nav hidden" id="btn-review" href="Aposentadoria_Aula1.html"><i class="fa-solid fa-book-open"></i> Revisar o Curso</a>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <aside class="playlist-sidebar">
+            <div class="playlist-header">
+                <h2 id="sidebar-course-name">Como Planejar a Aposentadoria</h2>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                <span class="progress-text" id="progress-text">0 de 7 questões respondidas (0%)</span>
+            </div>
+            <div class="modules-accordion">
+                <div class="module-title">AVALIAÇÃO FINAL</div>
+                <ul class="module-lessons" id="side-list"></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script src="/js/cursos-config.js"></script>
+<script>
+const COURSE_SLUG = 'planejar-aposentadoria';
+const COURSE_INFO = (window.INVINCIBLE_COURSES && window.INVINCIBLE_COURSES[COURSE_SLUG]) || {
+    slug: COURSE_SLUG,
+    name: 'Como Planejar a Aposentadoria',
+    workload: '10 horas'
+};
+
+const CONFIG = {
+    courseName: COURSE_INFO.name,
+    workload: COURSE_INFO.workload,
+    passPercent: 70
+};
+
+const QUESTIONS = [
+    {
+        "module": "Módulo I – Planejando a aposentadoria",
+        "text": "Por que o curso alerta que não basta depender apenas da previdência oficial e que começar cedo faz diferença?",
+        "options": [
+            "Porque a expectativa de vida vem aumentando, o benefício oficial pode não atender ao padrão desejado e os juros compostos reduzem o esforço mensal quando se começa com mais antecedência",
+            "Porque não há qualquer benefício na previdência oficial",
+            "Porque adiar o início da poupança reduz o valor mensal necessário",
+            "Porque os gastos na aposentadoria são sempre iguais em todas as faixas de idade"
+        ],
+        "correct": 0
+    },
+    {
+        "module": "Módulo I – Planejamento de despesas",
+        "text": "Como as despesas costumam se comportar na aposentadoria segundo o módulo de planejamento de despesas?",
+        "options": [
+            "Todas as despesas caem pela metade imediatamente após parar de trabalhar",
+            "Algumas tendem a diminuir ou se alterar (como filhos dependentes, deslocamentos de trabalho e custos ligados à fase ativa) e outras podem aumentar (como saúde, planos médicos e lazer)",
+            "Gastos com saúde nunca aumentam com o avançar da idade",
+            "Basta aplicar a regra fixa de 70% sem considerar o estilo de vida projetado"
+        ],
+        "correct": 1
+    },
+    {
+        "module": "Módulo II – Preparação e fundos de investimento",
+        "text": "Quais são os três pilares estratégicos destacados para o plano de aposentadoria e que taxas incidem em fundos de investimento?",
+        "options": [
+            "Proteção, renda e longo prazo; nos fundos, destacam-se a taxa de administração e, quando previsto, a taxa de performance sobre o resultado acima do benchmark",
+            "Especulação de curtíssimo prazo, alavancagem máxima e isenção de qualquer custo",
+            "Apenas liquidez diária sem preocupação com o prazo",
+            "Fundos não cobram taxa de administração nem taxa de performance"
+        ],
+        "correct": 0
+    },
+    {
+        "module": "Módulo III – PGBL, VGBL e FAPI",
+        "text": "Qual é a diferença fundamental entre PGBL e VGBL em relação ao incentivo fiscal e à base de cálculo do Imposto de Renda no resgate?",
+        "options": [
+            "No PGBL, contribuições podem ser deduzidas até 12% da renda bruta anual (no modelo completo) e o IR incide sobre o valor total resgatado; no VGBL, não há dedução na entrada e o IR incide apenas sobre os rendimentos",
+            "No VGBL há dedução de 12% na declaração completa e o IR incide sobre o principal e os juros",
+            "Ambos oferecem dedução de 12% e são isentos de IR no resgate",
+            "PGBL e VGBL garantem rentabilidade mínima acima da inflação"
+        ],
+        "correct": 0
+    },
+    {
+        "module": "Módulo III – Modalidades de renda e sucessão",
+        "text": "Que vantagem sucessória o material destaca nos planos de previdência PGBL e VGBL em caso de falecimento durante a acumulação?",
+        "options": [
+            "O valor passa obrigatoriamente por inventário judicial demorado antes de ir aos beneficiários",
+            "A reserva vai diretamente aos beneficiários indicados conforme o percentual definido, sem entrar em inventário, evitando custos e burocracia desse processo",
+            "O saldo é transferido automaticamente ao fundo de pensão da empresa",
+            "Apenas o cônjuge pode receber e nunca há possibilidade de indicar beneficiários"
+        ],
+        "correct": 1
+    },
+    {
+        "module": "Módulo III – Tributação progressiva e regressiva",
+        "text": "Como funcionam as tabelas progressiva e regressiva na tributação dos planos de previdência?",
+        "options": [
+            "A progressiva segue faixas de renda tributável (podendo chegar a 27,5% na tabela exemplificada); a regressiva reduz a alíquota conforme o prazo de acumulação de cada contribuição (de 35% até 10% após prazos mais longos)",
+            "A regressiva aumenta a alíquota conforme o prazo passa de 10 anos",
+            "A progressiva sempre cobra 10% independentemente da renda",
+            "A escolha da tabela pode ser ignorada na contratação"
+        ],
+        "correct": 0
+    },
+    {
+        "module": "Módulo III – Fundos de pensão e cuidados pós-aposentadoria",
+        "text": "O que caracteriza os fundos de pensão e qual é uma prática recomendada após a aposentadoria segundo o curso?",
+        "options": [
+            "São entidades fechadas voltadas a empregados de patrocinadora, com divisão de custos entre empresa e funcionário; após aposentar-se, recomenda-se acompanhar a carteira, adaptar gastos ao rendimento e organizar 'gavetas' por prazo/risco",
+            "São fundos abertos ao público geral sem vínculo empregatício e voltados a operações de day-trade",
+            "Após aposentar-se, não é necessário acompanhar a carteira nem planejar liquidez de curto prazo",
+            "Fundos de pensão têm fins lucrativos e não exigem acompanhamento"
+        ],
+        "correct": 0
+    }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const $ = id => document.getElementById(id);
+const total = QUESTIONS.length;
+const minCorrect = Math.ceil(total * CONFIG.passPercent / 100);
+
+$('q-total').textContent = total;
+$('meta-min').textContent = `Nota mínima: ${CONFIG.passPercent}% (${minCorrect} acertos)`;
+$('sidebar-course-name').textContent = CONFIG.courseName;
+$('btn-certificate').href = `/conclusao.html?curso=${encodeURIComponent(COURSE_SLUG)}`;
+
+let answers = new Array(total).fill(null);
+let current = 0;
+let finished = false;
+let lastCorrect = 0;
+
+function renderSidebar() {
+    const ul = $('side-list');
+    ul.innerHTML = '';
+    QUESTIONS.forEach((q, i) => {
+        const li = document.createElement('li');
+        let cls = 'lesson-item';
+        let icon = 'fa-regular fa-circle';
+        if (finished) {
+            const ok = answers[i] === q.correct;
+            cls += ok ? ' ok' : ' fail';
+            icon = ok ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark';
+        } else {
+            if (i === current) { cls += ' active'; icon = 'fa-solid fa-file-lines'; }
+            if (answers[i] !== null) { cls += ' answered'; if (i !== current) icon = 'fa-solid fa-circle-check'; }
+        }
+        li.className = cls;
+        li.innerHTML = `<a data-i="${i}"><i class="${icon} status-icon"></i>
+            <span>Questão ${i + 1}</span>
+            <span class="lesson-duration">${finished ? (answers[i] === q.correct ? 'Certa' : 'Errada') : (answers[i] !== null ? 'Respondida' : '')}</span></a>`;
+        ul.appendChild(li);
+    });
+
+    const n = answers.filter(a => a !== null).length;
+    const pct = Math.round(n / total * 100);
+    $('progress-fill').style.width = pct + '%';
+    $('progress-text').textContent = `${n} de ${total} questões respondidas (${pct}%)`;
+}
+
+$('side-list').addEventListener('click', e => {
+    const a = e.target.closest('a[data-i]');
+    if (!a || finished) return;
+    current = +a.dataset.i;
+    renderQuestion();
+});
+
+function renderQuestion() {
+    const q = QUESTIONS[current];
+    $('q-number').textContent = current + 1;
+    $('q-module').textContent = q.module;
+    $('q-text').textContent = q.text;
+
+    const box = $('q-options');
+    box.innerHTML = '';
+    q.options.forEach((opt, j) => {
+        const label = document.createElement('label');
+        label.className = 'option-label' + (answers[current] === j ? ' selected' : '');
+        label.innerHTML = `<input type="radio" name="opt" value="${j}" ${answers[current] === j ? 'checked' : ''}>
+            <span class="opt-letter">${LETTERS[j]})</span><span>${opt}</span>`;
+        box.appendChild(label);
+    });
+
+    $('btn-prev').disabled = current === 0;
+    updateNext();
+    renderSidebar();
+}
+
+function updateNext() {
+    const last = current === total - 1;
+    const btn = $('btn-next');
+    const allAnswered = answers.every(a => a !== null);
+    if (last) {
+        btn.innerHTML = '<i class="fa-solid fa-flag-checkered"></i> Finalizar e Ver Resultado';
+        btn.disabled = !allAnswered;
+        btn.title = allAnswered ? '' : 'Responda todas as questões para finalizar';
+    } else {
+        btn.innerHTML = 'Próxima <i class="fa-solid fa-chevron-right"></i>';
+        btn.disabled = answers[current] === null;
+        btn.title = '';
+    }
+}
+
+$('q-options').addEventListener('change', e => {
+    if (e.target.name !== 'opt') return;
+    answers[current] = +e.target.value;
+    document.querySelectorAll('#q-options .option-label').forEach(l => l.classList.remove('selected'));
+    e.target.closest('.option-label').classList.add('selected');
+    updateNext();
+    renderSidebar();
+});
+
+$('btn-prev').addEventListener('click', () => { if (current > 0) { current--; renderQuestion(); } });
+$('btn-next').addEventListener('click', () => {
+    if (current < total - 1) { current++; renderQuestion(); }
+    else if (answers.every(a => a !== null)) finish();
+});
+
+function finish() {
+    finished = true;
+    lastCorrect = answers.filter((a, i) => a === QUESTIONS[i].correct).length;
+    const percent = Math.round(lastCorrect / total * 100);
+    const approved = lastCorrect >= minCorrect;
+
+    $('quiz-view').classList.add('hidden');
+    const rv = $('result-view');
+    rv.classList.remove('hidden');
+    rv.classList.toggle('approved', approved);
+    rv.classList.toggle('failed', !approved);
+
+    $('result-icon').className = approved ? 'fa-solid fa-trophy' : 'fa-solid fa-xmark';
+    $('result-pill').textContent = approved ? 'Aprovado' : 'Reprovado';
+    $('result-title').textContent = approved ? 'Parabéns, você foi aprovado!' : 'Você não atingiu a nota mínima';
+    $('result-sub').textContent = approved
+        ? `Você acertou ${lastCorrect} de ${total} questões. Clique em "Gerar Certificado" para acessar a página de conclusão.`
+        : `Você acertou ${lastCorrect} de ${total} questões, mas são necessários ${minCorrect} acertos (${CONFIG.passPercent}%). Revise o conteúdo das aulas e refaça o teste.`;
+
+    $('score-correct').textContent = lastCorrect;
+    $('score-wrong').textContent = total - lastCorrect;
+    $('score-percent').textContent = percent + '%';
+
+    const list = $('review-list');
+    list.innerHTML = '';
+    if (!approved) {
+        QUESTIONS.forEach((q, i) => {
+            const ok = answers[i] === q.correct;
+            const li = document.createElement('li');
+            li.className = ok ? 'ok' : 'fail';
+            li.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                <div><strong>${i + 1}. ${q.text}</strong>
+                <small>${ok ? 'Resposta correta' : 'Resposta incorreta - revise: ' + q.module}</small></div>`;
+            list.appendChild(li);
+        });
+    }
+    list.classList.toggle('hidden', approved);
+    $('btn-certificate').classList.toggle('hidden', !approved);
+    $('btn-retry').classList.toggle('hidden', approved);
+    $('btn-review').classList.toggle('hidden', approved);
+
+    renderSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (approved) {
+        const payload = { slug: COURSE_SLUG, name: CONFIG.courseName, workload: CONFIG.workload, correct: lastCorrect, total, percent, date: Date.now() };
+        try {
+            localStorage.setItem(`invincible_aprovado_${COURSE_SLUG}`, JSON.stringify(payload));
+            localStorage.setItem('invincible_curso_concluido', JSON.stringify(payload));
+        } catch (_) {}
+    } else {
+        try { localStorage.removeItem(`invincible_aprovado_${COURSE_SLUG}`); } catch (_) {}
+    }
+}
+
+$('btn-retry').addEventListener('click', () => {
+    answers = new Array(total).fill(null);
+    current = 0;
+    finished = false;
+    $('result-view').classList.add('hidden');
+    $('quiz-view').classList.remove('hidden');
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+$('menu_toggle').addEventListener('click', () => $('topbar_links').classList.toggle('open'));
+renderQuestion();
+</script>
+</body>
+</html>

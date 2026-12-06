@@ -531,9 +531,8 @@
                 <!-- Navegação do Artigo -->
                 <footer class="article-footer-nav">
                     <a class="btn-nav" href="Como_fazer_investimentos_Aula2.html"><i class="fa-solid fa-chevron-left"></i> Aula Anterior</a>
-                    <a href="/Cursos/Como Fazer Investimentos 1/Como_fazer_investimentos_conclusao.html" class="btn-nav btn-complete">
-                    <i class="fa-solid fa-check"></i> Marcar como Lida
-                    </a>>
+                    <button type="button" class="btn-nav btn-complete" id="btn-marcar-lida"><i class="fa-solid fa-check"></i> Marcar como Lida</button>
+                    <a class="btn-nav" href="/Cursos/Como Fazer Investimentos 1/Como_fazer_investimentos_Iniciar_questionario.html">Concluir Curso <i class="fa-solid fa-flag-checkered"></i></a>
                 </footer>
 
             </article>
@@ -634,35 +633,35 @@
                         </li>
                         <li class="lesson-item">
                             <a href="#renda-variavel">
-                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <i class="fa-regular fa-circle status-icon"></i>
                                 <span>02. Investimento em renda variável</span>
                                 <span class="lesson-duration">4 min</span>
                             </a>
                         </li>
                         <li class="lesson-item">
                             <a href="#fundos-renda-fixa">
-                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <i class="fa-regular fa-circle status-icon"></i>
                                 <span>03. Fundos de renda fixa</span>
                                 <span class="lesson-duration">1 min</span>
                             </a>
                         </li>
                         <li class="lesson-item">
                             <a href="#fundo-acoes">
-                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <i class="fa-regular fa-circle status-icon"></i>
                                 <span>04. Fundo de ações</span>
                                 <span class="lesson-duration">1 min</span>
                             </a>
                         </li>
                         <li class="lesson-item">
                             <a href="#fundo-multimercados">
-                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <i class="fa-regular fa-circle status-icon"></i>
                                 <span>05. Fundo multimercados</span>
                                 <span class="lesson-duration">1 min</span>
                             </a>
                         </li>
                         <li class="lesson-item">
                             <a href="#imoveis-finais">
-                                <i class="fa-solid fa-file-lines status-icon"></i>
+                                <i class="fa-regular fa-circle status-icon"></i>
                                 <span>06. Imóveis e considerações finais</span>
                                 <span class="lesson-duration">2 min</span>
                             </a>
@@ -678,7 +677,7 @@
     </div>
 </div>
 
-<!-- Script de suporte ao menu mobile -->
+<!-- Script de suporte ao menu mobile e botão Marcar como Lida -->
 <script>
     const menuToggle = document.getElementById('menu_toggle');
     const topbarLinks = document.getElementById('topbar_links');
@@ -686,6 +685,16 @@
     menuToggle.addEventListener('click', () => {
         topbarLinks.classList.toggle('open');
     });
+
+    const btnMarcarLida = document.getElementById('btn-marcar-lida');
+    if (btnMarcarLida) {
+        btnMarcarLida.addEventListener('click', () => {
+            const marcada = btnMarcarLida.classList.toggle('lida');
+            btnMarcarLida.innerHTML = marcada
+                ? '<i class="fa-solid fa-circle-check"></i> Lida'
+                : '<i class="fa-solid fa-check"></i> Marcar como Lida';
+        });
+    }
 </script>
 
 </body>
