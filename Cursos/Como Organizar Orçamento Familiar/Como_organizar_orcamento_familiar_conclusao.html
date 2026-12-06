@@ -165,6 +165,33 @@
             background-color: #f1f5f9;
         }
 
+        /* Emissão do certificado */
+        .name-field { text-align: left; }
+        .name-field label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--color-text); }
+        .name-field input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .name-field input:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+        .name-error { color: #b02a37; font-size: 0.88rem; min-height: 1.3em; margin-top: 4px; text-align: left; }
+
+        .cert-preview { display: none; }
+        .cert-preview.show { display: block; }
+        .cert-preview canvas {
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .cert-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+        button.btn-action-secondary { font-family: inherit; cursor: pointer; }
+
         /* Responsividade */
         @media (max-width: 600px) {
             .congratulations-card {
@@ -183,6 +210,17 @@
     </style>
 </head>
 <body>
+<script>
+    /* Acesso somente para quem foi aprovado na avaliação */
+    (function () {
+        try {
+            var d = JSON.parse(localStorage.getItem('invincible_orcamento_aprovado'));
+            if (!d || !d.correct) throw 0;
+        } catch (e) {
+            location.replace('Como_organizar_orcamento_familiar_questionario.html');
+        }
+    })();
+    </script>
 
     <div id="main-content">
         <!-- Menu Superior (Topbar) Invincible -->
@@ -240,10 +278,23 @@
 
                 <!-- Ações do Aluno -->
                 <div class="action-buttons">
-                    <!-- Botão de Download do Certificado -->
-                    <a href="#" class="btn-action-primary">
-                        <i class="fa-solid fa-certificate"></i> Emitir Meu Certificado
-                    </a>
+                    <div class="name-field">
+                        <label for="student-name"><i class="fa-solid fa-certificate"></i> Nome completo para o certificado</label>
+                        <input type="text" id="student-name" placeholder="Digite seu nome como deseja que apareça" maxlength="60" autocomplete="name">
+                        <div class="name-error" id="name-error"></div>
+                    </div>
+
+                    <button type="button" class="btn-action-primary" id="btn-generate">
+                        <i class="fa-solid fa-certificate"></i> Gerar Meu Certificado
+                    </button>
+
+                    <div class="cert-preview" id="cert-preview">
+                        <canvas id="cert-canvas" width="1754" height="1240"></canvas>
+                        <div class="cert-buttons">
+                            <button type="button" class="btn-action-primary" id="btn-pdf"><i class="fa-solid fa-file-pdf"></i> Baixar PDF</button>
+                            <button type="button" class="btn-action-secondary" id="btn-png"><i class="fa-solid fa-image"></i> Baixar PNG</button>
+                        </div>
+                    </div>
 
                     <!-- Botão para Próxima Etapa / Catálogo -->
                     <a href="/index.html" class="btn-action-secondary">
@@ -264,5 +315,203 @@
             topbarLinks.classList.toggle('open');
         });
     </script>
+
+<!-- Geração do certificado -->
+<script>
+const $ = id => document.getElementById(id);
+const CONFIG = {
+    courseName: 'Como Organizar o Orçamento Familiar',
+    workload: '12 horas',
+    institution: 'INVINCIBLE · Educação Financeira',
+    signer: 'Marcos Paulo',
+    signerRole: 'Coordenação do Projeto Invincible'
+};
+const STORAGE_KEY = 'invincible_orcamento_aprovado';
+const CODE_KEY = 'invincible_orcamento_codigo';
+
+let approval = null;
+try { approval = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (_) {}
+const total = (approval && approval.total) || 7;
+const lastCorrect = (approval && approval.correct) || 0;
+const approvedAt = (approval && approval.date) || Date.now();
+let certCode = null;
+try { certCode = localStorage.getItem(CODE_KEY); } catch (_) {}
+
+/* ==========================================
+   CERTIFICADO (canvas -> PNG / PDF)
+   ========================================== */
+function makeCode() {
+    return `INV-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+}
+
+function fitFont(ctx, text, maxWidth, startSize, weight, family) {
+    let size = startSize;
+    do { ctx.font = `${weight} ${size}px ${family}`; size -= 2; }
+    while (ctx.measureText(text).width > maxWidth && size > 24);
+}
+
+function drawCertificate(name) {
+    const c = $('cert-canvas');
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const primary = '#0d6efd', navy = '#11365c', green = '#198754', dark = '#212529';
+    const SERIF = 'Georgia, "Times New Roman", serif';
+    const SANS = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // faixas superior/inferior (azul da topbar)
+    ctx.fillStyle = navy;
+    ctx.fillRect(0, 0, W, 30);
+    ctx.fillRect(0, H - 30, W, 30);
+
+    ctx.strokeStyle = primary; ctx.lineWidth = 6;
+    ctx.strokeRect(70, 70, W - 140, H - 140);
+    ctx.strokeStyle = '#dee2e6'; ctx.lineWidth = 2;
+    ctx.strokeRect(90, 90, W - 180, H - 180);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = navy;
+    ctx.font = `800 54px ${SANS}`;
+    ctx.fillText('INVINCIBLE', W / 2, 205);
+    ctx.fillStyle = '#6c757d';
+    ctx.font = `500 26px ${SANS}`;
+    ctx.fillText('EDUCAÇÃO FINANCEIRA', W / 2, 245);
+
+    ctx.fillStyle = dark;
+    ctx.font = `700 92px ${SERIF}`;
+    ctx.fillText('CERTIFICADO', W / 2, 400);
+    ctx.fillStyle = green;
+    ctx.fillRect(W / 2 - 110, 430, 220, 5);
+
+    ctx.fillStyle = '#495057';
+    ctx.font = `400 34px ${SANS}`;
+    ctx.fillText('Certificamos que', W / 2, 520);
+
+    ctx.fillStyle = dark;
+    fitFont(ctx, name, W - 360, 92, 'italic 700', SERIF);
+    ctx.fillText(name, W / 2, 640);
+    const nw = Math.min(ctx.measureText(name).width + 60, W - 300);
+    ctx.fillStyle = '#ced4da';
+    ctx.fillRect(W / 2 - nw / 2, 668, nw, 2);
+
+    ctx.fillStyle = '#495057';
+    ctx.font = `400 34px ${SANS}`;
+    ctx.fillText('concluiu com aproveitamento o curso', W / 2, 745);
+
+    ctx.fillStyle = primary;
+    fitFont(ctx, CONFIG.courseName, W - 360, 58, '800', SANS);
+    ctx.fillText(CONFIG.courseName, W / 2, 825);
+
+    ctx.fillStyle = '#495057';
+    ctx.font = `400 32px ${SANS}`;
+    ctx.fillText(`com carga horária de ${CONFIG.workload}, aprovado na avaliação final com ${lastCorrect} de ${total} acertos.`, W / 2, 895);
+
+    const date = new Date(approvedAt).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    ctx.fillStyle = dark;
+    ctx.font = `500 28px ${SANS}`;
+    ctx.fillText(date, 440, 1045);
+    ctx.fillStyle = '#adb5bd';
+    ctx.fillRect(290, 1060, 300, 2);
+    ctx.fillStyle = '#6c757d';
+    ctx.font = `400 22px ${SANS}`;
+    ctx.fillText('Data de emissão', 440, 1092);
+
+    ctx.fillStyle = dark;
+    ctx.font = `italic 700 46px ${SERIF}`;
+    ctx.fillText(CONFIG.signer, W - 440, 1040);
+    ctx.fillStyle = '#adb5bd';
+    ctx.fillRect(W - 590, 1060, 300, 2);
+    ctx.fillStyle = '#6c757d';
+    ctx.font = `400 22px ${SANS}`;
+    ctx.fillText(CONFIG.signerRole, W - 440, 1092);
+
+    // selo
+    ctx.beginPath(); ctx.arc(W / 2, 1035, 62, 0, Math.PI * 2);
+    ctx.fillStyle = '#f0fdf4'; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = green; ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, 1035, 48, 0, Math.PI * 2);
+    ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = green;
+    ctx.font = `900 54px ${SANS}`;
+    ctx.fillText('★', W / 2, 1056);
+
+    ctx.fillStyle = '#868e96';
+    ctx.font = `400 22px ${SANS}`;
+    ctx.fillText(`Código de validação: ${certCode}  ·  ${CONFIG.institution}`, W / 2, 1150);
+}
+
+$('btn-generate').addEventListener('click', () => {
+    const name = $('student-name').value.trim().replace(/\s+/g, ' ');
+    if (name.length < 3) {
+        $('name-error').textContent = 'Digite seu nome completo (mínimo 3 caracteres).';
+        $('student-name').focus();
+        return;
+    }
+    $('name-error').textContent = '';
+    if (!certCode) { certCode = makeCode(); try { localStorage.setItem(CODE_KEY, certCode); } catch (_) {} }
+    drawCertificate(name);
+    $('cert-preview').classList.add('show');
+    $('cert-preview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function fileBase() {
+    const n = $('student-name').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_');
+    return `Certificado_Orcamento_Familiar_${n || 'aluno'}`;
+}
+
+function download(blob, filename) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+$('btn-png').addEventListener('click', () => {
+    $('cert-canvas').toBlob(b => download(b, fileBase() + '.png'), 'image/png');
+});
+
+/* PDF mínimo A4 paisagem com o certificado embutido como JPEG (sem bibliotecas) */
+function buildPdf(jpeg, w, h) {
+    const enc = new TextEncoder();
+    const parts = [], offsets = [];
+    let len = 0;
+    const push = b => { parts.push(b); len += b.length; };
+    const str = s => push(enc.encode(s));
+    const obj = (n, fn) => { offsets[n] = len; str(`${n} 0 obj\n`); fn(); str('\nendobj\n'); };
+
+    str('%PDF-1.4\n');
+    obj(1, () => str('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => str('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+    obj(3, () => str('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'));
+    obj(4, () => {
+        str(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+        push(jpeg);
+        str('\nendstream');
+    });
+    const content = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+    obj(5, () => str(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+
+    const xref = len;
+    let x = 'xref\n0 6\n0000000000 65535 f \n';
+    for (let i = 1; i <= 5; i++) x += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    str(x + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
+}
+
+$('btn-pdf').addEventListener('click', () => {
+    const c = $('cert-canvas');
+    c.toBlob(async b => {
+        const jpeg = new Uint8Array(await b.arrayBuffer());
+        download(buildPdf(jpeg, c.width, c.height), fileBase() + '.pdf');
+    }, 'image/jpeg', 0.95);
+});
+
+
+</script>
 </body>
 </html>
